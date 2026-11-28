@@ -1,340 +1,375 @@
-\cleardoublepage % memastikan bab baru dimulai di halaman ganjil (kanan)
 \chapter{RENCANA SELANJUTNYA}
-\label{chap:rencana-selanjutnya}
+\label{chap:rencana}
 
-Bab ini menjabarkan cara solusi pada Bab~IV akan dibangun dan diuji. Pembahasan mencakup rencana implementasi, desain pengujian dan evaluasi, serta analisis risiko dan mitigasinya. Setiap rencana dikaitkan dengan kebutuhan pada Subbab~\ref{sec:analisis_kebutuhan} dan kriteria keberhasilan pada Subbab~\ref{sec:tujuan}.
+Bab ini menjabarkan cara solusi pada Bab~\ref{chap:desain} akan dibangun dan diuji. Pembahasan mencakup rencana implementasi, desain pengujian dan evaluasi, serta analisis risiko dan mitigasinya. Setiap rencana dikaitkan dengan kebutuhan pada Subbab~\ref{sec:kebutuhan} dan ambang keberhasilan pada Subbab~\ref{sec:ambang}.
 
 \section{Rencana Implementasi}
-\label{sec:rencana_implementasi}
+\label{sec:implementasi}
 
-\subsection{Tahapan dan Jadwal}
-\label{subsec:jadwal}
-Implementasi direncanakan selama 16 minggu pada semester kedua tugas akhir. Tahapan dan jadwalnya disajikan pada Tabel~\ref{tab:jadwal}. Ada tiga gerbang keputusan. Gerbang G0 berada setelah simulator selesai dan sebelum pelatihan agen. Gerbang ini mengukur kemampuan \textit{MacBook} dan menentukan kegiatan mana yang tetap di \textit{MacBook} dan mana yang dipindah ke infrastruktur eksternal (Subbab~\ref{subsec:infrastruktur}). Gerbang G1 berada setelah validasi simulator, dan pelatihan agen baru dimulai jika simulator lolos KNF-01. Gerbang G2 berada setelah pelatihan ko-evolusioner, dan eksperimen utama baru dimulai jika pelatihan memenuhi kriteria konvergensi pada Subbab~\ref{subsec:konfigurasi}. Gerbang G1 dan G2 mencegah hasil eksperimen dibangun di atas simulator atau kebijakan yang belum layak.
+\subsection{Tahapan, Jadwal, dan Gerbang Keputusan}
+\label{sec:jadwal}
 
-\begin{table}[htbp]
-\centering
-\caption{Tahapan dan jadwal implementasi}
-\label{tab:jadwal}
-\small
-\begin{tabular}{|p{0.7cm}|p{3.0cm}|p{4.5cm}|p{1.4cm}|p{2.2cm}|}
-\hline
-\textbf{No.} & \textbf{Tahapan} & \textbf{Kegiatan utama} & \textbf{Minggu} & \textbf{Kebutuhan} \\
-\hline
-1 & Perancangan rinci & Diagram C4 dan UML, spesifikasi \textit{state}, \textit{action}, dan \textit{reward} final & 1--2 & KF-04 \\
-\hline
-2 & Implementasi simulator & Modul validator, jaringan, pengelola suara, pemilihan \textit{proposer}, dan insentif, beserta uji unit & 2--5 & KF-01 sampai KF-03 \\
-\hline
-3 & Verifikasi, kalibrasi, dan benchmark & Reproduksi hasil \textcite{laneve2025stochastic}, pengambilan data \textit{on-chain}, uji Kolmogorov-Smirnov (gerbang G1), uji asap pelatihan dan pengukuran kecepatan \textit{MacBook} Reproduksi hasil \textcite{laneve2025stochastic}, pengambilan data \textit{on-chain}, uji Kolmogorov-Smirnov (gerbang G1) & 5--6 & KNF-01 \\
-\hline
-4 & Pembanding & Pertahanan statis, berbasis aturan, dan DRL satu sisi & 7--8 & KF-07 \\
-\hline
-5 & Pelatihan ko-evolusioner & Pelatihan kedua agen, penyetelan bobot \textit{reward}, pemeriksaan konvergensi (gerbang G2) & 8--11 & KF-05, KF-06 \\
-\hline
-6 & Eksperimen dan evaluasi & Eksperimen utama, uji sensitivitas, ablasi, uji skala & 11--13 & KF-07, KF-08 \\
-\hline
-7 & Analisis dan penulisan & Uji hipotesis, analisis strategi, penyusunan laporan, persiapan sidang & 13--16 & Seluruh RQ \\
-\hline
-\end{tabular}
+Implementasi direncanakan selama 16 minggu pada semester kedua tugas akhir. Tahapan dan jadwalnya disajikan pada Tabel~\ref{tab:jadwal} dan Gambar~\ref{fig:gantt}. Pekerjaan yang memerlukan pelatihan jaringan saraf dikelompokkan ke dalam tiga blok pelatihan yang tidak saling tumpang tindih, yaitu P1 (minggu 7), P2 (minggu 8--10), dan P3 (minggu 11--13), agar kebutuhan dan kapasitas komputasinya dapat dihitung tanpa ambiguitas pada Subbab~\ref{sec:biaya}.
+
+Ada tiga gerbang keputusan dengan fungsi yang berbeda.
+\begin{itemize}
+  \item \textbf{G0 (akhir minggu 6)} menentukan lokasi komputasi setiap blok pelatihan berdasarkan pengukuran, bukan perkiraan. Aturannya dirinci pada Subbab~\ref{sec:g0}.
+  \item \textbf{G1 (akhir minggu 6)} menentukan kelayakan simulator. Pelatihan agen baru dimulai jika simulator memenuhi AV-1 sampai AV-4.
+  \item \textbf{G2 (akhir minggu 10)} menentukan kelayakan kebijakan. Eksperimen utama baru dimulai jika pelatihan ko-evolusioner memenuhi AS-1 sampai AS-3.
+\end{itemize}
+G1 dan G2 mencegah hasil eksperimen dibangun di atas simulator atau kebijakan yang belum layak, sedangkan G0 mencegah jadwal pelatihan melampaui kapasitas perangkat.
+
+\begin{table}[t]
+  \centering
+  \caption{Tahapan dan jadwal implementasi}
+  \label{tab:jadwal}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|c|L{2.6cm}|Y|L{1.3cm}|L{1.9cm}|}
+    \hline
+    \textbf{No.} & \textbf{Tahapan} & \textbf{Kegiatan utama} & \textbf{Minggu} & \textbf{Kebutuhan} \\ \hline
+    1 & Perancangan rinci & Diagram C4 dan UML, spesifikasi akhir \textit{state}, \textit{action}, \textit{reward}, penguncian versi spesifikasi (VF-00) & 1--2 & KF-04 \\ \hline
+    2 & Implementasi simulator & Modul validator, jaringan, pengelola suara, pemilihan proposer, insentif, dan metrik biaya; uji unit VF-01 sampai VF-04 & 2--5 & KF-01 s.d. KF-03, KF-09 \\ \hline
+    3 & Verifikasi, kalibrasi, dan pengukuran perangkat & Reproduksi model acuan (VF-05), pengambilan data \textit{on-chain}, uji KS (gerbang G1), uji asap pelatihan dan pengukuran perangkat (gerbang G0) & 5--6 & KNF-01, KNF-05 \\ \hline
+    4 & Pembanding & Pertahanan statis dan heuristik adaptif (CPU); RL tunggal (blok P1) & 7 & KF-07 \\ \hline
+    5 & Pelatihan ko-evolusioner & Pelatihan kedua agen (blok P2), penyetelan bobot \textit{reward}, pemeriksaan konvergensi (gerbang G2) & 8--10 & KF-05, KF-06 \\ \hline
+    6 & Eksperimen dan evaluasi & Penyerang \textit{best-response}, ablasi, dan titik Pareto (blok P3); evaluasi CPU, uji sensitivitas, dan uji skala & 11--13 & KF-07, KF-08 \\ \hline
+    7 & Analisis dan penulisan & Uji hipotesis, analisis strategi, penyusunan laporan, persiapan sidang & 13--16 & Seluruh RQ \\ \hline
+  \end{tabularx}
 \end{table}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tikzpicture}[x=0.62cm, y=0.62cm]
+    % kisi minggu
+    \foreach \m in {1,...,16} {
+      \node[font=\scriptsize] at (\m+5.5, 0.6) {\m};
+      \draw[gray!30] (\m+5, 0.2) -- (\m+5, -7.4);
+    }
+    \draw[gray!30] (22, 0.2) -- (22, -7.4);
+    \node[font=\scriptsize\bfseries, anchor=west] at (0, 0.6) {Tahapan / Minggu};
+    % baris kegiatan: nama, mulai, selesai, warna
+    \foreach \y/\nama/\a/\b/\w in {
+      1/1. Perancangan rinci/1/2/gray!45,
+      2/2. Implementasi simulator/2/5/gray!45,
+      3/3. Verifikasi dan kalibrasi/5/6/gray!45,
+      4/4. Pembanding (P1)/7/7/blue!45,
+      5/5. Ko-evolusi (P2)/8/10/blue!45,
+      6/6. Eksperimen (P3)/11/13/blue!45,
+      7/7. Analisis dan penulisan/13/16/gray!45} {
+      \node[font=\scriptsize, anchor=west] at (0, -\y+0.1) {\nama};
+      \fill[\w, draw=black] (\a+5, -\y-0.25) rectangle (\b+6, -\y+0.45);
+    }
+    % gerbang
+    \foreach \x/\g in {12/G0\,+\,G1, 16/G2} {
+      \draw[red!70!black, very thick, dashed] (\x, 0.25) -- (\x, -7.5);
+      \node[font=\scriptsize\bfseries, red!70!black, fill=white, inner sep=1pt] at (\x, -7.9) {\g};
+    }
+    % keterangan
+    \fill[blue!45, draw=black] (6, -8.9) rectangle (6.6, -8.5);
+    \node[font=\scriptsize, anchor=west] at (6.7, -8.7) {Blok pelatihan (lokasi ditetapkan G0)};
+    \fill[gray!45, draw=black] (15, -8.9) rectangle (15.6, -8.5);
+    \node[font=\scriptsize, anchor=west] at (15.7, -8.7) {Kegiatan CPU/umum};
+  \end{tikzpicture}}
+  \caption{Diagram Gantt rencana implementasi 16 minggu beserta letak gerbang G0, G1, dan G2}
+  \label{fig:gantt}
+\end{figure}
 
 \subsection{Alat dan Bahan}
-\label{subsec:alat_bahan}
-Alat dan bahan yang diperlukan disajikan pada Tabel~\ref{tab:alat_bahan}. Pemilihan perangkat lunak mengikuti lingkungan yang terbukti dapat mereproduksi pelatihan DRL pada \textcite{skowronski2026adaptive}, yaitu Python dan PyTorch. PettingZoo ditambahkan karena arena melibatkan dua agen. Perangkat utama adalah \textit{MacBook Pro} dengan Apple M5 Pro milik penulis. Perangkat eksternal hanya disiapkan sebagai cadangan, dengan acuan kebutuhan pada \textcite{skowronski2026adaptive} untuk pelatihan dan \textcite{laneve2025stochastic} untuk simulasi berulang. Pembagian tugas keduanya dijelaskan pada Subbab~\ref{subsec:infrastruktur}.
+\label{sec:alat}
 
-\begin{table}[htbp]
-\centering
-\caption{Alat dan bahan implementasi}
-\label{tab:alat_bahan}
-\small
-\begin{tabular}{|p{2.3cm}|p{4.4cm}|p{5.5cm}|}
-\hline
-\textbf{Kategori} & \textbf{Alat atau bahan} & \textbf{Fungsi} \\
-\hline
-Bahasa dan pustaka utama & Python 3.10 atau lebih baru, PyTorch 2.x (backend MPS atau CPU di \textit{MacBook}, CUDA di infrastruktur eksternal) & Implementasi simulator dan jaringan DDQN \\
-\hline
-Antarmuka multi-agen & PettingZoo & Antarmuka \textit{Markov game} dua agen dengan frekuensi keputusan berbeda \\
-\hline
-Komputasi ilmiah & NumPy (termasuk \textit{SeedSequence}), SciPy, Pandas & Pembangkitan \textit{seed}, uji Kolmogorov-Smirnov, uji Wilcoxon, olah data \\
-\hline
-Pemantauan dan versi & TensorBoard, Git, GitHub & Pemantauan kurva pelatihan, pengelolaan versi kode dan konfigurasi \\
-\hline
-Data & API \textit{beaconcha.in}, \textit{BigQuery}, \textit{consensus-specs} & Statistik \textit{slot} kosong, partisipasi \textit{attestation}, blok yatim, dan nilai parameter acuan \\
-\hline
-Perangkat utama & \textit{MacBook Pro} Apple M5 Pro, RAM terpadu dengan kapasitas dicatat pada gerbang G0 & Pengembangan, simulasi paralel multi-inti, verifikasi, validasi, evaluasi, dan pelatihan sejauh lolos gerbang G0 \\
-\hline
-Perangkat eksternal (cadangan) & GPU NVIDIA 24 GB (fasilitas kampus atau sewa awan) dengan CUDA & Hanya untuk kegiatan yang tidak lolos gerbang G0. Acuan: satu GPU RTX 3090 \parencite{skowronski2026adaptive} dan mesin 8 vCPU 64 GB \parencite{laneve2025stochastic} \\
-\hline
-Penyimpanan cadangan & Hardisk eksternal atau penyimpanan awan & Salinan konfigurasi, \textit{checkpoint}, dan log pelatihan \\
-\hline
-\end{tabular}
-\end{table}
-\subsection{Pembagian Infrastruktur}
-\label{subsec:infrastruktur}
-\textit{MacBook Pro} M5 Pro digunakan lebih dulu untuk seluruh pekerjaan. Infrastruktur eksternal baru dipakai jika \textit{MacBook} terbukti tidak mampu menyelesaikan suatu kegiatan sesuai jadwal. Kemampuan itu diukur pada gerbang G0, bukan diperkirakan. Pembagian ini didasarkan pada empat pertimbangan.
-\begin{enumerate}
-	\item Simulator tidak memerlukan GPU. Simulator Gasper berjalan di CPU, dan \textcite{laneve2025stochastic} menjalankannya pada mesin 8 vCPU. Inti CPU \textit{MacBook} dapat dipakai paralel, sehingga tidak ada alasan teknis memindahkan simulator.
-	\item Jaringan agen tergolong kecil. Arsitektur \textit{dueling} [128, 128, 64] ringan dibanding model yang lazim memerlukan GPU besar, dan satu sesi pelatihan pada \textcite{skowronski2026adaptive} sekitar 8 jam pada satu GPU. Karena itu, GPU Apple melalui backend MPS (\textit{Metal Performance Shaders}) atau CPU berpeluang memadai. Kepastiannya baru diperoleh dari pengukuran.
-	\item \textit{MacBook} memiliki keterbatasan. Perangkat ini tidak mendukung CUDA, sehingga operator PyTorch tertentu mungkin belum tersedia pada MPS. Sebagai laptop, pelatihan berhari-hari juga rentan terhadap penurunan kecepatan akibat panas, dan perangkatnya hanya satu.
-	\item Perbandingan harus adil. Hasil pelatihan pada MPS dan CUDA dapat berbeda sedikit karena implementasi numeriknya berbeda. Kegiatan yang hasilnya dibandingkan berpasangan pada Subbab~\ref{subsec:analisis_statistik} karena itu harus dilatih pada jenis perangkat yang sama.
-\end{enumerate}
+Alat dan bahan yang diperlukan disajikan pada Tabel~\ref{tab:alat}. Pemilihan perangkat lunak mengikuti lingkungan yang terbukti dapat mereproduksi pelatihan DRL pada \textcite{skowronski2026adaptive}, yaitu Python dan PyTorch. PettingZoo ditambahkan karena arena melibatkan dua agen dengan frekuensi keputusan berbeda. Perangkat utama adalah MacBook Pro Apple M5 Pro milik penulis. Anggaran untuk sewa komputasi ditetapkan Rp0, sehingga satu-satunya perangkat eksternal adalah GPU kampus atau laboratorium yang dapat dipakai tanpa biaya.
 
-Pembagian kegiatan disajikan pada Tabel~\ref{tab:infrastruktur}. Angka jam pada kelompok B mengacu pada Tabel~\ref{tab:biaya}.
-
-\begin{table}[htbp]
-\centering
-\caption{Pembagian kegiatan antara \textit{MacBook} dan infrastruktur eksternal}
-\label{tab:infrastruktur}
-\small
-\begin{tabular}{|p{2.0cm}|p{4.4cm}|p{2.4cm}|p{3.0cm}|}
-\hline
-\textbf{Kelompok} & \textbf{Kegiatan} & \textbf{Infrastruktur} & \textbf{Alasan} \\
-\hline
-A. Pasti di \textit{MacBook} & Perancangan, implementasi simulator, uji unit VF-01 sampai VF-04, verifikasi VF-05, validasi Kolmogorov-Smirnov, pembanding statis dan berbasis aturan, pengambilan data \textit{on-chain}, evaluasi kebijakan beku, analisis statistik, penulisan & \textit{MacBook} & Hanya memerlukan CPU. Evaluasi di CPU membuat pengukuran akhir sama apa pun perangkat pelatihannya \\
-\hline
-B. \textit{MacBook} jika lolos G0 & Pembanding DRL satu sisi (80 jam), pelatihan ko-evolusioner utama (240 jam), penyerang yang dilatih khusus (80 jam), ablasi (120 jam) & \textit{MacBook}, dipindah jika gagal G0 & Memerlukan pelatihan jaringan, dan kecepatan MPS atau CPU belum diketahui sebelum diukur \\
-\hline
-C. Eksternal, bersyarat & Kegiatan kelompok B yang gagal G0, dan uji skala 1.000 validator jika RAM tidak cukup & GPU NVIDIA kampus atau awan, atau mesin RAM besar & Hanya cadangan, karena menambah biaya dan waktu penyiapan \\
-\hline
-\end{tabular}
+\begin{table}[t]
+  \centering
+  \caption{Alat dan bahan implementasi}
+  \label{tab:alat}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|L{2.1cm}|L{4.0cm}|Y|}
+    \hline
+    \textbf{Kategori} & \textbf{Alat atau bahan} & \textbf{Fungsi} \\ \hline
+    Bahasa dan pustaka utama & Python 3.10 atau lebih baru, PyTorch 2.x (MPS atau CPU di MacBook, CUDA di GPU kampus) & Implementasi simulator dan jaringan DDQN \\ \hline
+    Antarmuka multi-agen & PettingZoo & \textit{Markov game} dua agen dengan frekuensi keputusan berbeda \\ \hline
+    Komputasi ilmiah & NumPy (termasuk \texttt{SeedSequence}), SciPy, Pandas & Pembangkitan \textit{seed}, uji KS, uji Wilcoxon, olah data \\ \hline
+    Pemantauan dan versi & TensorBoard, Git, GitHub & Kurva pelatihan, versi kode dan konfigurasi \\ \hline
+    Data & Dataset \textit{reward} Beacon Chain \parencite{yan2025data}; API beaconcha.in; rilis \texttt{consensus-specs} yang dikunci & Kalibrasi \textit{reward}, rasio slot kosong, partisipasi \textit{attestation}, nilai acuan parameter \\ \hline
+    Perangkat utama & MacBook Pro Apple M5 Pro & Pengembangan, simulasi, verifikasi, validasi, evaluasi, dan pelatihan yang lolos G0 \\ \hline
+    Perangkat eksternal (bersyarat) & GPU kampus atau laboratorium dengan CUDA, tanpa biaya & Hanya untuk blok pelatihan yang gagal G0; acuan kebutuhan satu GPU RTX 3090 \parencite{skowronski2026adaptive} \\ \hline
+    Penyimpanan cadangan & Diska eksternal atau penyimpanan awan gratis & Salinan konfigurasi, \textit{checkpoint}, dan log \\ \hline
+  \end{tabularx}
 \end{table}
 
-Keputusan pada gerbang G0 mengikuti aturan berikut.
+\subsection{Pembagian Infrastruktur dan Gerbang G0}
+\label{sec:g0}
+
+MacBook dipakai lebih dulu untuk seluruh pekerjaan, dan perangkat eksternal baru dipakai jika MacBook terbukti tidak mampu menyelesaikan suatu blok pelatihan sesuai jadwal. Pembagian ini didasarkan pada empat pertimbangan.
 \begin{enumerate}
-	\item Ukur kecepatan pelatihan (langkah per detik) pada \textit{MacBook} dengan backend MPS dan CPU, lalu pilih yang tercepat. Ukur juga kebutuhan memori simulator pada 128 dan 256 validator, lalu ekstrapolasikan ke 1.000 validator.
-	\item Proyeksikan jam setiap kegiatan kelompok B dari kecepatan terukur dan jumlah langkah hingga konvergen pada uji asap.
-	\item Suatu kegiatan tetap di \textit{MacBook} jika proyeksi jamnya, dibagi 0,7 untuk memperhitungkan jeda akibat panas dan pemakaian lain, tidak melebihi alokasi kalendernya pada Tabel~\ref{tab:jadwal}. Jika melebihi, kegiatan dipindah ke infrastruktur eksternal.
-	\item Uji skala 1.000 validator tetap di \textit{MacBook} jika proyeksi memorinya paling banyak 75\% dari RAM. Jika lebih, uji ini dipindah ke mesin dengan RAM lebih besar.
+  \item \textbf{Simulator tidak memerlukan GPU.} Model acuan Gasper dijalankan pada mesin 8 vCPU \parencite{laneve2025stochastic}, sehingga simulator dapat berjalan paralel di inti CPU MacBook.
+  \item \textbf{Jaringan agen tergolong kecil.} Arsitektur \textit{dueling} [128, 128, 64] ringan, dan satu sesi pelatihan pada \textcite{skowronski2026adaptive} sekitar 8 jam per 200 ribu langkah pada satu GPU. GPU Apple melalui \textit{backend} MPS atau CPU berpeluang memadai, tetapi kepastiannya baru diperoleh dari pengukuran.
+  \item \textbf{MacBook memiliki keterbatasan.} Perangkat ini tidak mendukung CUDA, sebagian operator PyTorch mungkin belum tersedia pada MPS, dan pelatihan berhari-hari rentan melambat akibat panas.
+  \item \textbf{Perbandingan harus adil.} Hasil pelatihan pada MPS dan CUDA dapat berbeda sedikit. Karena itu, semua pertahanan yang hasilnya dibandingkan berpasangan, yaitu RL tunggal, MARL utama, varian ablasi, dan titik Pareto, dilatih pada jenis perangkat yang sama, sedangkan seluruh evaluasi kebijakan beku selalu dijalankan di CPU MacBook dengan presisi float32.
 \end{enumerate}
 
-Dua aturan menjaga agar hasil tetap sebanding. Pertama, pembanding DRL satu sisi, pelatihan ko-evolusioner utama, dan ablasi berada pada jenis perangkat yang sama karena hasilnya dibandingkan berpasangan. Jika salah satunya gagal G0, ketiganya dipindah bersama atau cakupan kegiatan yang gagal dikurangi sesuai R8. Kedua, evaluasi kebijakan beku selalu dijalankan di CPU \textit{MacBook} dengan presisi \textit{float32}. Spesifikasi perangkat, versi Python dan PyTorch, backend, dan \textit{master seed} dicatat untuk setiap eksperimen.
+Gerbang G0 diputuskan berdasarkan lima bukti terukur pada Tabel~\ref{tab:bukti-g0}. Dari bukti tersebut dihitung faktor perlambatan setiap blok pelatihan $b$:
+\begin{equation}
+  f_b = \frac{T^{\mathrm{proy}}_{b}}{J_b}, \qquad
+  \rho_b = \frac{C_b}{J_b}, \qquad
+  C_b = 24 \times h_b \times \eta
+  \label{eq:g0}
+\end{equation}
+dengan $T^{\mathrm{proy}}_{b}$ adalah proyeksi jam blok $b$ dari kecepatan terukur, $J_b$ adalah anggaran jam pada Tabel~\ref{tab:komputasi}, $C_b$ adalah kapasitas jam blok tersebut, $h_b$ adalah jumlah hari kalender blok, dan $\eta = 0{,}7$ adalah ketersediaan MacBook setelah memperhitungkan jeda akibat panas, pemakaian lain, dan gangguan. Blok $b$ tetap di MacBook jika $f_b \leq \rho_b$. Nilai $\rho_b$ untuk setiap blok tercantum pada Tabel~\ref{tab:komputasi}.
+
+\begin{table}[t]
+  \centering
+  \caption{Bukti terukur untuk keputusan gerbang G0}
+  \label{tab:bukti-g0}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|c|L{3.1cm}|Y|L{3.0cm}|}
+    \hline
+    \textbf{ID} & \textbf{Bukti} & \textbf{Cara pengukuran} & \textbf{Ambang keputusan} \\ \hline
+    B1 & Kecepatan pelatihan (langkah per detik) & Uji asap 20 ribu langkah ko-evolusi pada 128 validator dengan \textit{backend} MPS dan CPU & \textit{Backend} tercepat yang lolos B5 dipakai \\ \hline
+    B2 & Proyeksi jam setiap blok $T^{\mathrm{proy}}_{b}$ & Jumlah langkah per sesi (acuan 200 ribu, \textcite{skowronski2026adaptive}) dibagi kecepatan B1, dikali jumlah sesi pada Tabel~\ref{tab:komputasi} & $f_b \leq \rho_b$ (Persamaan~\eqref{eq:g0}) \\ \hline
+    B3 & Ketahanan termal & Pelatihan tanpa henti selama 6 jam; rasio kecepatan akhir terhadap awal & Jika rasio $< 0{,}85$, $\eta$ diturunkan menjadi 0,6 lalu B2 dihitung ulang \\ \hline
+    B4 & Kebutuhan memori & Profil memori simulator pada 128 dan 256 validator, diekstrapolasi ke 1.000 validator & Uji 1.000 validator di MacBook jika $\leq 75\%$ RAM; selainnya dibatasi pada skala terbesar yang memenuhi \\ \hline
+    B5 & Kesesuaian numerik MPS & 1.000 pembaruan identik di MPS dan CPU; bandingkan nilai \textit{loss} & Selisih relatif $\leq 10^{-3}$ dan tanpa operator yang tidak didukung; selainnya pakai CPU \\ \hline
+  \end{tabularx}
+\end{table}
+
+Karena anggaran sewa bernilai Rp0, blok yang gagal G0 tidak dapat dipindahkan ke komputasi awan berbayar. Ketersediaan GPU kampus juga belum pasti, sehingga konfirmasi tertulis dari laboratorium mengenai jatah GPU diminta sejak minggu 3 dan harus diperoleh sebelum G0. Jika GPU kampus tidak tersedia, cakupan blok yang gagal dikurangi bertahap sesuai urutan yang ditetapkan sebelumnya, sehingga keputusan tidak dibuat secara ad hoc. Urutan pengurangan tersebut melindungi bagian yang dipakai untuk uji hipotesis utama, yaitu 10 \textit{seed} RL tunggal dan 10 \textit{seed} MARL utama. Seluruh aturan keputusan G0 dirangkum pada Algoritma~\ref{alg:g0}.
+
+\begin{algorithm}[t]
+  \caption{Keputusan gerbang G0 dengan anggaran sewa Rp0}
+  \label{alg:g0}
+  \begin{algorithmic}[1]
+    \Require Bukti B1--B5, anggaran $J_b$ dan kapasitas $C_b$ untuk $b \in \{\mathrm{P1}, \mathrm{P2}, \mathrm{P3}\}$, status konfirmasi GPU kampus
+    \Ensure Lokasi dan cakupan setiap blok pelatihan
+    \STATE Pilih \textit{backend} tercepat yang lolos B5; jika B3 $< 0{,}85$ maka $\eta \leftarrow 0{,}6$
+    \FORALL{blok $b$}
+      \STATE Hitung $f_b$ dan $\rho_b$ dengan Persamaan~\eqref{eq:g0}
+      \IF{$f_b \leq \rho_b$}
+        \STATE Lokasi$(b) \leftarrow$ MacBook
+      \ELSIF{GPU kampus terkonfirmasi}
+        \STATE Lokasi$(b) \leftarrow$ GPU kampus; pindahkan juga blok lain yang dibandingkan berpasangan dengan $b$
+      \ELSIF{$b = \mathrm{P3}$}
+        \STATE Terapkan berurutan sampai $T^{\mathrm{proy}}_{b} \leq C_b$: \textit{seed best-response} $5 \rightarrow 3$; \textit{seed} Pareto $3 \rightarrow 2$; \textit{seed} ablasi tanpa kumpulan $5 \rightarrow 3$
+      \ELSE
+        \STATE Pinjam paling banyak 7 hari dari P3 ($C_{\mathrm{P2}} \leftarrow 470{,}4$ jam); jika masih kurang, ubah konfigurasi latih utama dari 128 menjadi 64 validator
+        \IF{$T^{\mathrm{proy}}_{b} > C_b$}
+          \STATE Laporkan kepada pembimbing sebagai deviasi jadwal dan catat sebagai batasan
+        \ENDIF
+      \ENDIF
+    \ENDFOR
+    \IF{B4 $> 75\%$ RAM pada 1.000 validator}
+      \STATE Batasi uji skala pada jumlah validator terbesar yang memenuhi B4
+    \ENDIF
+    \STATE Catat spesifikasi perangkat, versi pustaka, \textit{backend}, dan \textit{master seed}
+  \end{algorithmic}
+\end{algorithm}
 
 \subsection{Lingkungan dan Konfigurasi}
-\label{subsec:konfigurasi}
-Konfigurasi awal disajikan pada Tabel~\ref{tab:konfigurasi}. Nilai hiperparameter agen diambil dari konfigurasi yang sudah teruji pada \textcite{skowronski2026adaptive}, sedangkan parameter kumpulan penyerang diambil dari \textcite{wushishi2026coadam}. Nilai ini menjadi titik awal dan dapat disetel ulang jika pelatihan tidak konvergen. Rentang parameter konsensus pada Tabel~\ref{tab:batas_parameter} dikalibrasi pada tahap ini dengan syarat perilaku normal simulator tetap lolos KNF-01.
+\label{sec:konfigurasi}
 
-\begin{table}[htbp]
-\centering
-\caption{Konfigurasi awal arena}
-\label{tab:konfigurasi}
-\small
-\begin{tabular}{|p{4.6cm}|p{4.2cm}|p{3.4cm}|}
-\hline
-\textbf{Komponen} & \textbf{Nilai awal} & \textbf{Dasar} \\
-\hline
-Arsitektur jaringan kedua agen & \textit{Dueling}, lapisan [128, 128, 64], ReLU & \textcite{skowronski2026adaptive} \\
-\hline
-Laju belajar dan pengoptimal & $10^{-4}$, Adam & \textcite{skowronski2026adaptive} \\
-\hline
-Faktor diskon $\gamma$ & 0,99 & \textcite{skowronski2026adaptive} \\
-\hline
-Ukuran \textit{batch} dan \textit{replay buffer} & 64 dan 50.000 transisi & \textcite{skowronski2026adaptive} \\
-\hline
-Pembaruan jaringan target & Setiap 1.000 langkah & \textcite{skowronski2026adaptive} \\
-\hline
-Eksplorasi $\epsilon$ & 1,0 menuju 0,1 dalam 100.000 langkah & \textcite{skowronski2026adaptive} \\
-\hline
-PER & Eksponen prioritas 0,6, koreksi bobot 0,4 menuju 1,0 & \textcite{skowronski2026adaptive} \\
-\hline
-Kumpulan penyerang & $K = 10$, $p_{\text{pool}} = 0{,}30$, potret setiap 500 episode & \textcite{wushishi2026coadam} \\
-\hline
-Panjang episode & 100 \textit{epoch} (3.200 \textit{slot}) & Mengikuti 100 langkah per episode \parencite{wushishi2026coadam} \\
-\hline
-Jumlah validator & 13 (verifikasi), 64, 128, 256 (utama), 1.000 (uji skala) & Subbab~\ref{sec:ruang_lingkup} \\
-\hline
-Porsi \textit{stake} penyerang & 0,10; 0,20; 0,30 & Di bawah sepertiga (Subbab~\ref{subsec:ambang}) \\
-\hline
-\textit{Seed} & Satu \textit{master seed} ditetapkan sebelum eksperimen, diturunkan dengan \textit{SeedSequence} & \textcite{skowronski2026adaptive} \\
-\hline
-\end{tabular}
+Konfigurasi awal disajikan pada Tabel~\ref{tab:konfigurasi}. Nilai hiperparameter agen diambil dari konfigurasi yang sudah teruji pada \textcite{skowronski2026adaptive}, sedangkan parameter kumpulan penyerang diambil dari \textcite{wushishi2026coadam}. Nilai ini menjadi titik awal dan dapat disetel ulang jika pelatihan tidak konvergen. Pelatihan hanya memakai porsi \textit{stake} penyerang 0,20, 128 validator, dan latensi hasil kalibrasi, sedangkan kondisi lain disisihkan untuk uji generalisasi pada Tabel~\ref{tab:mitigasi-generalisasi}.
+
+\begin{table}[t]
+  \centering
+  \caption{Konfigurasi awal arena}
+  \label{tab:konfigurasi}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|L{3.4cm}|Y|L{3.0cm}|}
+    \hline
+    \textbf{Komponen} & \textbf{Nilai awal} & \textbf{Dasar} \\ \hline
+    Arsitektur jaringan kedua agen & \textit{Dueling}, lapisan [128, 128, 64], ReLU & \textcite{skowronski2026adaptive} \\ \hline
+    Laju belajar dan pengoptimal & $10^{-4}$, Adam & \textcite{skowronski2026adaptive} \\ \hline
+    Faktor diskon $\gamma$ & 0,99 & \textcite{skowronski2026adaptive} \\ \hline
+    Ukuran \textit{batch} dan \textit{replay buffer} & 64 dan 50.000 transisi & \textcite{skowronski2026adaptive} \\ \hline
+    Pembaruan jaringan target & Setiap 1.000 langkah & \textcite{skowronski2026adaptive} \\ \hline
+    Eksplorasi $\epsilon$ & 1,0 menuju 0,1 dalam 100.000 langkah & \textcite{skowronski2026adaptive} \\ \hline
+    PER & Eksponen prioritas 0,6; koreksi bobot 0,4 menuju 1,0 & \textcite{skowronski2026adaptive} \\ \hline
+    Kumpulan penyerang & $K = 10$, $p_{\mathrm{pool}} = 0{,}30$, potret setiap 500 episode & \textcite{wushishi2026coadam} \\ \hline
+    Panjang episode & 100 \textit{epoch} (3.200 slot) & 100 langkah per episode \parencite{wushishi2026coadam} \\ \hline
+    Jumlah validator & 13 (verifikasi), 128 (latih), 64 dan 256 (uji), hingga 1.000 (uji skala) & Subbab~\ref{sec:lingkup} \\ \hline
+    Porsi \textit{stake} penyerang & 0,20 (latih); 0,10 dan 0,30 (uji) & Di bawah sepertiga (Subbab~\ref{sec:ambang-penyerang}) \\ \hline
+    \textit{Seed} & Satu \textit{master seed} diturunkan dengan \texttt{SeedSequence} & \textcite{skowronski2026adaptive} \\ \hline
+  \end{tabularx}
 \end{table}
 
-Pelatihan dinyatakan konvergen jika tiga syarat terpenuhi bersamaan selama 5.000 langkah, mengikuti \textcite{skowronski2026adaptive}. Pertama, rata-rata bergerak \textit{reward} 10.000 langkah berada dalam rentang $\pm 2\%$ dari rata-rata 20.000 langkah. Kedua, norma gradien di bawah 0,01. Ketiga, kinerja pada episode validasi tidak lagi naik lebih dari 0,01 selama 10.000 langkah. Pada pelatihan ko-evolusioner, syarat keempat ditambahkan, yaitu \textit{exploitability} terhadap kumpulan penyerang tidak berubah lebih dari 5\% antara dua potret berurutan. Syarat ini perlu karena lawan terus berubah sehingga \textit{reward} yang stabil saja belum cukup menunjukkan konvergensi.
+Syarat konvergensi AS-1 terdiri atas empat kondisi yang harus terpenuhi bersamaan selama 5.000 langkah. Tiga kondisi pertama mengikuti \textcite{skowronski2026adaptive}: rata-rata bergerak \textit{reward} 10.000 langkah berada dalam rentang $\pm 2\%$ dari rata-rata 20.000 langkah, norma gradien di bawah 0,01, dan kinerja episode validasi tidak lagi naik lebih dari 0,01 selama 10.000 langkah. Kondisi keempat ditambahkan untuk pelatihan ko-evolusioner, yaitu \textit{exploitability} terhadap kumpulan penyerang tidak berubah lebih dari 5\% antara dua potret berurutan. Kondisi ini diperlukan karena lawan terus berubah sehingga \textit{reward} yang stabil belum cukup menunjukkan konvergensi \parencite{wushishi2026coadam}.
 
-\subsection{Estimasi Biaya}
-\label{subsec:biaya}
-Seluruh perangkat lunak dan data yang digunakan bersifat gratis. Perangkat utama adalah \textit{MacBook} yang sudah dimiliki, sehingga biaya tambahannya hanya listrik. Kebutuhan komputasi diperkirakan pada Tabel~\ref{tab:biaya} dengan acuan satu sesi pelatihan DRL sekitar 8 jam \parencite{skowronski2026adaptive} dan batas 24 jam per sesi pada KNF-05. Jam pada tabel adalah anggaran rencana dan dikalibrasi ulang dengan hasil benchmark pada gerbang G0.
+\subsection{Estimasi Kebutuhan Komputasi dan Biaya}
+\label{sec:biaya}
 
-\begin{table}[htbp]
-\centering
-\caption{Estimasi kebutuhan komputasi}
-\label{tab:biaya}
-\small
-\begin{tabular}{|p{3.8cm}|p{3.4cm}|p{1.9cm}|p{2.7cm}|}
-\hline
-\textbf{Kegiatan} & \textbf{Perhitungan} & \textbf{Jam komputasi} & \textbf{Lokasi awal} \\
-\hline
-Verifikasi, kalibrasi, pembanding statis dan berbasis aturan & Hanya CPU & 0 & \textit{MacBook} \\
-\hline
-Pembanding DRL satu sisi & 10 \textit{seed} $\times$ 8 jam & 80 & \textit{MacBook}, bersyarat G0 \\
-\hline
-Pelatihan ko-evolusioner utama & 10 \textit{seed} $\times$ 24 jam & 240 & \textit{MacBook}, bersyarat G0 \\
-\hline
-Penyerang yang dilatih khusus melawan pertahanan beku & 4 pertahanan $\times$ 5 \textit{seed} $\times$ 4 jam & 80 & \textit{MacBook}, bersyarat G0 \\
-\hline
-Ablasi & 3 varian $\times$ 5 \textit{seed} $\times$ 8 jam & 120 & \textit{MacBook}, bersyarat G0 \\
-\hline
-\textbf{Total} & & \textbf{520} & \\
-\hline
-\end{tabular}
+Seluruh perangkat lunak dan data yang digunakan bersifat gratis. Perangkat utama adalah MacBook yang sudah dimiliki, sehingga biaya tambahannya hanya listrik, dan anggaran sewa komputasi ditetapkan Rp0. Kebutuhan komputasi dihitung sekali pada Tabel~\ref{tab:komputasi} dengan acuan satu sesi pelatihan DRL sekitar 8 jam \parencite{skowronski2026adaptive} dan batas 24 jam per sesi pada KNF-05. Kegiatan yang hanya memerlukan CPU, yaitu verifikasi, kalibrasi, pembanding statis dan heuristik, serta evaluasi kebijakan beku, tidak dimasukkan ke anggaran karena berjalan di inti CPU dan tidak bersaing dengan blok pelatihan.
+
+Varian ablasi dan titik Pareto dilatih dengan anggaran tereduksi 8 jam per sesi. Agar adil, keduanya dibandingkan dengan \textit{checkpoint} MARL utama pada jumlah langkah yang sama, bukan dengan kebijakan akhir MARL utama. Varian tanpa \textit{action masking} hanya dijalankan dengan satu \textit{seed} karena tujuannya menunjukkan jumlah pelanggaran ketika batas tidak ditegakkan, bukan untuk uji statistik. Titik Pareto dengan $w_4 = 0$ sekaligus berfungsi sebagai ablasi tanpa suku biaya.
+
+\begin{table}[t]
+  \centering
+  \caption{Estimasi kebutuhan komputasi per blok pelatihan}
+  \label{tab:komputasi}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|c|Y|L{3.6cm}|c|c|c|c|}
+    \hline
+    \textbf{Blok} & \textbf{Kegiatan} & \textbf{Perhitungan} & \textbf{$J_b$ (jam)} & \textbf{Hari} & \textbf{$C_b$ (jam)} & \textbf{$\rho_b$} \\ \hline
+    P1 & RL tunggal & 10 \textit{seed} $\times$ 8 jam & 80 & 7 & 117,6 & 1,47 \\ \hline
+    P2 & MARL ko-evolusioner utama & 10 \textit{seed} $\times$ 24 jam & 240 & 21 & 352,8 & 1,47 \\ \hline
+    \multirow{3}{*}{P3} & Penyerang \textit{best-response} & 4 pertahanan $\times$ 5 \textit{seed} $\times$ 4 jam = 80 & \multirow{3}{*}{200} & \multirow{3}{*}{21} & \multirow{3}{*}{352,8} & \multirow{3}{*}{1,76} \\ \cline{2-3}
+     & Ablasi & Tanpa kumpulan (5 \textit{seed}) dan tanpa \textit{masking} (1 \textit{seed}) $\times$ 8 jam = 48 & & & & \\ \cline{2-3}
+     & Titik Pareto & $w_4 \in \{0;\ \tfrac{1}{2}w_4^{*};\ 2w_4^{*}\}$ $\times$ 3 \textit{seed} $\times$ 8 jam = 72 & & & & \\ \hline
+    \multicolumn{3}{|r|}{\textbf{Total}} & \textbf{520} & \textbf{49} & \textbf{823,2} & \textbf{1,58} \\ \hline
+  \end{tabularx}
 \end{table}
 
-Jika dijalankan berurutan di \textit{MacBook}, 520 jam setara sekitar 22 hari tanpa henti. Jendela kalender pelatihan dan eksperimen (minggu 7 sampai 13) mencakup sekitar 49 hari. Dengan asumsi \textit{MacBook} aktif 70\% waktu, kapasitasnya sekitar 34 hari, Jika dijalankan berurutan di \textit{MacBook}, 520 jam setara sekitar 22 hari tanpa henti. Jendela kalender pelatihan dan eksperimen (minggu 7 sampai 13) mencakup sekitar 49 hari. Dengan asumsi \textit{MacBook} aktif 70\% dari waktu kalender, kapasitas efektifnya sekitar 34 hari. Seluruh kegiatan tetap selesai dalam jendela ini selama \textit{MacBook} tidak lebih dari sekitar 1,5 kali lebih lambat daripada anggaran jam. Jika lebih lambat, kegiatan yang melampaui batas tersebut dipindah sesuai gerbang G0. Pelatihan beberapa \textit{seed} secara paralel pada inti yang berbeda dapat menambah margin ini. Batas tersebut diuji pada gerbang G0. Pelatihan beberapa \textit{seed} secara paralel pada inti yang berbeda dapat menambah margin ini. Batas tersebut diuji pada gerbang G0.
-
-Infrastruktur eksternal hanya dipakai untuk kegiatan yang tidak lolos G0. Pilihan pertama adalah GPU kampus atau laboratorium, yang biayanya di luar anggaran penelitian. Jika tidak tersedia, GPU disewa dari penyedia komputasi awan. Dengan tarif sewa RTX 3090 sekitar US\$0,50 per jam, memindahkan seluruh 520 jam membutuhkan sekitar US\$260. Dengan cadangan 30\% untuk pengulangan, batas atas anggarannya sekitar US\$340. Angka ini adalah batas atas, bukan perkiraan utama. Setelah G0, anggaran dihitung ulang sesuai jam yang benar-benar dipindah.
-% Sumber tarif: halaman harga RunPod (https://www.runpod.io/gpu-instance/pricing), dicek November 2026. Perbarui sebelum laporan final.
+Interpretasi tabel tersebut adalah sebagai berikut. Jika dijalankan berurutan tanpa henti, 520 jam setara sekitar 22 hari. Jendela pelatihan pada minggu 7 sampai 13 mencakup 49 hari, dan dengan ketersediaan 70\% kapasitas efektifnya 823,2 jam. Dengan demikian, seluruh blok selesai sesuai jadwal selama MacBook tidak lebih lambat dari anggaran jam dengan faktor $\rho_b$ masing-masing, yaitu sekitar 1,5 kali untuk P1 dan P2 serta 1,8 kali untuk P3. Batas ini diuji sekali pada G0 menggunakan Algoritma~\ref{alg:g0}. Pelatihan beberapa \textit{seed} secara paralel pada inti yang berbeda dapat menambah kapasitas, tetapi tidak diperhitungkan agar estimasinya konservatif. Jika suatu blok gagal G0 dan GPU kampus tersedia, biayanya tetap Rp0. Jika tidak tersedia, pengurangan cakupan pada Algoritma~\ref{alg:g0} dapat menurunkan P3 hingga 128 jam, sehingga P3 masih selesai tepat waktu untuk faktor perlambatan sampai 2,76.
 
 \section{Desain Pengujian dan Evaluasi}
-\label{sec:desain_pengujian}
+\label{sec:pengujian}
+
 Pengujian dibagi menjadi tiga bagian. Verifikasi memastikan simulator dan agen dibangun dengan benar. Validasi memastikan simulator mewakili Gasper. Eksperimen menjawab RQ2 dan RQ3 serta menguji hipotesis.
 
 \subsection{Verifikasi}
-\label{subsec:verifikasi}
-Rencana verifikasi disajikan pada Tabel~\ref{tab:verifikasi}. Verifikasi dilakukan sejak tahap implementasi dan diulang setiap kali kode berubah.
+\label{sec:verifikasi}
 
-\begin{table}[htbp]
-\centering
-\caption{Rencana verifikasi}
-\label{tab:verifikasi}
-\small
-\begin{tabular}{|p{1.0cm}|p{3.1cm}|p{4.6cm}|p{3.5cm}|}
-\hline
-\textbf{ID} & \textbf{Objek} & \textbf{Metode} & \textbf{Kriteria lulus} \\
-\hline
-VF-01 & Justifikasi dan finalisasi & Uji unit pada kasus batas, misalnya suara tepat dua pertiga dan kurang satu suara & Seluruh kasus sesuai Persamaan~\eqref{eq:justified} \\
-\hline
-VF-02 & \textit{Reward} dan penalti & Hitung manual dibandingkan keluaran simulator untuk \textit{reward} dasar, \textit{slashing} 1/32, batas inklusi, dan \textit{inactivity leak} & Selisih nol \\
-\hline
-VF-03 & \textit{Action masking} & Uji properti pada 10.000 \textit{state} acak, meniru rangkaian uji kasus tepi \textcite{skowronski2026adaptive} & Tidak ada aksi ilegal yang lolos \\
-\hline
-VF-04 & Determinisme & Dua kali menjalankan simulasi dan evaluasi kebijakan dengan \textit{seed} yang sama di CPU \textit{MacBook} (\textit{float32}) & Keluaran identik (KNF-03) \\
-\hline
-VF-05 & Reproduksi model acuan & Konfigurasi 13 validator dan latensi 12,6 detik seperti \textcite{laneve2025stochastic} & Kriteria keberhasilan pertama (KNF-01) \\
-\hline
-\end{tabular}
+Rencana verifikasi disajikan pada Tabel~\ref{tab:verifikasi}. VF-00 sampai VF-04 dijalankan sejak implementasi dan diulang setiap kali kode berubah, VF-05 dijalankan sekali sebelum G1, dan VF-06 dijalankan sebelum setiap eksperimen komparatif.
+
+\begin{table}[t]
+  \centering
+  \caption{Rencana verifikasi}
+  \label{tab:verifikasi}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|L{0.9cm}|L{2.3cm}|Y|L{2.6cm}|}
+    \hline
+    \textbf{ID} & \textbf{Objek} & \textbf{Metode} & \textbf{Kriteria lulus} \\ \hline
+    VF-00 & Versi spesifikasi & Mencocokkan konstanta simulator dengan satu rilis \texttt{consensus-specs} yang dikunci; selisih dengan nilai \textcite{laneve2025stochastic} dicatat & Seluruh konstanta tercatat dengan sumber versinya \\ \hline
+    VF-01 & Justifikasi dan finalisasi & Uji unit pada kasus batas, misalnya suara tepat dua pertiga dan kurang satu suara & Sesuai Persamaan~\eqref{eq:justified} \\ \hline
+    VF-02 & \textit{Reward} dan penalti & Hitung manual dibandingkan keluaran simulator untuk \textit{reward} dasar, \textit{slashing}, batas inklusi, dan \textit{inactivity leak} & Selisih nol \\ \hline
+    VF-03 & \textit{Action masking} & Uji properti pada 10.000 \textit{state} acak dengan kasus tepi rentang dan pergeseran kumulatif & Tidak ada aksi ilegal yang lolos (AV-4) \\ \hline
+    VF-04 & Determinisme & Dua kali menjalankan simulasi dan evaluasi dengan \textit{seed} yang sama di CPU (float32) & Keluaran identik (KNF-03) \\ \hline
+    VF-05 & Reproduksi model acuan & 13 validator, latensi 12,6 detik, 10.000 replikasi, dengan dua varian penanda \textit{checkpoint} (32 dan 64 slot) & AV-1 dan AV-2 \\ \hline
+    VF-06 & Kesetaraan skenario & \textit{Hash} konfigurasi, daftar \textit{seed}, dan batas aksi dibandingkan antarpertahanan & Identik untuk keempat pertahanan (Tabel~\ref{tab:setara}) \\ \hline
+  \end{tabularx}
 \end{table}
 
-VF-05 memerlukan perhatian khusus karena model \textcite{laneve2025stochastic} tidak konsisten soal panjang \textit{epoch}. Karena itu, verifikasi dijalankan pada dua varian, yaitu \textit{checkpoint} setiap 32 \textit{slot} dan setiap 64 \textit{slot}. Varian yang paling mendekati angka acuan dipakai untuk verifikasi, dan perbedaannya dilaporkan sebagai temuan. Eksperimen utama tetap memakai 32 \textit{slot} sesuai Subbab~\ref{sec:gasper}. Determinisme pada VF-04 dinilai pada simulator dan evaluasi di CPU. Pelatihan pada MPS atau CUDA dapat berbeda sedikit antarperangkat, sehingga keterulangannya dinilai secara statistik melalui 10 \textit{seed}, bukan identik bit demi bit.
+VF-05 memerlukan perhatian khusus karena model \textcite{laneve2025stochastic} menyebut \textit{epoch} 32 slot, tetapi fungsi penanda \textit{checkpoint}-nya memakai kelipatan 64. Karena itu, verifikasi dijalankan pada kedua varian. Varian yang paling mendekati angka acuan dipakai untuk verifikasi, dan perbedaannya dilaporkan sebagai temuan, sedangkan eksperimen utama tetap memakai 32 slot. Determinisme pada VF-04 dinilai pada simulator dan evaluasi di CPU. Pelatihan pada MPS atau CUDA dapat berbeda sedikit antarperangkat, sehingga keterulangannya dinilai secara statistik melalui AS-2 dan AS-3, bukan identik bit demi bit.
 
 \subsection{Validasi}
-\label{subsec:validasi}
-Validasi dilakukan dengan dua cara. Pertama, validasi statistik. Distribusi rasio \textit{slot} kosong, tingkat partisipasi \textit{attestation}, dan rasio blok yatim pada simulator dibandingkan dengan data \textit{on-chain} menggunakan uji Kolmogorov-Smirnov. Simulator dinyatakan valid jika $p > 0{,}05$, mengikuti \textcite{skowronski2026adaptive} yang memperoleh $D = 0{,}032$ dan $p = 0{,}78$ pada simulatornya. Kedua, validasi perilaku. Agen penyerang yang dilatih melawan pertahanan statis diharapkan menemukan kembali pola yang sudah dikenal, misalnya penahanan suara yang mirip \textit{balancing}. Pemeriksaan ini meniru \textcite{wushishi2026coadam}, ketika penyerang yang belajar secara mandiri memilih aksi berdampak tinggi. Jika agen penyerang tidak menemukan pola yang sudah terbukti efektif, ruang aksi atau \textit{reward}-nya perlu diperbaiki sebelum eksperimen dilanjutkan.
+\label{sec:validasi}
 
-Validasi ini tidak menjamin hasil simulasi sama dengan jaringan nyata. \textcite{wushishi2026coadam} menunjukkan bahwa kinerja di uji fisik (0,9975) dapat berbeda jauh dari simulasi (0,8363). Karena itu, kesimpulan tugas akhir ini dibatasi pada lingkungan simulasi, dan ketahanan hasil diperiksa melalui uji sensitivitas terhadap latensi dan skala jaringan.
+Validasi dilakukan dengan dua cara. Pertama, validasi statistik sesuai AV-3. Sampel 1.000 \textit{epoch} diambil secara acak dari periode 15 September 2022 sampai 15 September 2023 agar sama dengan cakupan dataset \textcite{yan2025data}. Rasio slot kosong dan tingkat partisipasi \textit{attestation} diambil dari API beaconcha.in, sedangkan \textit{reward} \textit{attestation} per validator per \textit{epoch} diambil dari dataset \textcite{yan2025data} lalu dinormalisasi terhadap saldo efektif. Kedua, validasi perilaku. Agen penyerang yang dilatih melawan pertahanan statis diharapkan menemukan kembali pola yang sudah dikenal, misalnya penahanan suara yang mirip \textit{balancing}, sebagaimana SquirRL menemukan kembali strategi \textit{selfish mining} optimal \parencite{hou2021squirrl}. Jika pola tersebut tidak muncul, ruang aksi atau \textit{reward} penyerang diperbaiki sebelum eksperimen dilanjutkan.
+
+Validasi ini tidak menjamin hasil simulasi sama dengan jaringan nyata. \textcite{wushishi2026coadam} menunjukkan bahwa tingkat mitigasi pada uji fisik (0,9975) dapat berbeda jauh dari simulasi (0,8363). Karena itu, kesimpulan tugas akhir ini dibatasi sesuai Subbab~\ref{sec:realisme}, dan ketahanan hasil diperiksa melalui uji sensitivitas terhadap latensi, skala jaringan, dan interval keputusan pertahanan.
 
 \subsection{Rancangan Eksperimen}
-\label{subsec:rancangan_eksperimen}
-Variabel eksperimen disajikan pada Tabel~\ref{tab:variabel}. Eksperimen utama memakai seluruh kombinasi jenis pertahanan dan rezim penyerang pada konfigurasi dasar, yaitu 128 validator dengan porsi \textit{stake} penyerang 0,20. Faktor lain diubah satu per satu pada uji sensitivitas agar jumlah eksperimen tetap terjangkau.
+\label{sec:eksperimen}
 
-\begin{table}[htbp]
-\centering
-\caption{Variabel eksperimen}
-\label{tab:variabel}
-\small
-\begin{tabular}{|p{2.4cm}|p{3.2cm}|p{6.6cm}|}
-\hline
-\textbf{Jenis} & \textbf{Variabel} & \textbf{Level} \\
-\hline
-Bebas (utama) & Jenis pertahanan & Statis, berbasis aturan, DRL satu sisi, MARL ko-evolusioner \\
-\hline
-Bebas (utama) & Rezim penyerang & Terskenario (\textit{balancing}, penahanan blok, \textit{censorship}), adaptif selama pengujian, dilatih khusus melawan pertahanan beku \parencite{wushishi2026coadam} \\
-\hline
-Bebas (sensitivitas) & Porsi \textit{stake} penyerang & 0,10; 0,20; 0,30 \\
-\hline
-Bebas (sensitivitas) & Jumlah validator & 64, 128, 256, dan 1.000 untuk uji skala \\
-\hline
-Bebas (sensitivitas) & Latensi & Hasil kalibrasi \textit{on-chain} dan 12,6 detik \parencite{laneve2025stochastic} \\
-\hline
-Terikat & Metrik keamanan dan biaya & Tabel~\ref{tab:metrik} \\
-\hline
-Kontrol & Invarian protokol & Ambang dua pertiga, panjang \textit{slot} dan \textit{epoch}, aturan pemilihan rantai \\
-\hline
-\end{tabular}
+Variabel eksperimen disajikan pada Tabel~\ref{tab:variabel}. Eksperimen utama memakai seluruh kombinasi jenis pertahanan dan rezim penyerang pada kondisi latih, yaitu 128 validator dan porsi \textit{stake} penyerang 0,20, mengikuti protokol skenario setara pada Tabel~\ref{tab:setara}. Faktor lain diubah satu per satu pada uji sensitivitas dan generalisasi agar jumlah eksperimen tetap terjangkau.
+
+Tiga rezim penyerang yang tidak pernah dilihat selama pelatihan didefinisikan sebagai berikut. Rezim terskenario terdiri atas varian \textit{balancing}, penahanan blok, dan \textit{censorship} yang tidak pernah dimasukkan ke kumpulan. Rezim adaptif daring adalah penyerang yang terus memperbarui kebijakannya selama episode uji. Rezim \textit{best-response} adalah penyerang yang dilatih dari awal dengan \textit{seed} baru khusus untuk melawan setiap pertahanan beku. Rezim terakhir merupakan uji terberat karena penyerang mencari kelemahan satu pertahanan tertentu. Prosedur evaluasi lengkapnya dirinci pada Algoritma~\ref{alg:evaluasi}.
+
+\begin{table}[t]
+  \centering
+  \caption{Variabel eksperimen}
+  \label{tab:variabel}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|L{2.4cm}|L{3.0cm}|Y|}
+    \hline
+    \textbf{Jenis} & \textbf{Variabel} & \textbf{Level} \\ \hline
+    Bebas (utama) & Jenis pertahanan & Statis, heuristik adaptif, RL tunggal, MARL ko-evolusioner \\ \hline
+    Bebas (utama) & Rezim penyerang & Terskenario, adaptif daring, \textit{best-response} \\ \hline
+    Bebas (generalisasi) & Porsi \textit{stake} penyerang & 0,20 (latih); 0,10 dan 0,30 (uji) \\ \hline
+    Bebas (generalisasi) & Jumlah validator & 128 (latih); 64 dan 256 (uji); hingga 1.000 (uji skala) \\ \hline
+    Bebas (sensitivitas) & Latensi & Hasil kalibrasi (latih) dan 12,6 detik \parencite{laneve2025stochastic} \\ \hline
+    Bebas (sensitivitas) & Interval keputusan pertahanan & 1, 8, dan 32 \textit{epoch}, untuk mendekati laju perubahan tata kelola (Subbab~\ref{sec:parameter-ubah}) \\ \hline
+    Terikat & Metrik keamanan dan biaya & Tabel~\ref{tab:metrik} \\ \hline
+    Kontrol & Invarian protokol dan batas aksi & Ambang dua pertiga, panjang slot dan \textit{epoch}, aturan pemilihan rantai, batas Persamaan~\eqref{eq:batasan} \\ \hline
+  \end{tabularx}
 \end{table}
 
-Penyerang yang tidak pernah dilihat selama pelatihan, sesuai kriteria keberhasilan kedua, didefinisikan sebagai dua kelompok. Kelompok pertama adalah penyerang terskenario yang tidak pernah menjadi lawan saat pelatihan. Kelompok kedua adalah penyerang yang dilatih dari awal dengan \textit{seed} baru khusus untuk melawan setiap pertahanan yang sudah dibekukan. Kelompok kedua merupakan uji terberat karena penyerang mencari kelemahan satu pertahanan tertentu.
-
-Metrik yang diukur disajikan pada Tabel~\ref{tab:metrik}. Selain rata-rata, kinerja pada kondisi terburuk dilaporkan dengan \textit{Conditional Value at Risk} 5\% (CVaR$_{0{,}05}$), yaitu rata-rata 5\% hasil terburuk, mengikuti \textcite{wushishi2026coadam}.
-
-\begin{table}[htbp]
-\centering
-\caption{Metrik evaluasi dan keterkaitannya dengan pertanyaan penelitian}
-\label{tab:metrik}
-\small
-\begin{tabular}{|p{3.4cm}|p{6.6cm}|p{2.2cm}|}
-\hline
-\textbf{Metrik} & \textbf{Definisi} & \textbf{RQ} \\
-\hline
-Pelanggaran invarian & Jumlah aksi yang melanggar Persamaan~\eqref{eq:batas_parameter}, harus nol & RQ1 \\
-\hline
-Profit relatif penyerang & Persamaan~\eqref{eq:profit_relatif}, rata-rata dan CVaR$_{0{,}05}$ & RQ2 \\
-\hline
-Pelanggaran \textit{safety} & Proporsi episode dengan dua \textit{checkpoint} bertentangan yang sama-sama final & RQ2 \\
-\hline
-Pelanggaran \textit{liveness} & Proporsi \textit{epoch} dengan keterlambatan finalisasi di atas tiga \textit{epoch} & RQ2 \\
-\hline
-\textit{Exploitability} & Persamaan~\eqref{eq:exploitability} & RQ2, RQ3 \\
-\hline
-Biaya pertahanan & Penurunan relatif \textit{reward} validator jujur dibanding parameter bawaan & RQ3 \\
-\hline
-Pola strategi & Frekuensi aksi penyerang, jejak perubahan parameter, dan sebaran aksi pertahanan & RQ3 \\
-\hline
-\end{tabular}
+\begin{table}[t]
+  \centering
+  \caption{Metrik evaluasi dan keterkaitannya dengan ambang serta pertanyaan penelitian}
+  \label{tab:metrik}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|L{2.6cm}|Y|L{1.5cm}|L{1.4cm}|}
+    \hline
+    \textbf{Metrik} & \textbf{Definisi} & \textbf{Ambang} & \textbf{RQ} \\ \hline
+    Pelanggaran invarian & Jumlah aksi yang melanggar Persamaan~\eqref{eq:batasan} & AV-4 & RQ1 \\ \hline
+    Profit relatif penyerang & Persamaan~\eqref{eq:profit}, rata-rata dan rata-rata 5\% tertinggi & AK-1, AK-2 & RQ2 \\ \hline
+    Pelanggaran \textit{safety} & Proporsi episode dengan dua \textit{checkpoint} bertentangan yang sama-sama final & AK-3 & RQ2 \\ \hline
+    Pelanggaran \textit{liveness} & Persamaan~\eqref{eq:liveness} & AK-4 & RQ2 \\ \hline
+    \textit{Exploitability} & Persamaan~\eqref{eq:exploit} dan $\varepsilon_{\mathrm{BR}}$ & Tabel~\ref{tab:mitigasi-generalisasi} & RQ2, RQ3 \\ \hline
+    Celah generalisasi & Persamaan~\eqref{eq:gen-gap} & Tabel~\ref{tab:mitigasi-generalisasi} & RQ2 \\ \hline
+    Biaya pertahanan & Persamaan~\eqref{eq:biaya} untuk validator jujur dan per operator; perubahan indeks Gini & AB-1 s.d. AB-3 & RQ3 \\ \hline
+    Pola strategi & Frekuensi aksi penyerang, jejak perubahan parameter, sebaran aksi pertahanan & AS-4 & RQ3 \\ \hline
+  \end{tabularx}
 \end{table}
 
-Ablasi dilakukan pada tiga varian, mengikuti cara \textcite{wushishi2026coadam} menguji sumbangan setiap komponen. Varian pertama tanpa kumpulan penyerang ($p_{\text{pool}} = 0$). Varian kedua tanpa suku biaya pada \textit{reward} pertahanan ($w_4 = 0$). Varian ketiga tanpa \textit{action masking}, yang dijalankan untuk menunjukkan berapa banyak pelanggaran yang terjadi jika batas tidak ditegakkan.
+\begin{algorithm}[t]
+  \caption{Protokol evaluasi pertahanan pada skenario serangan setara}
+  \label{alg:evaluasi}
+  \begin{algorithmic}[1]
+    \Require Pertahanan beku $\mathcal{D} = \{$statis, heuristik, RL tunggal, MARL$\}$, rezim $\mathcal{R}$, 30 \textit{seed} evaluasi $\mathcal{S}$, konfigurasi $\kappa$
+    \Ensure Tabel metrik berpasangan per (pertahanan, rezim, \textit{seed})
+    \STATE Verifikasi VF-06: \textit{hash}$(\kappa)$, $\mathcal{S}$, dan batas aksi identik untuk setiap $d \in \mathcal{D}$
+    \FORALL{$d \in \mathcal{D}$}
+      \STATE Latih penyerang \textit{best-response} $\pi^{a}_{\mathrm{BR}}(d)$ dari awal dengan 5 \textit{seed} baru dan anggaran langkah yang sama
+    \ENDFOR
+    \FORALL{$r \in \mathcal{R}$, $d \in \mathcal{D}$, $s \in \mathcal{S}$}
+      \STATE Jalankan satu episode di CPU (float32) dengan \textit{seed} $s$; penyerang dari rezim $r$ (untuk \textit{best-response}: $\pi^{a}_{\mathrm{BR}}(d)$)
+      \STATE Catat profit, $L$, pelanggaran \textit{safety} dan invarian, Cost, Gini, dan jejak aksi
+    \ENDFOR
+    \STATE Ulangi untuk kondisi generalisasi dan sensitivitas pada Tabel~\ref{tab:variabel}, lalu hitung $G_m$ dan $\varepsilon_{\mathrm{BR}}$
+    \RETURN tabel metrik untuk uji pada Subbab~\ref{sec:statistik}
+  \end{algorithmic}
+\end{algorithm}
 
 \subsection{Analisis Statistik dan Keputusan Hipotesis}
-\label{subsec:analisis_statistik}
-Setiap kombinasi eksperimen dijalankan 30 kali dengan \textit{seed} berbeda \parencite{skowronski2026adaptive}. Pertahanan MARL dan pertahanan statis dipasangkan berdasarkan \textit{seed} dan penyerang yang sama, sehingga dipakai uji Wilcoxon \textit{signed-rank} satu sisi. Taraf signifikansi $\alpha = 0{,}05$ dikoreksi dengan Bonferroni sesuai jumlah perbandingan, dan besar efek dilaporkan dengan Cohen's $d$ \parencite{wushishi2026coadam}. Aturan keputusannya adalah sebagai berikut.
+\label{sec:statistik}
+
+Setiap kombinasi pertahanan dan rezim dijalankan 30 kali dengan \textit{seed} yang sama untuk semua pertahanan \parencite{skowronski2026adaptive}, sehingga hasilnya berpasangan dan diuji dengan uji Wilcoxon \textit{signed-rank} satu sisi. Keluarga uji terdiri atas 2 metrik $\times$ 3 pembanding $\times$ 3 rezim $=$ 18 uji, sehingga taraf signifikansi setelah koreksi Bonferroni adalah $\alpha' = 0{,}05/18 \approx 0{,}0028$. Besar efek dilaporkan dengan Cohen's $d$ \parencite{wushishi2026coadam}. Aturan keputusannya adalah sebagai berikut.
 \begin{enumerate}
-	\item $H_0$ ditolak untuk suatu metrik jika nilai $p$ lebih kecil dari taraf signifikansi yang sudah dikoreksi.
-	\item Kriteria keberhasilan kedua terpenuhi jika $H_0$ ditolak untuk profit relatif atau tingkat pelanggaran, dan pelanggaran invarian bernilai nol.
-	\item Jika $H_0$ tidak ditolak, hasil tetap dilaporkan beserta besar efeknya sebagai bukti bahwa penyetelan adaptif tidak memberi keuntungan pada kondisi tersebut.
+  \item $H_0$ ditolak untuk suatu kombinasi $(m, c, r)$ jika nilai $p < \alpha'$.
+  \item KB3 terpenuhi penuh jika $H_0$ ditolak untuk profit relatif terhadap ketiga pembanding pada rezim \textit{best-response} dan ambang AK-1 sampai AK-4 serta AV-4 terpenuhi.
+  \item KB3 terpenuhi sebagian jika $H_0$ hanya ditolak untuk sebagian pembanding atau rezim. Hasil ini tetap dilaporkan beserta besar efeknya sebagai bukti kondisi ketika penyetelan adaptif tidak memberi keuntungan.
+  \item KB4 dinilai terpisah dari uji hipotesis, yaitu dengan membandingkan rata-rata dan batas atas selang kepercayaan 95\% biaya pertahanan terhadap ambang AB-1 sampai AB-3.
 \end{enumerate}
 
-RQ3 dijawab dengan dua analisis. Pertama, \textit{trade-off} keamanan dan biaya dipetakan dengan melatih ulang pertahanan pada beberapa nilai bobot $w_4$, lalu menggambar pasangan profit penyerang dan biaya validator jujur sebagai kurva Pareto. Kedua, strategi penyerang dianalisis dari frekuensi aksinya, seperti analisis frekuensi taktik pada \textcite{wushishi2026coadam}, lalu dibandingkan dengan serangan yang sudah dikenal pada \textcite{laneve2025stochastic}.
+RQ3 dijawab dengan dua analisis. Pertama, \textit{trade-off} keamanan dan biaya dipetakan sebagai kurva Pareto dari titik-titik $w_4$ pada Tabel~\ref{tab:komputasi}, dengan sumbu profit penyerang dan biaya validator jujur. Kedua, strategi penyerang dianalisis dari frekuensi aksinya, mengikuti analisis frekuensi taktik pada \textcite{wushishi2026coadam}, lalu dibandingkan dengan serangan yang sudah dikenal pada \textcite{laneve2025stochastic}.
 
 \section{Analisis Risiko dan Mitigasi}
 \label{sec:risiko}
-Risiko yang dapat menghambat penelitian disajikan pada Tabel~\ref{tab:risiko}. Kemungkinan dan dampak dinilai dengan tiga tingkat, yaitu rendah (R), sedang (S), dan tinggi (T). Setiap risiko memiliki mitigasi untuk mencegahnya dan rencana cadangan jika risiko tetap terjadi. Empat risiko yang sudah disebut pada Subbab~\ref{subsec:penentuan_solusi} tercakup pada R2 sampai R5.
 
-\begin{table}[htbp]
-\centering
-\caption{Analisis risiko dan mitigasi}
-\label{tab:risiko}
-\footnotesize
-\begin{tabular}{|p{0.6cm}|p{2.7cm}|p{0.6cm}|p{0.6cm}|p{3.6cm}|p{3.2cm}|}
-\hline
-\textbf{ID} & \textbf{Risiko} & \textbf{K} & \textbf{D} & \textbf{Mitigasi} & \textbf{Rencana cadangan} \\
-\hline
-R1 & Simulator tidak lolos verifikasi atau kalibrasi & S & T & Uji unit sejak awal, verifikasi dua varian panjang \textit{epoch} (Subbab~\ref{subsec:verifikasi}) & Gerbang G1 ditahan. Kalibrasi hanya ke data \textit{on-chain} dan selisih dengan model acuan dilaporkan \\
-\hline
-R2 & Pelatihan ko-evolusioner berputar tanpa konvergen & S & T & Kumpulan penyerang \parencite{wushishi2026coadam}, empat syarat konvergensi, \textit{replay buffer} diperkecil agar transisi usang cepat terganti & Pelatihan bergantian dengan salah satu agen dibekukan, atau beralih ke keluarga \textit{actor-critic} (Subbab~\ref{subsec:penentuan_solusi}) \\
-\hline
-R3 & \textit{Exploitability} hanya relatif terhadap kumpulan & T & S & Uji melawan penyerang baru yang dilatih khusus untuk setiap pertahanan beku & Dilaporkan sebagai batas klaim, bukan keseimbangan Nash formal \parencite{wushishi2026coadam} \\
-\hline
-R4 & Hasil simulasi berbeda dengan jaringan nyata & S & S & Kalibrasi \textit{on-chain} dan uji sensitivitas latensi serta skala & Kesimpulan dibatasi pada simulasi. Uji \textit{testnet} menjadi saran lanjutan \\
-\hline
-R5 & Satu koalisi tidak mewakili banyak penyerang & T & R & Dicatat sejak asumsi pada Subbab~\ref{subsec:markov_game} & Jika waktu cukup, uji tambahan dengan dua penyerang independen \\
-\hline
-R6 & Agen penyerang gagal menemukan serangan efektif & S & T & \textit{Reward} bertahap dan inisialisasi dari contoh serangan \textit{balancing} \parencite{laneve2025stochastic} & Evaluasi tetap memakai penyerang terskenario. Jawaban RQ3 dibatasi \\
-\hline
-R7 & Agen pertahanan menekan penyerang dengan membebani validator jujur & S & S & Suku biaya $w_4$ dan ablasi $w_4 = 0$ & Bobot $w_4$ dinaikkan dan kurva Pareto dilaporkan \\
-\hline
-R8 & Komputasi melebihi jadwal atau anggaran & S & S & Benchmark pada gerbang G0, uji skala kecil dahulu, jumlah \textit{seed} minimal 10 \parencite{wushishi2026coadam} & Kegiatan yang tidak lolos G0 dipindah ke infrastruktur eksternal dalam batas Subbab~\ref{subsec:biaya}. Ablasi dan uji 1.000 validator dikurangi \\
-\hline
-R9 & Data \textit{on-chain} terbatas atau akses API dibatasi & R & S & Data diambil sejak awal, disimpan lokal, dan memakai dua sumber & Kalibrasi memakai statistik ringkas publik \\
-\hline
-R10 & Jadwal terlambat & S & S & Gerbang G1 dan G2, pemantauan mingguan dengan pembimbing & Prioritas pada eksperimen utama. Ablasi dan uji skala dipangkas \\
-\hline
-R11 & \textit{MacBook} panas, tertidur, atau melambat saat pelatihan panjang & S & S & Adaptor daya terpasang, mode tidur dimatikan, \textit{checkpoint} disimpan berkala agar pelatihan dapat dilanjutkan & Pelatihan dipecah per sesi, kegiatan yang terlambat dipindah sesuai G0 \\
-\hline
-R12 & Operator PyTorch tidak didukung MPS atau hasilnya menyimpang & S & S & Uji asap pada G0 dengan lapisan standar (\textit{dueling}, ReLU) & Pelatihan dijalankan di CPU atau dipindah ke infrastruktur eksternal \\
-\hline
-R13 & Perangkat tunggal rusak atau data hilang & R & T & Kode di Git, \textit{checkpoint} dan log dicadangkan berkala ke penyimpanan kedua & Lanjut dari cadangan terakhir pada perangkat pinjaman atau infrastruktur eksternal \\
-\hline
-\multicolumn{6}{|l|}{K = kemungkinan, D = dampak, R = rendah, S = sedang, T = tinggi} \\
-\hline
-\end{tabular}
-\end{table}
-Risiko dengan dampak tinggi, yaitu R1, R2, dan R6, ditangani paling awal karena ketiganya menentukan apakah eksperimen utama dapat berjalan. Jika ketiga risiko tersebut sudah terkendali sebelum minggu ke-11, sisa waktu cukup untuk menyelesaikan eksperimen utama sekalipun ablasi dan uji skala harus dipangkas. Risiko R13 ditangani sejak minggu pertama dengan pencadangan rutin, karena kehilangan data akan menghentikan seluruh pekerjaan.
+Risiko yang dapat menghambat penelitian disajikan pada Tabel~\ref{tab:risiko}. Kemungkinan (K) dan dampak (D) dinilai dengan tiga tingkat, yaitu rendah (R), sedang (S), dan tinggi (T). Setiap risiko memiliki mitigasi untuk mencegahnya dan rencana cadangan jika risiko tetap terjadi. Risiko pemilihan solusi pada Tabel~\ref{tab:mitigasi-generalisasi} tercakup pada R2 sampai R5.
+
+Risiko berdampak tinggi, yaitu R1, R2, R6, dan R14, ditangani paling awal karena keempatnya menentukan apakah eksperimen utama dapat berjalan. Jika risiko tersebut sudah terkendali sebelum minggu 11, sisa waktu cukup untuk menyelesaikan eksperimen utama sekalipun cakupan P3 harus dikurangi. Risiko R13 ditangani sejak minggu pertama dengan pencadangan rutin.
+
+{\scriptsize
+\begin{longtable}{|L{0.6cm}|L{2.8cm}|c|c|L{3.2cm}|L{3.2cm}|}
+  \caption{Analisis risiko dan mitigasi}
+  \label{tab:risiko} \\
+  \hline
+  \textbf{ID} & \textbf{Risiko} & \textbf{K} & \textbf{D} & \textbf{Mitigasi} & \textbf{Rencana cadangan} \\ \hline
+  \endfirsthead
+  \multicolumn{6}{l}{\small Tabel~\ref{tab:risiko} (lanjutan)} \\ \hline
+  \textbf{ID} & \textbf{Risiko} & \textbf{K} & \textbf{D} & \textbf{Mitigasi} & \textbf{Rencana cadangan} \\ \hline
+  \endhead
+  \hline
+  \multicolumn{6}{l}{\scriptsize K = kemungkinan, D = dampak, R = rendah, S = sedang, T = tinggi} \\
+  \endlastfoot
+  R1 & Simulator tidak lolos verifikasi atau kalibrasi & S & T & Uji unit sejak awal; VF-05 dengan dua varian penanda \textit{checkpoint} & G1 ditahan; kalibrasi hanya ke data \textit{on-chain} dan selisih dengan model acuan dilaporkan \\ \hline
+  R2 & Pelatihan ko-evolusioner berputar tanpa konvergen & S & T & Kumpulan penyerang, pelatihan bergantian, empat syarat AS-1, \textit{replay buffer} diperkecil & Beralih ke PPO jika AS-2 gagal (Subbab~\ref{sec:penentuan}) \\ \hline
+  R3 & \textit{Exploitability} hanya relatif terhadap kumpulan & T & S & Penyerang \textit{best-response} per pertahanan beku & Dilaporkan sebagai batas klaim, bukan keseimbangan Nash formal \\ \hline
+  R4 & Hasil simulasi berbeda dari jaringan nyata & S & S & Kalibrasi \textit{on-chain}; uji sensitivitas latensi, skala, dan interval keputusan & Kesimpulan dibatasi sebagai bukti komparatif (Subbab~\ref{sec:realisme}) \\ \hline
+  R5 & Pertahanan gagal pada kondisi di luar latih & S & S & Kondisi uji disisihkan sejak awal (Tabel~\ref{tab:mitigasi-generalisasi}) & Celah generalisasi dilaporkan per kondisi \\ \hline
+  R6 & Agen penyerang gagal menemukan serangan efektif & S & T & \textit{Reward} bertahap dan inisialisasi kumpulan dengan penyerang terskenario \textit{balancing} & Evaluasi tetap memakai penyerang terskenario; jawaban RQ3 dibatasi \\ \hline
+  R7 & Pertahanan menekan penyerang dengan membebani validator jujur & S & S & Suku biaya $w_4$ dan pemantauan AB-1 sampai AB-3 & Bobot $w_4$ dinaikkan dan kurva Pareto dilaporkan \\ \hline
+  R8 & Komputasi melebihi kapasitas jadwal & S & S & Pengukuran G0 dan Algoritma~\ref{alg:g0} & Pengurangan cakupan P3 atau peminjaman waktu P3 oleh P2 \\ \hline
+  R9 & Data \textit{on-chain} terbatas atau akses API dibatasi & R & S & Data diambil sejak minggu 5 dan disimpan lokal; dua sumber data & Kalibrasi memakai statistik ringkas publik \\ \hline
+  R10 & Jadwal terlambat & S & S & Gerbang G1 dan G2, pemantauan mingguan dengan pembimbing & Prioritas pada eksperimen utama; uji skala dipangkas \\ \hline
+  R11 & MacBook panas, tertidur, atau melambat & S & S & Adaptor daya terpasang, mode tidur dimatikan, \textit{checkpoint} berkala; bukti B3 & Pelatihan dilanjutkan dari \textit{checkpoint}; $\eta$ diturunkan \\ \hline
+  R12 & Operator PyTorch tidak didukung MPS atau hasilnya menyimpang & S & S & Bukti B5 pada G0 & Pelatihan dijalankan di CPU atau GPU kampus \\ \hline
+  R13 & Perangkat tunggal rusak atau data hilang & R & T & Kode di Git; \textit{checkpoint} dan log dicadangkan berkala ke penyimpanan kedua & Lanjut dari cadangan terakhir pada perangkat pinjaman atau GPU kampus \\ \hline
+  R14 & GPU kampus tidak tersedia dan anggaran sewa Rp0 & S & T & Konfirmasi tertulis jatah GPU diminta sejak minggu 3 & Urutan pengurangan cakupan pada Algoritma~\ref{alg:g0} \\ \hline
+  R15 & Konstanta spesifikasi berubah atau berbeda dari model acuan & S & R & Versi \texttt{consensus-specs} dikunci pada VF-00 & Versi terkunci dipakai pada eksperimen; selisih dilaporkan \\ \hline
+\end{longtable}
+}

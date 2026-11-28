@@ -1,13 +1,46 @@
-% !TeX root = ProposalTA.tex
 \documentclass{ta-sti} % This automatically loads the class and all formatting
 
 \addbibresource{daftar-pustaka.bib}
 \usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{pgfplots.groupplots}
 \usepackage{amsmath, amssymb}
-\usetikzlibrary{arrows.meta, positioning, fit, shapes.geometric}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\usetikzlibrary{arrows.meta, positioning, fit, shapes.geometric, calc}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\tikzset{
+  tahap/.style={draw, rounded corners, align=center, minimum height=1cm, minimum width=2.6cm, font=\small},
+  gerbang/.style={draw, diamond, aspect=2, align=center, inner sep=1pt, font=\small\bfseries},
+  panah/.style={-{Stealth[length=2mm]}, thick},
+  ket/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  blok/.style={draw, rounded corners, align=center, minimum width=3.4cm, minimum height=1.1cm, font=\small, fill=gray!10},
+  blokbaru/.style={blok, fill=blue!10, draw=blue!60!black},
+  blokmasalah/.style={blok, fill=red!10, draw=red!70!black},
+  lblM/.style={font=\scriptsize\bfseries, text=red!70!black, fill=white, inner sep=1pt},
+  lblS/.style={font=\scriptsize\bfseries, text=blue!60!black, fill=white, inner sep=1pt},
+}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \floatname{algorithm}{Algoritma}
+% Alias gaya huruf besar (algorithmicx lama) ke nama algpseudocode yang dipakai dokumen ini
+\let\STATE\State
+\let\IF\If
+\let\ELSIF\ElsIf
+\let\ELSE\Else
+\let\ENDIF\EndIf
+\let\FOR\For
+\let\FORALL\ForAll
+\let\ENDFOR\EndFor
+\let\RETURN\Return
+\let\COMMENT\Comment
+\newcommand{\TO}{\textbf{to}\ }
+\newcommand{\AND}{\textbf{and}\ }
 
 \begin{document}
 % ==========================================

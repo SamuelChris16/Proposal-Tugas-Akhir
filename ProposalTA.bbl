@@ -19,7 +19,53 @@
 
 \refsection{0}
   \datalist[entry]{apa/apasortcite//global/global/global}
-    \entry{buterin2020combining}{article}{}{}
+    \entry{bhore2026bayesian}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=7b7939806dea8bdce05acffa5681cd7c}{%
+           family={Bhore},
+           familyi={B\bibinitperiod},
+           given={Smita\bibnamedelima Sachin},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f1440f49f0b217def9bf6fcdc678400a}{%
+           family={Natraj},
+           familyi={N\bibinitperiod},
+           given={N.\bibnamedelimi A.},
+           giveni={N\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d4ed8d2529a9a4e01f2d7ee1e0149375}{%
+           family={Hallur},
+           familyi={H\bibinitperiod},
+           given={Giri\bibnamedelima G.},
+           giveni={G\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{35233d19271ecdebb9a8bcdabb2b0751}
+      \strng{fullhash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{fullhashraw}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{bibnamehash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{authorbibnamehash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{authornamehash}{35233d19271ecdebb9a8bcdabb2b0751}
+      \strng{authorfullhash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{authorfullhashraw}{2294259071e43ddeb06ee0c6afec0119}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scientific Reports}
+      \field{title}{Bayesian-driven autonomous defense adaptive consensus optimisation for blockchain networks}
+      \field{volume}{16}
+      \field{year}{2026}
+      \field{pages}{2158}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41598-025-31929-8
+      \endverb
+    \endentry
+    \entry{buterin2020combining}{misc}{}{}
       \name{author}{9}{}{%
         {{un=0,uniquepart=base,hash=850981945102d0f671b6762173c8988a}{%
            family={Buterin},
@@ -72,7 +118,7 @@
         {{un=0,uniquepart=base,hash=1df7e81b6692bf5e8b5e2291f7d22829}{%
            family={Zhang},
            familyi={Z\bibinitperiod},
-           given={Yan\bibnamedelima X},
+           given={Yan\bibnamedelima X.},
            giveni={Y\bibinitperiod\bibinitdelim X\bibinitperiod},
            givenun=0}}%
       }
@@ -91,14 +137,18 @@
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{arXiv preprint arXiv:2003.03052}
-      \field{title}{Combining GHOST and Casper}
+      \field{eprintclass}{cs.CR}
+      \field{eprinttype}{arXiv}
+      \field{title}{Combining {GHOST} and {Casper}}
       \field{year}{2020}
       \verb{doi}
       \verb 10.48550/arXiv.2003.03052
       \endverb
+      \verb{eprint}
+      \verb 2003.03052
+      \endverb
     \endentry
-    \entry{hou2020squirrl}{article}{}{}
+    \entry{hou2021squirrl}{article}{}{}
       \name{author}{7}{}{%
         {{un=0,uniquepart=base,hash=141029f87f613439a5f8258306a8830d}{%
            family={Hou},
@@ -143,6 +193,9 @@
            giveni={A\bibinitperiod},
            givenun=0}}%
       }
+      \list{publisher}{1}{%
+        {Internet Society}%
+      }
       \strng{namehash}{f04ee05efb79646c6587b4612de63944}
       \strng{fullhash}{5e8a9171589eef4822d4b526aaba3023}
       \strng{fullhashraw}{5e8a9171589eef4822d4b526aaba3023}
@@ -158,10 +211,13 @@
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Proceedings of the Network and Distributed System Security Symposium (NDSS)}
-      \field{note}{arXiv:1912.01798}
-      \field{title}{SquirRL: Automating Attack Analysis on Blockchain Incentive Mechanisms with Deep Reinforcement Learning}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Proceedings of the Network and Distributed System Security Symposium ({NDSS})}
+      \field{title}{{SquirRL}: Automating Attack Analysis on Blockchain Incentive Mechanisms with Deep Reinforcement Learning}
       \field{year}{2021}
+      \verb{eprint}
+      \verb 1912.01798
+      \endverb
     \endentry
     \entry{john2025economics}{article}{}{}
       \name{author}{5}{}{%
@@ -212,7 +268,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Corporate Finance}
-      \field{title}{Economics of Ethereum}
+      \field{title}{Economics of {Ethereum}}
       \field{volume}{91}
       \field{year}{2025}
       \field{pages}{102718}
@@ -252,7 +308,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computer Communications}
-      \field{title}{A stochastic analysis of the Gasper protocol}
+      \field{title}{A stochastic analysis of the {Gasper} protocol}
       \field{volume}{236}
       \field{year}{2025}
       \field{pages}{108123}
@@ -293,14 +349,20 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Blockchain: Research and Applications}
       \field{title}{Enhancing blockchain consensus mechanisms: A comprehensive survey on machine learning applications and optimizations}
+      \field{volume}{6}
       \field{year}{2025}
+      \field{pages}{100302}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.bcra.2025.100302
+      \endverb
     \endentry
     \entry{skowronski2026adaptive}{article}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=f6fdaa7496a5a1397b03dd3761beeb99}{%
            family={Skowroński},
            familyi={S\bibinitperiod},
-           given={Rafał},
+           given={Rafa{ł}},
            giveni={R\bibinitperiod},
            givenun=0}}%
       }
@@ -321,7 +383,7 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Sensors}
       \field{number}{4}
-      \field{title}{Adaptive Threat Mitigation in PoW Blockchains (Part II): A Deep Reinforcement Learning Approach to Countering Evasive Adversaries}
+      \field{title}{Adaptive threat mitigation in {PoW} blockchains ({Part II}): A deep reinforcement learning approach to countering evasive adversaries}
       \field{volume}{26}
       \field{year}{2026}
       \field{pages}{1368}
@@ -379,7 +441,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Scientific Reports}
-      \field{title}{Co-ADAM: a co-evolutionary signaling game framework for equilibrium cyber deception in industrial IoT}
+      \field{title}{{Co-ADAM}: A co-evolutionary signaling game framework for equilibrium cyber deception in industrial {IoT}}
       \field{volume}{16}
       \field{year}{2026}
       \field{pages}{25306}
@@ -437,7 +499,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Scientific Data}
-      \field{title}{A Data Engineering Framework for Ethereum Beacon Chain Rewards: From Data Collection to Decentralization Metrics}
+      \field{title}{A data engineering framework for {Ethereum} beacon chain rewards: From data collection to decentralization metrics}
       \field{volume}{12}
       \field{year}{2025}
       \field{pages}{519}
@@ -448,7 +510,53 @@
     \endentry
   \enddatalist
   \datalist[entry]{apa/global//global/global/global}
-    \entry{buterin2020combining}{article}{}{}
+    \entry{bhore2026bayesian}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=7b7939806dea8bdce05acffa5681cd7c}{%
+           family={Bhore},
+           familyi={B\bibinitperiod},
+           given={Smita\bibnamedelima Sachin},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f1440f49f0b217def9bf6fcdc678400a}{%
+           family={Natraj},
+           familyi={N\bibinitperiod},
+           given={N.\bibnamedelimi A.},
+           giveni={N\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d4ed8d2529a9a4e01f2d7ee1e0149375}{%
+           family={Hallur},
+           familyi={H\bibinitperiod},
+           given={Giri\bibnamedelima G.},
+           giveni={G\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{35233d19271ecdebb9a8bcdabb2b0751}
+      \strng{fullhash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{fullhashraw}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{bibnamehash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{authorbibnamehash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{authornamehash}{35233d19271ecdebb9a8bcdabb2b0751}
+      \strng{authorfullhash}{2294259071e43ddeb06ee0c6afec0119}
+      \strng{authorfullhashraw}{2294259071e43ddeb06ee0c6afec0119}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scientific Reports}
+      \field{title}{Bayesian-driven autonomous defense adaptive consensus optimisation for blockchain networks}
+      \field{volume}{16}
+      \field{year}{2026}
+      \field{pages}{2158}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41598-025-31929-8
+      \endverb
+    \endentry
+    \entry{buterin2020combining}{misc}{}{}
       \name{author}{9}{}{%
         {{un=0,uniquepart=base,hash=850981945102d0f671b6762173c8988a}{%
            family={Buterin},
@@ -501,7 +609,7 @@
         {{un=0,uniquepart=base,hash=1df7e81b6692bf5e8b5e2291f7d22829}{%
            family={Zhang},
            familyi={Z\bibinitperiod},
-           given={Yan\bibnamedelima X},
+           given={Yan\bibnamedelima X.},
            giveni={Y\bibinitperiod\bibinitdelim X\bibinitperiod},
            givenun=0}}%
       }
@@ -520,14 +628,18 @@
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{arXiv preprint arXiv:2003.03052}
-      \field{title}{Combining GHOST and Casper}
+      \field{eprintclass}{cs.CR}
+      \field{eprinttype}{arXiv}
+      \field{title}{Combining {GHOST} and {Casper}}
       \field{year}{2020}
       \verb{doi}
       \verb 10.48550/arXiv.2003.03052
       \endverb
+      \verb{eprint}
+      \verb 2003.03052
+      \endverb
     \endentry
-    \entry{hou2020squirrl}{article}{}{}
+    \entry{hou2021squirrl}{article}{}{}
       \name{author}{7}{}{%
         {{un=0,uniquepart=base,hash=141029f87f613439a5f8258306a8830d}{%
            family={Hou},
@@ -572,6 +684,9 @@
            giveni={A\bibinitperiod},
            givenun=0}}%
       }
+      \list{publisher}{1}{%
+        {Internet Society}%
+      }
       \strng{namehash}{f04ee05efb79646c6587b4612de63944}
       \strng{fullhash}{5e8a9171589eef4822d4b526aaba3023}
       \strng{fullhashraw}{5e8a9171589eef4822d4b526aaba3023}
@@ -587,10 +702,13 @@
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Proceedings of the Network and Distributed System Security Symposium (NDSS)}
-      \field{note}{arXiv:1912.01798}
-      \field{title}{SquirRL: Automating Attack Analysis on Blockchain Incentive Mechanisms with Deep Reinforcement Learning}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Proceedings of the Network and Distributed System Security Symposium ({NDSS})}
+      \field{title}{{SquirRL}: Automating Attack Analysis on Blockchain Incentive Mechanisms with Deep Reinforcement Learning}
       \field{year}{2021}
+      \verb{eprint}
+      \verb 1912.01798
+      \endverb
     \endentry
     \entry{john2025economics}{article}{}{}
       \name{author}{5}{}{%
@@ -641,7 +759,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Corporate Finance}
-      \field{title}{Economics of Ethereum}
+      \field{title}{Economics of {Ethereum}}
       \field{volume}{91}
       \field{year}{2025}
       \field{pages}{102718}
@@ -681,7 +799,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computer Communications}
-      \field{title}{A stochastic analysis of the Gasper protocol}
+      \field{title}{A stochastic analysis of the {Gasper} protocol}
       \field{volume}{236}
       \field{year}{2025}
       \field{pages}{108123}
@@ -722,14 +840,20 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Blockchain: Research and Applications}
       \field{title}{Enhancing blockchain consensus mechanisms: A comprehensive survey on machine learning applications and optimizations}
+      \field{volume}{6}
       \field{year}{2025}
+      \field{pages}{100302}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.bcra.2025.100302
+      \endverb
     \endentry
     \entry{skowronski2026adaptive}{article}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=f6fdaa7496a5a1397b03dd3761beeb99}{%
            family={Skowroński},
            familyi={S\bibinitperiod},
-           given={Rafał},
+           given={Rafa{ł}},
            giveni={R\bibinitperiod},
            givenun=0}}%
       }
@@ -750,7 +874,7 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Sensors}
       \field{number}{4}
-      \field{title}{Adaptive Threat Mitigation in PoW Blockchains (Part II): A Deep Reinforcement Learning Approach to Countering Evasive Adversaries}
+      \field{title}{Adaptive threat mitigation in {PoW} blockchains ({Part II}): A deep reinforcement learning approach to countering evasive adversaries}
       \field{volume}{26}
       \field{year}{2026}
       \field{pages}{1368}
@@ -808,7 +932,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Scientific Reports}
-      \field{title}{Co-ADAM: a co-evolutionary signaling game framework for equilibrium cyber deception in industrial IoT}
+      \field{title}{{Co-ADAM}: A co-evolutionary signaling game framework for equilibrium cyber deception in industrial {IoT}}
       \field{volume}{16}
       \field{year}{2026}
       \field{pages}{25306}
@@ -866,7 +990,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Scientific Data}
-      \field{title}{A Data Engineering Framework for Ethereum Beacon Chain Rewards: From Data Collection to Decentralization Metrics}
+      \field{title}{A data engineering framework for {Ethereum} beacon chain rewards: From data collection to decentralization metrics}
       \field{volume}{12}
       \field{year}{2025}
       \field{pages}{519}
@@ -876,10 +1000,6 @@
       \endverb
     \endentry
   \enddatalist
-  \missing{bhore2026adacon}
-  \missing{bruno2025incentives}
-  \missing{finistrella2025marl}
-  \missing{kazeminajafabadi2026posterior}
 \endrefsection
 \endinput
 
