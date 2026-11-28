@@ -1,6 +1,51 @@
-\cleardoublepage
-\chapter{\textit{SOURCE CODE}}
-\section{Perangkat Lunak untuk Akuisisi Data dari Sensor Ultrasonik}
-\lstinputlisting[language=Python, caption=Binary search code]{listings/binary-search-python.tex}  
-\section{Perangkat Lunak untuk Pengolahan Data Akuisisi dan Visualisasi Hasil Pengukuran Jarak} 
-asdjfkjashdkjfas
+% =====================================================================
+%  LAMPIRAN A  (mengganti contoh "binary search" bawaan template)
+% =====================================================================
+\chapter{RANCANGAN ANTARMUKA LINGKUNGAN ARENA}
+\label{lamp:antarmuka}
+
+\section{Kerangka Kelas Lingkungan Markov Game Dua Agen}
+\label{lamp:env}
+
+Listing~\ref{lst:env} menunjukkan kerangka antarmuka lingkungan arena berbasis PettingZoo yang akan dirinci pada tahap perancangan. Kerangka ini memperlihatkan dua frekuensi keputusan (slot untuk penyerang dan \textit{epoch} untuk pertahanan), pemisahan invarian dan parameter adaptif, serta tempat \textit{action masking} ditegakkan.
+
+\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Kerangka antarmuka lingkungan arena Gasper}, label={lst:env}, frame=single, captionpos=t, language=Python, basicstyle=\ttfamily\scriptsize]
+from pettingzoo import AECEnv
+
+INVARIAN = dict(ambang=2/3, detik_per_slot=12, slot_per_epoch=32,
+                stake_min=32, proposer_boost=0.40)          # dikunci
+ACUAN = dict(kappa_r=1.0, kappa_s=1.0, lambda_inc=32, kappa_l=1.0)
+BATAS = dict(kappa_r=(0.8, 1.2), kappa_s=(0.5, 2.0),
+             lambda_inc=(16, 32), kappa_l=(0.5, 2.0))
+LANGKAH = dict(kappa_r=0.05, kappa_s=0.05, lambda_inc=4, kappa_l=0.05)
+
+class ArenaGasper(AECEnv):
+    agents = ["penyerang", "pertahanan"]
+
+    def reset(self, seed=None):
+        self.sim = SimulatorGasper(INVARIAN, dict(ACUAN), seed=seed)
+        self.riwayat_param = [dict(ACUAN)]
+        self.agent_selection = "penyerang"
+
+    def observe(self, agent):
+        if agent == "penyerang":       # pengamatan ringkas per slot
+            return self.sim.obs_penyerang()
+        return self.sim.ringkasan_jendela()  # statistik agregat per epoch
+
+    def action_mask(self):            # Algoritma IV.1
+        return hitung_mask(self.riwayat_param, BATAS, LANGKAH)
+
+    def step(self, aksi):
+        if self.agent_selection == "penyerang":
+            self.sim.proses_slot(aksi)
+            if self.sim.akhir_epoch():
+                self.sim.hitung_reward_penalti()
+                self.agent_selection = "pertahanan"
+        else:
+            param = terapkan_aksi(self.riwayat_param[-1], aksi)
+            self.sim.set_parameter(param)   # berlaku epoch berikutnya
+            self.riwayat_param.append(param)
+            self.agent_selection = "penyerang"
+\end{lstlisting}
+\end{minipage}
