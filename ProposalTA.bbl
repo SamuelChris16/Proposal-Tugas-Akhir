@@ -19,6 +19,208 @@
 
 \refsection{0}
   \datalist[entry]{apa/apasortcite//global/global/global}
+    \entry{buterin2020combining}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=850981945102d0f671b6762173c8988a}{%
+           family={Buterin},
+           familyi={B\bibinitperiod},
+           given={Vitalik},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7476c0cc3d0245c8a4d87b4d8a3b9204}{%
+           family={Hernandez},
+           familyi={H\bibinitperiod},
+           given={Diego},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=982bf2c05fdf5eba82d35c4ece6681eb}{%
+           family={Kamphefner},
+           familyi={K\bibinitperiod},
+           given={Thor},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=db02fd6d1bddd4368e8e2f30adcc73b9}{%
+           family={Pham},
+           familyi={P\bibinitperiod},
+           given={Khiem},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=50df7f77e6f53ecb90d19d226a6dc021}{%
+           family={Qiao},
+           familyi={Q\bibinitperiod},
+           given={Zhi},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6c94ce33faf1068c277b7f4962a777cf}{%
+           family={Ryan},
+           familyi={R\bibinitperiod},
+           given={Danny},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ed7906e05529622865c4f4bd50b4f0ca}{%
+           family={Sin},
+           familyi={S\bibinitperiod},
+           given={Juhyeok},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=330e18fb499a5fa7fa598125962993f7}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Ying},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1df7e81b6692bf5e8b5e2291f7d22829}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yan\bibnamedelima X},
+           giveni={Y\bibinitperiod\bibinitdelim X\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{fullhash}{6741008a053dfb34501b88b880186bd8}
+      \strng{fullhashraw}{6741008a053dfb34501b88b880186bd8}
+      \strng{bibnamehash}{6741008a053dfb34501b88b880186bd8}
+      \strng{authorbibnamehash}{6741008a053dfb34501b88b880186bd8}
+      \strng{authornamehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{authorfullhash}{6741008a053dfb34501b88b880186bd8}
+      \strng{authorfullhashraw}{6741008a053dfb34501b88b880186bd8}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:2003.03052}
+      \field{title}{Combining GHOST and Casper}
+      \field{year}{2020}
+      \verb{doi}
+      \verb 10.48550/arXiv.2003.03052
+      \endverb
+    \endentry
+    \entry{hou2020squirrl}{article}{}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=141029f87f613439a5f8258306a8830d}{%
+           family={Hou},
+           familyi={H\bibinitperiod},
+           given={Charlie},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=80cbc6cafa817ab66204bdb1a4074fcc}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Mingxun},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=91ba8d694143d6e45bbb000fd57c18b9}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Yan},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=526f5f768ff8502426552a9d1806d939}{%
+           family={Daian},
+           familyi={D\bibinitperiod},
+           given={Phil},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ab482c2931db00ecd5b1e89bbe011cb5}{%
+           family={Tramèr},
+           familyi={T\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2bcd51293dfb8e027c8e47a1b95e042a}{%
+           family={Fanti},
+           familyi={F\bibinitperiod},
+           given={Giulia},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c865ec9228baea73d3d6c2c3faa7bcc7}{%
+           family={Juels},
+           familyi={J\bibinitperiod},
+           given={Ari},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f04ee05efb79646c6587b4612de63944}
+      \strng{fullhash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{fullhashraw}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{bibnamehash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{authorbibnamehash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{authornamehash}{f04ee05efb79646c6587b4612de63944}
+      \strng{authorfullhash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{authorfullhashraw}{5e8a9171589eef4822d4b526aaba3023}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the Network and Distributed System Security Symposium (NDSS)}
+      \field{note}{arXiv:1912.01798}
+      \field{title}{SquirRL: Automating Attack Analysis on Blockchain Incentive Mechanisms with Deep Reinforcement Learning}
+      \field{year}{2021}
+    \endentry
+    \entry{john2025economics}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=0695f16b1714ed19cfba2e24956117dc}{%
+           family={John},
+           familyi={J\bibinitperiod},
+           given={Kose},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ff19f0404836469a4f9c0c9d267c2a46}{%
+           family={Monnot},
+           familyi={M\bibinitperiod},
+           given={Barnabé},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=55517385db2be42d76282570be04048f}{%
+           family={Mueller},
+           familyi={M\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9eb385cf392c5f03823bf90b656487c5}{%
+           family={Saleh},
+           familyi={S\bibinitperiod},
+           given={Fahad},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2ad26b13a86718342a5390a461786f80}{%
+           family={Schwarz-Schilling},
+           familyi={S\bibinithyphendelim S\bibinitperiod},
+           given={Caspar},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{5db7fc91cb4b4861fe91c9410a1b97a2}
+      \strng{fullhash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{fullhashraw}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{bibnamehash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{authorbibnamehash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{authornamehash}{5db7fc91cb4b4861fe91c9410a1b97a2}
+      \strng{authorfullhash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{authorfullhashraw}{42448ade8959bf83cdd3ec77095ecbd0}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Corporate Finance}
+      \field{title}{Economics of Ethereum}
+      \field{volume}{91}
+      \field{year}{2025}
+      \field{pages}{102718}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.jcorpfin.2024.102718
+      \endverb
+    \endentry
     \entry{laneve2025stochastic}{article}{}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=b4b4335f6388def5643b477e6614cbed}{%
@@ -50,7 +252,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computer Communications}
-      \field{title}{A stochastic analysis of the {Gasper} protocol}
+      \field{title}{A stochastic analysis of the Gasper protocol}
       \field{volume}{236}
       \field{year}{2025}
       \field{pages}{108123}
@@ -91,20 +293,14 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Blockchain: Research and Applications}
       \field{title}{Enhancing blockchain consensus mechanisms: A comprehensive survey on machine learning applications and optimizations}
-      \field{volume}{6}
       \field{year}{2025}
-      \field{pages}{100302}
-      \range{pages}{1}
-      \verb{doi}
-      \verb 10.1016/j.bcra.2025.100302
-      \endverb
     \endentry
     \entry{skowronski2026adaptive}{article}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=f6fdaa7496a5a1397b03dd3761beeb99}{%
            family={Skowroński},
            familyi={S\bibinitperiod},
-           given={Rafa{ł}},
+           given={Rafał},
            giveni={R\bibinitperiod},
            givenun=0}}%
       }
@@ -125,7 +321,7 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Sensors}
       \field{number}{4}
-      \field{title}{Adaptive Threat Mitigation in {PoW} Blockchains ({Part II}): A Deep Reinforcement Learning Approach to Countering Evasive Adversaries}
+      \field{title}{Adaptive Threat Mitigation in PoW Blockchains (Part II): A Deep Reinforcement Learning Approach to Countering Evasive Adversaries}
       \field{volume}{26}
       \field{year}{2026}
       \field{pages}{1368}
@@ -183,17 +379,277 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Scientific Reports}
-      \field{title}{{Co-ADAM}: a co-evolutionary signaling game framework for equilibrium cyber deception in industrial {IoT}}
+      \field{title}{Co-ADAM: a co-evolutionary signaling game framework for equilibrium cyber deception in industrial IoT}
       \field{volume}{16}
       \field{year}{2026}
       \field{pages}{25306}
       \range{pages}{1}
       \verb{doi}
       \verb 10.1038/s41598-026-60920-0
+      \endverb
+    \endentry
+    \entry{yan2025data}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=126eb2626ab18d7d0a7a59b18b3e1980}{%
+           family={Yan},
+           familyi={Y\bibinitperiod},
+           given={Tao},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a82289ae12cd709c8d740e253d2b921c}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Shengnan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c8fa3260e4f22f62c3b24c79f2be5955}{%
+           family={Kraner},
+           familyi={K\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=359ab680288a001909e649491ad9dad1}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Luyao},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e1c390925bde4441823b44c86946b6c0}{%
+           family={Tessone},
+           familyi={T\bibinitperiod},
+           given={Claudio\bibnamedelima J.},
+           giveni={C\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d58f7e4eae78da1844bcac71f0fe63f9}
+      \strng{fullhash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{fullhashraw}{711355e1db8dea2eef687e9b9f829255}
+      \strng{bibnamehash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{authorbibnamehash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{authornamehash}{d58f7e4eae78da1844bcac71f0fe63f9}
+      \strng{authorfullhash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{authorfullhashraw}{711355e1db8dea2eef687e9b9f829255}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scientific Data}
+      \field{title}{A Data Engineering Framework for Ethereum Beacon Chain Rewards: From Data Collection to Decentralization Metrics}
+      \field{volume}{12}
+      \field{year}{2025}
+      \field{pages}{519}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41597-025-04623-7
       \endverb
     \endentry
   \enddatalist
   \datalist[entry]{apa/global//global/global/global}
+    \entry{buterin2020combining}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=850981945102d0f671b6762173c8988a}{%
+           family={Buterin},
+           familyi={B\bibinitperiod},
+           given={Vitalik},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7476c0cc3d0245c8a4d87b4d8a3b9204}{%
+           family={Hernandez},
+           familyi={H\bibinitperiod},
+           given={Diego},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=982bf2c05fdf5eba82d35c4ece6681eb}{%
+           family={Kamphefner},
+           familyi={K\bibinitperiod},
+           given={Thor},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=db02fd6d1bddd4368e8e2f30adcc73b9}{%
+           family={Pham},
+           familyi={P\bibinitperiod},
+           given={Khiem},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=50df7f77e6f53ecb90d19d226a6dc021}{%
+           family={Qiao},
+           familyi={Q\bibinitperiod},
+           given={Zhi},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6c94ce33faf1068c277b7f4962a777cf}{%
+           family={Ryan},
+           familyi={R\bibinitperiod},
+           given={Danny},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ed7906e05529622865c4f4bd50b4f0ca}{%
+           family={Sin},
+           familyi={S\bibinitperiod},
+           given={Juhyeok},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=330e18fb499a5fa7fa598125962993f7}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Ying},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1df7e81b6692bf5e8b5e2291f7d22829}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yan\bibnamedelima X},
+           giveni={Y\bibinitperiod\bibinitdelim X\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{fullhash}{6741008a053dfb34501b88b880186bd8}
+      \strng{fullhashraw}{6741008a053dfb34501b88b880186bd8}
+      \strng{bibnamehash}{6741008a053dfb34501b88b880186bd8}
+      \strng{authorbibnamehash}{6741008a053dfb34501b88b880186bd8}
+      \strng{authornamehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{authorfullhash}{6741008a053dfb34501b88b880186bd8}
+      \strng{authorfullhashraw}{6741008a053dfb34501b88b880186bd8}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:2003.03052}
+      \field{title}{Combining GHOST and Casper}
+      \field{year}{2020}
+      \verb{doi}
+      \verb 10.48550/arXiv.2003.03052
+      \endverb
+    \endentry
+    \entry{hou2020squirrl}{article}{}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=141029f87f613439a5f8258306a8830d}{%
+           family={Hou},
+           familyi={H\bibinitperiod},
+           given={Charlie},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=80cbc6cafa817ab66204bdb1a4074fcc}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Mingxun},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=91ba8d694143d6e45bbb000fd57c18b9}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Yan},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=526f5f768ff8502426552a9d1806d939}{%
+           family={Daian},
+           familyi={D\bibinitperiod},
+           given={Phil},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ab482c2931db00ecd5b1e89bbe011cb5}{%
+           family={Tramèr},
+           familyi={T\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2bcd51293dfb8e027c8e47a1b95e042a}{%
+           family={Fanti},
+           familyi={F\bibinitperiod},
+           given={Giulia},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c865ec9228baea73d3d6c2c3faa7bcc7}{%
+           family={Juels},
+           familyi={J\bibinitperiod},
+           given={Ari},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f04ee05efb79646c6587b4612de63944}
+      \strng{fullhash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{fullhashraw}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{bibnamehash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{authorbibnamehash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{authornamehash}{f04ee05efb79646c6587b4612de63944}
+      \strng{authorfullhash}{5e8a9171589eef4822d4b526aaba3023}
+      \strng{authorfullhashraw}{5e8a9171589eef4822d4b526aaba3023}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the Network and Distributed System Security Symposium (NDSS)}
+      \field{note}{arXiv:1912.01798}
+      \field{title}{SquirRL: Automating Attack Analysis on Blockchain Incentive Mechanisms with Deep Reinforcement Learning}
+      \field{year}{2021}
+    \endentry
+    \entry{john2025economics}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=0695f16b1714ed19cfba2e24956117dc}{%
+           family={John},
+           familyi={J\bibinitperiod},
+           given={Kose},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ff19f0404836469a4f9c0c9d267c2a46}{%
+           family={Monnot},
+           familyi={M\bibinitperiod},
+           given={Barnabé},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=55517385db2be42d76282570be04048f}{%
+           family={Mueller},
+           familyi={M\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9eb385cf392c5f03823bf90b656487c5}{%
+           family={Saleh},
+           familyi={S\bibinitperiod},
+           given={Fahad},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2ad26b13a86718342a5390a461786f80}{%
+           family={Schwarz-Schilling},
+           familyi={S\bibinithyphendelim S\bibinitperiod},
+           given={Caspar},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{5db7fc91cb4b4861fe91c9410a1b97a2}
+      \strng{fullhash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{fullhashraw}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{bibnamehash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{authorbibnamehash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{authornamehash}{5db7fc91cb4b4861fe91c9410a1b97a2}
+      \strng{authorfullhash}{42448ade8959bf83cdd3ec77095ecbd0}
+      \strng{authorfullhashraw}{42448ade8959bf83cdd3ec77095ecbd0}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Corporate Finance}
+      \field{title}{Economics of Ethereum}
+      \field{volume}{91}
+      \field{year}{2025}
+      \field{pages}{102718}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.jcorpfin.2024.102718
+      \endverb
+    \endentry
     \entry{laneve2025stochastic}{article}{}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=b4b4335f6388def5643b477e6614cbed}{%
@@ -225,7 +681,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computer Communications}
-      \field{title}{A stochastic analysis of the {Gasper} protocol}
+      \field{title}{A stochastic analysis of the Gasper protocol}
       \field{volume}{236}
       \field{year}{2025}
       \field{pages}{108123}
@@ -266,20 +722,14 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Blockchain: Research and Applications}
       \field{title}{Enhancing blockchain consensus mechanisms: A comprehensive survey on machine learning applications and optimizations}
-      \field{volume}{6}
       \field{year}{2025}
-      \field{pages}{100302}
-      \range{pages}{1}
-      \verb{doi}
-      \verb 10.1016/j.bcra.2025.100302
-      \endverb
     \endentry
     \entry{skowronski2026adaptive}{article}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=f6fdaa7496a5a1397b03dd3761beeb99}{%
            family={Skowroński},
            familyi={S\bibinitperiod},
-           given={Rafa{ł}},
+           given={Rafał},
            giveni={R\bibinitperiod},
            givenun=0}}%
       }
@@ -300,7 +750,7 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Sensors}
       \field{number}{4}
-      \field{title}{Adaptive Threat Mitigation in {PoW} Blockchains ({Part II}): A Deep Reinforcement Learning Approach to Countering Evasive Adversaries}
+      \field{title}{Adaptive Threat Mitigation in PoW Blockchains (Part II): A Deep Reinforcement Learning Approach to Countering Evasive Adversaries}
       \field{volume}{26}
       \field{year}{2026}
       \field{pages}{1368}
@@ -358,7 +808,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Scientific Reports}
-      \field{title}{{Co-ADAM}: a co-evolutionary signaling game framework for equilibrium cyber deception in industrial {IoT}}
+      \field{title}{Co-ADAM: a co-evolutionary signaling game framework for equilibrium cyber deception in industrial IoT}
       \field{volume}{16}
       \field{year}{2026}
       \field{pages}{25306}
@@ -367,7 +817,69 @@
       \verb 10.1038/s41598-026-60920-0
       \endverb
     \endentry
+    \entry{yan2025data}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=126eb2626ab18d7d0a7a59b18b3e1980}{%
+           family={Yan},
+           familyi={Y\bibinitperiod},
+           given={Tao},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a82289ae12cd709c8d740e253d2b921c}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Shengnan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c8fa3260e4f22f62c3b24c79f2be5955}{%
+           family={Kraner},
+           familyi={K\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=359ab680288a001909e649491ad9dad1}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Luyao},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e1c390925bde4441823b44c86946b6c0}{%
+           family={Tessone},
+           familyi={T\bibinitperiod},
+           given={Claudio\bibnamedelima J.},
+           giveni={C\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d58f7e4eae78da1844bcac71f0fe63f9}
+      \strng{fullhash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{fullhashraw}{711355e1db8dea2eef687e9b9f829255}
+      \strng{bibnamehash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{authorbibnamehash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{authornamehash}{d58f7e4eae78da1844bcac71f0fe63f9}
+      \strng{authorfullhash}{711355e1db8dea2eef687e9b9f829255}
+      \strng{authorfullhashraw}{711355e1db8dea2eef687e9b9f829255}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scientific Data}
+      \field{title}{A Data Engineering Framework for Ethereum Beacon Chain Rewards: From Data Collection to Decentralization Metrics}
+      \field{volume}{12}
+      \field{year}{2025}
+      \field{pages}{519}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41597-025-04623-7
+      \endverb
+    \endentry
   \enddatalist
+  \missing{bhore2026adacon}
+  \missing{bruno2025incentives}
+  \missing{finistrella2025marl}
+  \missing{kazeminajafabadi2026posterior}
 \endrefsection
 \endinput
 
