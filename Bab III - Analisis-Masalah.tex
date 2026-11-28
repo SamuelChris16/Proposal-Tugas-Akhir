@@ -226,6 +226,7 @@ Subbab ini mendefinisikan secara operasional empat kelompok ambang yang dipakai 
 \begin{equation}
   D = \sup_{x}\left|F_{\mathrm{sim}}(x) - F_{\mathrm{data}}(x)\right|
   \label{eq:ks}
+  \eqcaption{Statistik Kolmogorov--Smirnov}
 \end{equation}
 dengan $F_{\mathrm{sim}}$ dan $F_{\mathrm{data}}$ adalah fungsi distribusi kumulatif empiris dari simulator dan data. Uji ini sangat peka terhadap ukuran sampel, sehingga sampel kecil hampir selalu lolos dan sampel besar hampir selalu ditolak. Karena itu, jumlah sampel ditetapkan sama besar, yaitu 1.000 \textit{epoch} per sumber, dan simulator dinyatakan terkalibrasi jika $D \leq 0{,}10$ sekaligus $p > 0{,}05$. Sebagai pembanding, \textcite{skowronski2026adaptive} memperoleh $D = 0{,}032$ dan $p = 0{,}78$ pada simulatornya.
 
@@ -233,6 +234,7 @@ dengan $F_{\mathrm{sim}}$ dan $F_{\mathrm{data}}$ adalah fungsi distribusi kumul
 \begin{equation}
   L = \frac{1}{T}\sum_{t=1}^{T} \mathbb{1}\!\left[\,t - t^{\mathrm{fin}}_{t} > 3\,\right]
   \label{eq:liveness}
+  \eqcaption{Tingkat pelanggaran \textit{liveness}}
 \end{equation}
 dengan $T$ adalah jumlah \textit{epoch} dalam episode dan $t^{\mathrm{fin}}_{t}$ adalah \textit{epoch} \textit{checkpoint} final terakhir yang diketahui pada \textit{epoch} $t$.
 
@@ -240,6 +242,7 @@ dengan $T$ adalah jumlah \textit{epoch} dalam episode dan $t^{\mathrm{fin}}_{t}$
 \begin{equation}
   \mathrm{Cost} = 1 - \frac{\sum_{i \in V_{\mathrm{jujur}}} \mathrm{reward}^{\pi^d}_{i}}{\sum_{i \in V_{\mathrm{jujur}}} \mathrm{reward}^{\mathrm{bawaan}}_{i}}
   \label{eq:biaya}
+  \eqcaption{Biaya validator jujur}
 \end{equation}
 Rumus yang sama dihitung per kelompok validator milik satu operator untuk memperoleh biaya operator. Biaya diukur pada dua kondisi. Pada kondisi tanpa serangan, biaya ini setara dengan salah tuduh pada \textcite{skowronski2026adaptive}, yaitu kerugian pihak jujur ketika sebenarnya tidak ada ancaman. Pada kondisi diserang, biaya ini menunjukkan seberapa besar beban pertahanan berpindah kepada pihak jujur.
 
@@ -247,6 +250,7 @@ Rumus yang sama dihitung per kelompok validator milik satu operator untuk memper
 \begin{equation}
   \mathrm{CV} = \frac{\sigma\big(\bar{R}^{d}_{1},\ldots,\bar{R}^{d}_{n}\big)}{\left|\mu\big(\bar{R}^{d}_{1},\ldots,\bar{R}^{d}_{n}\big)\right|}
   \label{eq:cv}
+  \eqcaption{Koefisien variasi}
 \end{equation}
 dengan $\bar{R}^{d}_{k}$ adalah rata-rata \textit{reward} pertahanan pada episode validasi \textit{seed} ke-$k$ dan $n = 10$.
 
@@ -436,6 +440,7 @@ Bukti pada dokumen acuan lebih kuat untuk keluarga DQN dalam hal determinisme, a
 \begin{equation}
   G_m = \frac{M_m^{\mathrm{uji}} - M_m^{\mathrm{latih}}}{\left|M_m^{\mathrm{latih}}\right|}
   \label{eq:gen-gap}
+  \eqcaption{Celah generalisasi}
 \end{equation}
 dengan $M_m^{\mathrm{latih}}$ adalah kinerja pertahanan pada metrik $m$ melawan penyerang dan kondisi latih, dan $M_m^{\mathrm{uji}}$ adalah kinerja yang sama melawan penyerang atau kondisi yang tidak pernah dilihat. Mitigasi kedua risiko serta risiko ketidakstasioneran dirangkum pada Tabel~\ref{tab:mitigasi-generalisasi}.
 

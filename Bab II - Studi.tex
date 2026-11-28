@@ -1,7 +1,7 @@
 \chapter{STUDI LITERATUR}
 \label{chap:literatur}
 
-Bab ini menyajikan landasan bagi rumusan masalah pada Subbab~\ref{sec:rumusan}. Pembahasan bergerak dari kasus menuju teori dan penelitian terdahulu. Pertama, dijelaskan cara kerja Gasper serta serangan dan mitigasinya sebagai kasus yang dikaji. Kedua, dijelaskan teori \textit{reinforcement learning} yang menjadi dasar solusi, lengkap dengan asumsi, keterbatasan, rancangan awal ruang agen, dan batas perubahan parameter. Terakhir, penelitian terdahulu dipakai sebagai pembanding untuk menunjukkan posisi tugas akhir ini dan celah yang diisinya.
+Bab ini menyajikan landasan bagi rumusan masalah pada Subbab~\ref{sec:rumusan}. Pembahasan bergerak dari kasus menuju teori dan penelitian terdahulu.
 
 \section{Metode Penelusuran Literatur}
 \label{sec:penelusuran}
@@ -50,6 +50,7 @@ LMD-GHOST menyelesaikan \textit{fork} dengan mengambil suara terbaru setiap vali
 \begin{equation}
   \sum_{i \in V_c} \mathrm{stake}_i \;\geq\; \frac{2}{3} \sum_{j \in V} \mathrm{stake}_j
   \label{eq:justified}
+  \eqcaption{Kondisi justifikasi \textit{checkpoint}}
 \end{equation}
 dengan $V_c$ adalah himpunan validator yang memilih $c$ dan $V$ adalah himpunan seluruh validator aktif. Sebuah \textit{checkpoint} menjadi \textit{finalized} jika ia dan \textit{checkpoint} berikutnya sama-sama \textit{justified}.
 
@@ -62,6 +63,7 @@ Bagi validator, \textit{staking} adalah keputusan investasi. Modal yang dikunci 
 \begin{equation}
   \mathrm{base\_reward}_i \;=\; \mathrm{stake}_i \times \frac{64}{4 \times \sqrt{\sum_{j \in V} \mathrm{stake}_j}}
   \label{eq:base-reward}
+  \eqcaption{Imbalan dasar validator}
 \end{equation}
 Secara empiris, rata-rata validator memperoleh sekitar 0,76 ETH selama setahun pertama PoS (15 September 2022 sampai 15 September 2023), dan distribusi \textit{reward} tersebut dapat diukur ketimpangannya dengan indeks Gini, entropi Shannon, indeks Herfindahl-Hirschman, dan koefisien Nakamoto \parencite{yan2025data}.
 
@@ -104,13 +106,12 @@ Setiap parameter memiliki efek dua sisi. Batas inklusi yang ketat menutup ruang 
 \section{Pendekatan Analisis Keamanan Konsensus}
 \label{sec:pendekatan}
 
-Terdapat tiga pendekatan utama untuk menilai dan memperkuat ketahanan konsensus.
-
-\textbf{Analisis formal stokastik dan data empiris.} \textcite{laneve2025stochastic} memodelkan Gasper sebagai komposisi proses \texttt{Validator}, \texttt{Network}, \texttt{Vote\_Manager}, \texttt{Randao}, \texttt{RandaoSelection}, dan \texttt{Global} dalam PRISM+, lalu menganalisisnya dengan \textit{statistical model checking} atas 100.000 sampel eksekusi. Pendekatan ini kuat untuk menghitung peluang justifikasi dan finalisasi, tetapi memiliki tiga kelemahan. Pertama, penyerang ditetapkan sejak awal dan parameter diubah manual. Kedua, model hanya dibandingkan dengan protokol pendahulu, Hybrid Casper, tanpa acuan data \textit{on-chain}. Ketiga, analisis \textit{stake}-nya tidak memasukkan \textit{slashing} maupun \textit{inactivity leak}. Kelemahan kedua dapat ditutup dengan data \textit{reward} Beacon Chain yang dikumpulkan dari \textit{archive node} untuk 895.203 validator \parencite{yan2025data}. Karena itu, angka dari model PRISM+ dipakai sebagai acuan verifikasi pada konfigurasi yang sama, sedangkan realisme dikalibrasi dengan data empiris.
-
-\textbf{Analisis berbasis \textit{machine learning} dan inferensi Bayesian.} \textit{Machine learning} (ML) banyak dipakai untuk memprediksi perilaku jaringan, mendeteksi serangan, dan membangun konsensus adaptif \parencite{rizal2025enhancing}. \textcite{bhore2026bayesian} mengusulkan ADACON, kerangka yang memperbarui peluang serangan dengan inferensi Bayesian lalu berpindah di antara lima mekanisme konsensus sesuai ancaman yang terdeteksi. Pendekatan ini menunjukkan bahwa adaptasi otonom pada lapisan konsensus layak secara teknis, tetapi \textcite{bhore2026bayesian} sendiri mencatat bahwa pola serangannya statis dan kinerjanya terhadap penyerang berbasis ML belum tervalidasi.
-
-\textbf{Penyerang yang belajar.} Penyerang dapat dimodelkan sebagai agen RL yang mencari sendiri strategi paling menguntungkan. \textcite{hou2021squirrl} memperkenalkan SquirRL yang memodelkan protokol \textit{blockchain}, termasuk Bitcoin, Ethereum, dan Casper FFG, sebagai MDP atau \textit{Markov game} untuk mengotomatisasi penemuan serangan insentif. Kerangka ini berhasil menemukan kembali strategi \textit{selfish mining} optimal yang sebelumnya diturunkan secara analitis. Sejalan dengan itu, agen penyerang pada \textcite{wushishi2026coadam} secara mandiri paling sering memilih aksi berdampak tinggi dengan intensitas tertinggi, yaitu 51.706 kali dari 500.000 langkah. Namun, evaluasi dengan penyerang yang belajar baru bermakna jika pertahanan juga beradaptasi.
+Terdapat tiga pendekatan utama untuk menilai dan memperkuat ketahanan konsensus, antara lain:
+\begin{enumerate}
+  \item \textbf{Analisis formal stokastik dan data empiris} \\\textcite{laneve2025stochastic} memodelkan Gasper sebagai komposisi proses \texttt{Validator}, \texttt{Network}, \texttt{Vote\_Manager}, \texttt{Randao}, \texttt{RandaoSelection}, dan \texttt{Global} dalam PRISM+, lalu menganalisisnya dengan \textit{statistical model checking} atas 100.000 sampel eksekusi. Pendekatan ini kuat untuk menghitung peluang justifikasi dan finalisasi, tetapi memiliki tiga kelemahan. Pertama, penyerang ditetapkan sejak awal dan parameter diubah manual. Kedua, model hanya dibandingkan dengan protokol pendahulu, Hybrid Casper, tanpa acuan data \textit{on-chain}. Ketiga, analisis \textit{stake}-nya tidak memasukkan \textit{slashing} maupun \textit{inactivity leak}. Kelemahan kedua dapat ditutup dengan data \textit{reward} Beacon Chain yang dikumpulkan dari \textit{archive node} untuk 895.203 validator \parencite{yan2025data}. Karena itu, angka dari model PRISM+ dipakai sebagai acuan verifikasi pada konfigurasi yang sama, sedangkan realisme dikalibrasi dengan data empiris.
+  \item \textbf{Analisis berbasis \textit{machine learning} dan inferensi Bayesian} \\\textit{Machine learning} (ML) banyak dipakai untuk memprediksi perilaku jaringan, mendeteksi serangan, dan membangun konsensus adaptif \parencite{rizal2025enhancing}. \textcite{bhore2026bayesian} mengusulkan ADACON, kerangka yang memperbarui peluang serangan dengan inferensi Bayesian lalu berpindah di antara lima mekanisme konsensus sesuai ancaman yang terdeteksi. Pendekatan ini menunjukkan bahwa adaptasi otonom pada lapisan konsensus layak secara teknis, tetapi \textcite{bhore2026bayesian} sendiri mencatat bahwa pola serangannya statis dan kinerjanya terhadap penyerang berbasis ML belum tervalidasi.
+  \item \textbf{Penyerang yang belajar} \\Penyerang dapat dimodelkan sebagai agen RL yang mencari sendiri strategi paling menguntungkan. \textcite{hou2021squirrl} memperkenalkan SquirRL yang memodelkan protokol \textit{blockchain}, termasuk Bitcoin, Ethereum, dan Casper FFG, sebagai MDP atau \textit{Markov game} untuk mengotomatisasi penemuan serangan insentif. Kerangka ini berhasil menemukan kembali strategi \textit{selfish mining} optimal yang sebelumnya diturunkan secara analitis. Sejalan dengan itu, agen penyerang pada \textcite{wushishi2026coadam} secara mandiri paling sering memilih aksi berdampak tinggi dengan intensitas tertinggi, yaitu 51.706 kali dari 500.000 langkah. Namun, evaluasi dengan penyerang yang belajar baru bermakna jika pertahanan juga beradaptasi.
+\end{enumerate}
 
 Ketiga pendekatan ini saling melengkapi. Analisis formal dan data Beacon Chain memberikan acuan verifikasi dan kalibrasi simulator \parencite{laneve2025stochastic,yan2025data}. Pendekatan ML dan Bayesian memberikan landasan penyetelan otonom beserta pelajaran tentang pembatasannya \parencite{bhore2026bayesian,rizal2025enhancing}. Penyerang yang belajar memberikan mekanisme uji adversarial yang lebih kuat daripada skenario tetap \parencite{hou2021squirrl,wushishi2026coadam}.
 
@@ -126,6 +127,7 @@ Ketiga pendekatan ini saling melengkapi. Analisis formal dan data Beacon Chain m
   \quad \text{dengan syarat} \quad
   \mathbb{E}_{\pi}[c_i] \leq d_i,\;\; \forall i
   \label{eq:cmdp}
+  \eqcaption{Formulasi CMDP}
 \end{equation}
 dengan $c_i$ adalah biaya, misalnya keterlambatan blok atau kerugian pihak jujur, dan $d_i$ adalah batas yang diizinkan. Batas ini dapat ditegakkan melalui \textit{action masking}, yaitu memberi nilai $-\infty$ pada aksi yang melanggar batas sebelum agen memilih aksi \parencite{skowronski2026adaptive}.
 
@@ -137,6 +139,7 @@ Ketika lebih dari satu agen belajar dalam lingkungan yang sama, MDP diperluas me
   \mathcal{G} = \big(S,\, A^{d},\, A^{a},\, P,\, R^{d},\, R^{a},\, O^{d},\, O^{a},\, \gamma,\, \mathcal{C}\big),
   \qquad P: S \times A^{d} \times A^{a} \rightarrow \Delta(S)
   \label{eq:markov-game}
+  \eqcaption{Tupel \textit{Markov game} dua pihak}
 \end{equation}
 dengan $A^{d}$ dan $A^{a}$ adalah ruang aksi pertahanan dan penyerang, $R^{d}$ dan $R^{a}$ adalah fungsi \textit{reward} masing-masing, $O^{d}$ dan $O^{a}$ adalah fungsi pengamatan, $\Delta(S)$ adalah distribusi peluang atas \textit{state}, dan $\mathcal{C}$ adalah himpunan batasan. \textit{Reward} penyerang berasal dari keuntungan berlebih atau gangguan finalisasi, sedangkan \textit{reward} pertahanan berasal dari terjaganya \textit{safety} dan \textit{liveness} serta rendahnya profit penyerang. Karena kepentingan keduanya berlawanan, setiap perubahan kebijakan satu agen mengubah lingkungan bagi agen lainnya.
 
@@ -163,11 +166,13 @@ Keterbatasan ketiga diperiksa saat validasi simulator (RQ1), sedangkan dua keter
 \begin{equation}
   y_t = r_t + \gamma\, Q_{\theta^{-}}\!\Big(s_{t+1},\, \argmax_{a'} Q_{\theta}(s_{t+1}, a')\Big)
   \label{eq:ddqn}
+  \eqcaption{Target pembelajaran DDQN}
 \end{equation}
 dengan $\theta$ adalah parameter jaringan utama yang memilih aksi dan $\theta^{-}$ adalah parameter jaringan target yang menilainya. \textit{Dueling network} memisahkan nilai \textit{state} $V(s)$ dan keunggulan aksi $A(s,a)$ \parencite{skowronski2026adaptive}:
 \begin{equation}
   Q(s,a) = V(s) + \Big(A(s,a) - \frac{1}{|A|}\sum_{a'} A(s,a')\Big)
   \label{eq:dueling}
+  \eqcaption{Dekomposisi nilai arsitektur \textit{dueling}}
 \end{equation}
 \textit{Prioritized experience replay} (PER) mengambil sampel berdasarkan besar galat prediksi agar pola serangan yang jarang tetap dipelajari. Pada \textcite{skowronski2026adaptive}, gabungan DDQN, \textit{dueling}, dan PER memberi penekanan serangan tertinggi dengan variasi terkecil dibandingkan DQN dasar. Aksi diskret juga lebih cocok untuk konsensus daripada aksi kontinu: DQN diskret menghasilkan keluaran identik di semua \textit{node}, lebih mudah diaudit, dan konvergen 11\% lebih cepat daripada DDPG dengan kinerja setara. Arsitektur \textit{dueling} yang sama juga dipakai \textcite{hou2021squirrl} untuk agen penyerang tunggal, dan konvergen sekitar satu orde lebih cepat daripada \textit{Proximal Policy Optimization} (PPO) pada kasus Bitcoin.
 
@@ -188,6 +193,7 @@ Pada \textit{self-play} atau pelatihan ko-evolusioner, agen pertahanan dilatih m
 \begin{equation}
   \pi^{a} \sim (1 - p_{\mathrm{pool}})\,\delta_{\pi^{a}_{\mathrm{kini}}} + \frac{p_{\mathrm{pool}}}{K}\sum_{k=1}^{K} \delta_{\pi^{a}_{(k)}}
   \label{eq:pool}
+  \eqcaption{Distribusi penyerang dari kumpulan historis}
 \end{equation}
 dengan $\delta_{\pi}$ adalah distribusi yang seluruh peluangnya berada pada kebijakan $\pi$. Dengan cara ini, tingkat mitigasi pertahanan hanya turun 4,9\% dari penyerang acak hingga penyerang yang dilatih khusus melawannya \parencite{wushishi2026coadam}.
 
@@ -202,11 +208,13 @@ Ketangguhan pertahanan diukur terhadap penyerang terkuat, bukan hanya rata-rata.
 \begin{equation}
   \mathrm{Profit}\,(\%) = 100 \times \frac{\mathrm{ROI}_{\mathrm{penyerang}} - \mathrm{ROI}_{\mathrm{jujur}}}{\left|\mathrm{ROI}_{\mathrm{jujur}}\right|}
   \label{eq:profit}
+  \eqcaption{Profit relatif penyerang}
 \end{equation}
 Nilai positif berarti serangan menguntungkan, sedangkan nilai negatif berarti serangan merugikan penyerang. Ukuran kedua adalah \textit{exploitability}, yaitu seberapa jauh penyerang terbaik dalam kumpulan masih dapat meningkatkan hasilnya terhadap pertahanan yang sudah dibekukan \parencite{wushishi2026coadam}:
 \begin{equation}
   \varepsilon_{\mathrm{exploit}} = \max_{\pi^{a} \in \Pi^{a}} V^{\pi^{a}}\!\big(\pi^{d}_{*}\big) - V^{\pi^{a}_{\mathrm{ko}}}\!\big(\pi^{d}_{*}\big)
   \label{eq:exploit}
+  \eqcaption{\textit{Exploitability}}
 \end{equation}
 dengan $\pi^{d}_{*}$ adalah kebijakan pertahanan yang dibekukan, $\Pi^{a}$ adalah kumpulan kebijakan penyerang, dan $V^{\pi^{a}_{\mathrm{ko}}}$ adalah nilai penyerang ko-evolusioner. Semakin kecil nilainya, semakin dekat pasangan kebijakan dengan titik keseimbangan. \textcite{wushishi2026coadam} melaporkan $\varepsilon_{\mathrm{exploit}} = 2{,}4523$ atau 4,43\% setelah dinormalisasi, dan menegaskan bahwa nilai ini merupakan indikator empiris, bukan galat keseimbangan yang ketat.
 
@@ -217,6 +225,7 @@ Tabel~\ref{tab:ruang-agen} menyajikan rancangan awal ruang agen. Penyerang menga
 \begin{equation}
   R^{d}_t = - w_1\,\mathrm{Profit}_t - w_2\,\mathrm{Live}_t - w_3\,\mathrm{Safe}_t - w_4\,\mathrm{Cost}_t - w_5 \sum_{j} \left|\phi_{j,t} - \phi_{j,t-1}\right|
   \label{eq:reward-def}
+  \eqcaption{\textit{Reward} agen pertahanan}
 \end{equation}
 dengan keterangan sebagai berikut.
 \begin{itemize}
@@ -270,6 +279,7 @@ Setiap keputusan agen pertahanan juga harus memenuhi batasan berikut:
   &\sum_{j} \mathbb{1}\!\left[\phi_{j,t} \neq \phi_{j,t-1}\right] \leq 1, &\quad& \left|\phi_{j,t} - \phi_{j,t-H}\right| \leq \delta^{\max}_{j}
   \end{aligned}
   \label{eq:batasan}
+  \eqcaption{Batasan perubahan parameter}
 \end{equation}
 dengan $\phi^{\min}_{j}$ dan $\phi^{\max}_{j}$ adalah batas rentang, $\Delta_j$ adalah langkah maksimum per keputusan, $\mathbb{1}[\cdot]$ bernilai 1 jika kondisinya benar, dan $\delta^{\max}_{j}$ adalah perubahan kumulatif maksimum dalam jendela $H$ \textit{epoch}. Dasar setiap batasan adalah sebagai berikut.
 \begin{itemize}
