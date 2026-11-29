@@ -1,3 +1,156 @@
+% \chapter{DESAIN KONSEP SOLUSI}
+% \label{chap:desain}
+
+% Bab ini menyajikan model konseptual solusi terpilih pada Subbab~\ref{sec:penentuan}, lalu membandingkannya dengan kondisi saat ini pada Gambar~\ref{fig:kondisi}. Agar mudah dibandingkan, tata letak gambar solusi dibuat sama dengan gambar kondisi saat ini. Kotak yang setara menempati posisi yang sama, kotak baru diberi warna biru, dan label S1 sampai S4 diletakkan di tempat masalah M1 sampai M4 sebelumnya.
+
+% \section{Model Konseptual Solusi}
+% \label{sec:model-solusi}
+
+% Gambar~\ref{fig:solusi} menunjukkan arena penyerang dan pertahanan yang diusulkan. Perubahan utamanya terletak pada dua siklus. Pada siklus serangan, validator penyerang tidak lagi menjalankan skenario tetap, tetapi digantikan agen penyerang yang belajar setiap slot dan dilatih bersama kumpulan penyerang historis \parencite{wushishi2026coadam}. Pada siklus pertahanan, tambalan manual digantikan agen pertahanan yang mengamati keluaran jaringan setiap \textit{epoch}, lalu mengusulkan perubahan parameter yang disaring \textit{action masking} sebelum diterapkan \parencite{skowronski2026adaptive}.
+
+% \begin{figure}[t]
+%   \centering
+%   \resizebox{0.98\textwidth}{!}{%
+%   \begin{tikzpicture}
+%     % baris tambahan atas
+%     \node[blokbaru] (pool) at (9.6,2.5) {\textbf{Kumpulan penyerang}\\$K=10$ potret historis};
+%     % baris 1 (setara dengan Gambar III.1)
+%     \node[blokbaru] (spek) at (0,0) {\textbf{Spesifikasi protokol}\\[1pt]\scriptsize Invarian terkunci: ambang 2/3,\\\scriptsize slot 12 detik, \textit{epoch} 32 slot, \textit{boost}\\\scriptsize Parameter adaptif: $\kappa_r, \kappa_s, \lambda_{inc}, \kappa_l$};
+%     \node[blokbaru] (val) at (9.6,0) {\textbf{Jaringan validator}\\[1pt]\scriptsize Validator jujur: mengikuti protokol\\\scriptsize Agen penyerang DDQN: $<1/3$ \textit{stake},\\\scriptsize belajar setiap slot};
+%     % baris 2
+%     \node[blokbaru] (kons) at (4.8,-2.6) {\textbf{Simulator Gasper}\\LMD-GHOST dan\\Casper FFG, tervalidasi};
+%     \node[blokbaru] (kel) at (9.6,-2.6) {\textbf{Keluaran terukur}\\profit, \textit{safety}, \textit{liveness},\\biaya validator jujur};
+%     % baris 3
+%     \node[blokbaru] (agen) at (9.6,-5.2) {\textbf{Agen pertahanan DDQN}\\memilih aksi\\setiap \textit{epoch}};
+%     \node[blokbaru] (mask) at (4.8,-5.2) {\textbf{\textit{Action masking}}\\rentang, langkah,\\pergeseran kumulatif};
+%     \node[blokbaru] (ubah) at (0,-5.2) {\textbf{Perubahan parameter}\\otomatis dan\\terbatas};
+%     % baris tambahan bawah
+%     \node[blokbaru] (evalm) at (9.6,-7.8) {\textbf{Modul evaluasi}\\kebijakan beku vs tiga rezim\\penyerang dan tiga pembanding};
+%     \node[blokbaru] (rek) at (0,-7.8) {\textbf{Rekomendasi parameter}\\dan bukti statistik bagi\\perancang protokol};
+%     % panah
+%     \draw[panah] (spek) |- node[ket, pos=0.72, above]{aturan dan parameter} (kons);
+%     \draw[panah] (val) -- node[ket, pos=0.45]{blok dan suara} (kons);
+%     \draw[panah] (kons) -- (kel);
+%     \draw[panah] (kel) -- node[ket]{pengamatan agregat} (agen);
+%     \draw[panah] (agen) -- node[ket, above=2pt, fill=none]{aksi usulan} (mask);
+%     \draw[panah] (mask) -- node[ket, above=2pt, fill=none]{aksi sah} (ubah);
+%     \draw[panah] ([xshift=-1.2cm]ubah.north) -- node[ket, pos=0.5, rotate=90]{parameter berubah} ([xshift=-1.2cm]spek.south);
+%     \draw[panah] ([xshift=-0.6cm]pool.south) -- node[ket, left=1pt]{lawan, $p_{\mathrm{pool}}=0{,}30$} ([xshift=-0.6cm]val.north);
+%     \draw[panah] ([xshift=0.6cm]val.north) -- node[ket, right=1pt]{potret tiap 500 episode} ([xshift=0.6cm]pool.south);
+%     \draw[panah, dashed] (kel.east) -- ++(0.5,0) |- node[ket, pos=0.25, right]{\textit{reward} penyerang} (val.east);
+%     \draw[panah] (agen) -- node[ket]{kebijakan beku} (evalm);
+%     \draw[panah] (evalm) -- (rek);
+%     % label solusi
+%     \node[lblS] at ($(spek.north east)+(0.1,0.1)$) {S1};
+%     \node[lblS] at ($(ubah.south east)+(0.1,-0.1)$) {S2};
+%     \node[lblS] at ($(evalm.south east)+(0.1,-0.1)$) {S3};
+%     \node[lblS] at ($(kel.north east)+(0.1,0.1)$) {S4};
+%   \end{tikzpicture}}
+%   \caption{Model konseptual arena penyerang dan pertahanan yang diusulkan. Label S1 sampai S4 menandai solusi atas masalah M1 sampai M4 pada Gambar~\ref{fig:kondisi}}
+%   \label{fig:solusi}
+% \end{figure}
+
+% Arena bekerja dalam dua skala waktu. Pada setiap slot, agen penyerang memilih untuk mengusulkan blok secara jujur, menahan atau melepas blok dan suara, atau tidak menyertakan \textit{attestation}. Simulator lalu menerapkan aturan LMD-GHOST dan Casper FFG seperti pada model \textcite{laneve2025stochastic}. Pada setiap akhir \textit{epoch}, simulator menghitung \textit{reward}, penalti, dan metrik keluaran. Agen pertahanan membaca ringkasan metrik tersebut, mengusulkan satu perubahan parameter, dan \textit{action masking} menolak usulan yang melanggar Persamaan~\eqref{eq:batasan}. Parameter baru berlaku pada \textit{epoch} berikutnya. Prosedur penegakan batas ini dirinci pada Algoritma~\ref{alg:masking}. Ruang aksi pertahanan terdiri atas sembilan aksi, yaitu menaikkan atau menurunkan salah satu dari empat parameter, ditambah aksi mempertahankan seluruh parameter. Aksi mempertahankan selalu sah sehingga agen tidak pernah kehabisan pilihan.
+
+% \begin{algorithm}[t]
+%   \caption{Penegakan batas perubahan parameter dengan \textit{action masking}}
+%   \label{alg:masking}
+%   \begin{algorithmic}[1]
+%     \Require Nilai parameter saat ini $\phi_{t-1}$, riwayat $\phi_{t-H}$, batas $\phi^{\min}, \phi^{\max}, \Delta, \delta^{\max}$, nilai $Q(o_t,\cdot)$ dari agen pertahanan
+%     \Ensure Aksi sah $a_t$ dan parameter baru $\phi_t$
+%     \STATE $\mathcal{A} \leftarrow \{\textsc{Tetap}\} \cup \{(j, \sigma) : j \in \{1,\ldots,4\}, \sigma \in \{+1,-1\}\}$
+%     \STATE $m(\textsc{Tetap}) \leftarrow 0$ \COMMENT{aksi mempertahankan selalu sah}
+%     \FORALL{$(j,\sigma) \in \mathcal{A} \setminus \{\textsc{Tetap}\}$}
+%       \STATE $\tilde{\phi}_j \leftarrow \phi_{j,t-1} + \sigma \Delta_j$
+%       \IF{$\phi^{\min}_j \leq \tilde{\phi}_j \leq \phi^{\max}_j$ \AND $|\tilde{\phi}_j - \phi_{j,t-H}| \leq \delta^{\max}_j$}
+%         \STATE $m(j,\sigma) \leftarrow 0$
+%       \ELSE
+%         \STATE $m(j,\sigma) \leftarrow -\infty$ \COMMENT{aksi ilegal tidak dapat dipilih}
+%       \ENDIF
+%     \ENDFOR
+%     \STATE $a_t \leftarrow \argmax_{a \in \mathcal{A}} \big(Q(o_t,a) + m(a)\big)$ \COMMENT{eksplorasi $\epsilon$-greedy juga hanya memilih aksi dengan $m(a)=0$}
+%     \STATE $\phi_t \leftarrow \phi_{t-1}$
+%     \IF{$a_t = (j,\sigma)$}
+%       \STATE $\phi_{j,t} \leftarrow \phi_{j,t-1} + \sigma \Delta_j$ \COMMENT{hanya satu parameter berubah}
+%     \ENDIF
+%     \STATE Catat $(t, o_t, a_t, \phi_t)$ ke jejak audit
+%     \RETURN $a_t, \phi_t$
+%   \end{algorithmic}
+% \end{algorithm}
+
+% Kedua agen dilatih bersamaan. Agen penyerang menerima \textit{reward} dari keluaran yang sama untuk belajar. Setiap 500 episode, kebijakan penyerang disimpan ke kumpulan, dan pada setiap episode lawan diambil dari kumpulan tersebut dengan peluang 0,30 \parencite{wushishi2026coadam}. Untuk mengurangi ketidakstasioneran yang dapat menggagalkan DDQN \parencite{hou2021squirrl}, pelatihan dijalankan dalam fase bergantian: selama satu fase hanya satu agen yang memperbarui jaringannya, sedangkan agen lain dibekukan. Siklus pelatihan lengkap dirinci pada Algoritma~\ref{alg:koevolusi}.
+
+% \begin{algorithm}[t]
+%   \caption{Pelatihan ko-evolusioner agen pertahanan dan agen penyerang}
+%   \label{alg:koevolusi}
+%   \begin{algorithmic}[1]
+%     \Require Simulator Gasper lolos G1, jumlah episode $E$, panjang fase $F$, ukuran kumpulan $K=10$, $p_{\mathrm{pool}}=0{,}30$, interval potret 500 episode
+%     \Ensure Kebijakan pertahanan beku $\pi^{d}_{*}$
+%     \STATE Inisialisasi $Q^{d}_{\theta}$, $Q^{a}_{\psi}$, jaringan target, \textit{replay buffer} $\mathcal{B}^{d}, \mathcal{B}^{a}$, dan kumpulan $\mathcal{P} \leftarrow \{\text{penyerang terskenario}\}$
+%     \FOR{$e = 1$ \TO $E$}
+%       \STATE $\textit{fase} \leftarrow$ \textsc{Pertahanan} jika $\lfloor e/F \rfloor$ genap, selainnya \textsc{Penyerang}
+%       \STATE Ambil lawan $\pi^{a}$ menurut Persamaan~\eqref{eq:pool} dari $\{\pi^{a}_{\mathrm{kini}}\} \cup \mathcal{P}$
+%       \STATE Atur ulang simulator dan $\phi \leftarrow$ nilai acuan
+%       \FORALL{\textit{epoch} $t$ dalam episode}
+%         \FORALL{slot dalam \textit{epoch} $t$}
+%           \STATE Penyerang memilih aksi slot, simulator memproses blok dan suara
+%           \STATE Simpan transisi penyerang ke $\mathcal{B}^{a}$ jika $\pi^{a} = \pi^{a}_{\mathrm{kini}}$
+%         \ENDFOR
+%         \STATE Simulator menghitung \textit{reward}, penalti, dan pengamatan $o^{d}_t$
+%         \STATE $a^{d}_t, \phi \leftarrow$ Algoritma~\ref{alg:masking}$(\phi, o^{d}_t)$; hitung $R^{d}_t$ dengan Persamaan~\eqref{eq:reward-def}
+%         \STATE Simpan transisi pertahanan ke $\mathcal{B}^{d}$
+%         \IF{$\textit{fase} = $ \textsc{Pertahanan}}
+%           \STATE Perbarui $Q^{d}_{\theta}$ dengan DDQN, \textit{dueling}, dan PER (Persamaan~\eqref{eq:ddqn} dan~\eqref{eq:dueling})
+%         \ELSE
+%           \STATE Perbarui $Q^{a}_{\psi}$ dengan DDQN
+%         \ENDIF
+%       \ENDFOR
+%       \IF{$e \bmod 500 = 0$}
+%         \STATE Tambahkan potret $\pi^{a}_{\mathrm{kini}}$ ke $\mathcal{P}$; buang potret tertua jika $|\mathcal{P}| > K$
+%         \STATE Hitung \textit{exploitability} (Persamaan~\eqref{eq:exploit}) dan periksa syarat konvergensi AS-1
+%       \ENDIF
+%     \ENDFOR
+%     \STATE $\pi^{d}_{*} \leftarrow$ potret pertahanan dengan kinerja terburuk tertinggi terhadap seluruh $\mathcal{P}$
+%     \RETURN $\pi^{d}_{*}$
+%   \end{algorithmic}
+% \end{algorithm}
+
+% Setelah pelatihan selesai, kebijakan pertahanan dibekukan dan diuji pada modul evaluasi. Keluaran akhirnya bukan perubahan langsung pada jaringan Ethereum, melainkan rekomendasi parameter beserta buktinya bagi perancang protokol. Posisi ini sejalan dengan model tata kelola \textcite{skowronski2026adaptive}, yaitu kebijakan dijalankan dalam mode bayangan, ditinjau komunitas, lalu baru diaktifkan melalui pemungutan suara. Penerapan ke jaringan nyata berada di luar ruang lingkup tugas akhir ini, sesuai batas realisme pada Subbab~\ref{sec:realisme}.
+
+% \section{Perbandingan dengan Kondisi Saat Ini}
+% \label{sec:perbandingan-solusi}
+
+% Perbandingan kedua model dirangkum pada Tabel~\ref{tab:before-after}. Empat perubahan utamanya dijelaskan sebagai berikut.
+
+% \textbf{S1 menjawab M1.} Pada kondisi saat ini, seluruh parameter insentif tetap sehingga penyerang dapat mempelajarinya. Pada solusi, parameter dibagi sesuai Tabel~\ref{tab:kelompok-parameter}. Invarian yang menjamin \textit{safety} tetap dikunci, sedangkan empat parameter kelompok B menjadi adaptif. Penyerang tidak lagi menghadapi sasaran diam, sehingga strategi yang berhasil pada satu \textit{epoch} belum tentu berhasil pada \textit{epoch} berikutnya. Pola ini meniru temuan \textcite{skowronski2026adaptive}, ketika pertahanan yang terus menyesuaikan diri mencegah penyerang kembali untung.
+
+% \textbf{S2 menjawab M2.} Tambalan manual yang khusus untuk satu serangan digantikan siklus otomatis yang menimbang efek dua sisi setiap parameter melalui Persamaan~\eqref{eq:reward-def}. Perubahan tetap dibatasi, yaitu satu parameter per \textit{epoch}, langkah 5\%, dan pergeseran kumulatif terbatas, sehingga tidak terjadi lonjakan atau osilasi parameter seperti yang dilaporkan \textcite{bhore2026bayesian} pada pengendali tanpa histeresis.
+
+% \textbf{S3 menjawab M3.} Evaluasi terhadap penyerang terskenario digantikan evaluasi terhadap tiga rezim penyerang, termasuk penyerang yang dilatih khusus melawan pertahanan yang sudah dibekukan \parencite{wushishi2026coadam}, dengan keempat pertahanan diuji pada skenario serangan setara (Tabel~\ref{tab:setara}). Simulator juga diverifikasi terhadap model \textcite{laneve2025stochastic} dan dikalibrasi dengan data \textit{on-chain} \parencite{yan2025data}, sehingga hasilnya tidak bergantung pada satu model yang belum tervalidasi.
+
+% \textbf{S4 menjawab M4.} Biaya bagi validator jujur dan operator menjadi metrik keluaran yang diukur setiap \textit{epoch} dan masuk ke fungsi \textit{reward} pertahanan. Pertahanan yang menekan penyerang dengan cara membebani validator jujur akan terlihat dan dihukum. Pendekatan ini mengikuti \textcite{skowronski2026adaptive} yang menghitung kerugian pihak jujur sebagai bagian dari \textit{reward}.
+
+% Beberapa bagian sengaja tidak diubah. Validator jujur tetap mengikuti protokol, aturan pemilihan rantai tetap sama, dan ambang dua pertiga tetap dikunci. Pembatasan ini menjaga agar perbedaan hasil antara pertahanan statis dan pertahanan adaptif hanya berasal dari cara parameter insentif disetel, sehingga uji hipotesis pada Subbab~\ref{sec:statistik} membandingkan kondisi yang setara.
+
+% \begin{table}[t]
+%   \centering
+%   \caption{Perbandingan kondisi saat ini dan solusi usulan}
+%   \label{tab:before-after}
+%   \scriptsize
+%   \begin{tabularx}{\textwidth}{|L{2.2cm}|Y|Y|c|}
+%     \hline
+%     \textbf{Aspek} & \textbf{Saat ini (Gambar~\ref{fig:kondisi})} & \textbf{Usulan (Gambar~\ref{fig:solusi})} & \textbf{Solusi} \\ \hline
+%     Parameter insentif & Tetap untuk semua kondisi & Adaptif dalam batas; invarian tetap dikunci & S1 \\ \hline
+%     Cara mengubah parameter & Tambalan manual setelah serangan ditemukan & Agen pertahanan setiap \textit{epoch}, disaring \textit{action masking} & S2 \\ \hline
+%     Kecepatan respons & Siklus pembaruan protokol & Satu \textit{epoch} di dalam simulasi; rekomendasi bagi tata kelola & S2 \\ \hline
+%     Penyerang saat evaluasi & Terskenario & Belajar, berasal dari kumpulan historis, dan dilatih khusus melawan pertahanan beku & S3 \\ \hline
+%     Pembanding & Tidak ada & Statis, heuristik adaptif, dan RL tunggal pada skenario setara & S3 \\ \hline
+%     Dasar kepercayaan model & Tanpa acuan \textit{on-chain} & Verifikasi terhadap \textcite{laneve2025stochastic} dan kalibrasi data \textit{on-chain} & S3 \\ \hline
+%     Biaya pihak jujur & Tidak diukur & Diukur untuk validator jujur dan operator, masuk ke \textit{reward} & S4 \\ \hline
+%     Keluaran bagi tata kelola & Tambalan untuk satu serangan & Rekomendasi parameter beserta bukti statistik & S2, S3 \\ \hline
+%   \end{tabularx}
+% \end{table}
+
 \chapter{DESAIN KONSEP SOLUSI}
 \label{chap:desain}
 
@@ -50,7 +203,7 @@ Gambar~\ref{fig:solusi} menunjukkan arena penyerang dan pertahanan yang diusulka
   \label{fig:solusi}
 \end{figure}
 
-Arena bekerja dalam dua skala waktu. Pada setiap slot, agen penyerang memilih untuk mengusulkan blok secara jujur, menahan atau melepas blok dan suara, atau tidak menyertakan \textit{attestation}. Simulator lalu menerapkan aturan LMD-GHOST dan Casper FFG seperti pada model \textcite{laneve2025stochastic}. Pada setiap akhir \textit{epoch}, simulator menghitung \textit{reward}, penalti, dan metrik keluaran. Agen pertahanan membaca ringkasan metrik tersebut, mengusulkan satu perubahan parameter, dan \textit{action masking} menolak usulan yang melanggar Persamaan~\eqref{eq:batasan}. Parameter baru berlaku pada \textit{epoch} berikutnya. Prosedur penegakan batas ini dirinci pada Algoritma~\ref{alg:masking}. Ruang aksi pertahanan terdiri atas sembilan aksi, yaitu menaikkan atau menurunkan salah satu dari empat parameter, ditambah aksi mempertahankan seluruh parameter. Aksi mempertahankan selalu sah sehingga agen tidak pernah kehabisan pilihan.
+Arena bekerja dalam dua skala waktu. Pada setiap slot, agen penyerang memilih untuk mengusulkan blok secara jujur, menahan atau melepas blok dan suara, atau tidak menyertakan \textit{attestation}, lalu simulator menerapkan aturan LMD-GHOST dan Casper FFG seperti pada model \textcite{laneve2025stochastic}. Pada setiap akhir \textit{epoch}, simulator menghitung \textit{reward}, penalti, dan metrik keluaran. Agen pertahanan membaca ringkasan metrik tersebut, mengusulkan satu perubahan parameter, dan \textit{action masking} menolak usulan yang melanggar Persamaan~\eqref{eq:batasan} sehingga parameter baru berlaku pada \textit{epoch} berikutnya. Prosedur penegakan batas ini dirinci pada Algoritma~\ref{alg:masking}. Ruang aksi pertahanan terdiri atas sembilan aksi, yaitu menaikkan atau menurunkan salah satu dari empat parameter ditambah aksi mempertahankan seluruh parameter. Aksi mempertahankan selalu sah, sehingga agen tidak pernah kehabisan pilihan.
 
 \begin{algorithm}[t]
   \caption{Penegakan batas perubahan parameter dengan \textit{action masking}}
@@ -78,7 +231,7 @@ Arena bekerja dalam dua skala waktu. Pada setiap slot, agen penyerang memilih un
   \end{algorithmic}
 \end{algorithm}
 
-Kedua agen dilatih bersamaan. Agen penyerang menerima \textit{reward} dari keluaran yang sama untuk belajar. Setiap 500 episode, kebijakan penyerang disimpan ke kumpulan, dan pada setiap episode lawan diambil dari kumpulan tersebut dengan peluang 0,30 \parencite{wushishi2026coadam}. Untuk mengurangi ketidakstasioneran yang dapat menggagalkan DDQN \parencite{hou2021squirrl}, pelatihan dijalankan dalam fase bergantian: selama satu fase hanya satu agen yang memperbarui jaringannya, sedangkan agen lain dibekukan. Siklus pelatihan lengkap dirinci pada Algoritma~\ref{alg:koevolusi}.
+Kedua agen dilatih bersamaan. Agen penyerang menerima \textit{reward} dari keluaran yang sama untuk belajar. Setiap 500 episode kebijakan penyerang disimpan ke kumpulan, dan pada setiap episode lawan diambil dari kumpulan tersebut dengan peluang 0,30 \parencite{wushishi2026coadam}. Untuk mengurangi ketidakstasioneran yang dapat menggagalkan DDQN \parencite{hou2021squirrl}, pelatihan dijalankan dalam fase bergantian, yaitu selama satu fase hanya satu agen yang memperbarui jaringannya sedangkan agen lain dibekukan. Siklus pelatihan lengkapnya dirinci pada Algoritma~\ref{alg:koevolusi}.
 
 \begin{algorithm}[t]
   \caption{Pelatihan ko-evolusioner agen pertahanan dan agen penyerang}
@@ -120,17 +273,17 @@ Setelah pelatihan selesai, kebijakan pertahanan dibekukan dan diuji pada modul e
 \section{Perbandingan dengan Kondisi Saat Ini}
 \label{sec:perbandingan-solusi}
 
-Perbandingan kedua model dirangkum pada Tabel~\ref{tab:before-after}. Empat perubahan utamanya dijelaskan sebagai berikut.
+Perbandingan kedua model dirangkum pada Tabel~\ref{tab:before-after}, dan empat perubahan utamanya dijelaskan sebagai berikut.
 
-\textbf{S1 menjawab M1.} Pada kondisi saat ini, seluruh parameter insentif tetap sehingga penyerang dapat mempelajarinya. Pada solusi, parameter dibagi sesuai Tabel~\ref{tab:kelompok-parameter}. Invarian yang menjamin \textit{safety} tetap dikunci, sedangkan empat parameter kelompok B menjadi adaptif. Penyerang tidak lagi menghadapi sasaran diam, sehingga strategi yang berhasil pada satu \textit{epoch} belum tentu berhasil pada \textit{epoch} berikutnya. Pola ini meniru temuan \textcite{skowronski2026adaptive}, ketika pertahanan yang terus menyesuaikan diri mencegah penyerang kembali untung.
+\textbf{S1 menjawab M1.} Parameter dibagi sesuai Tabel~\ref{tab:kelompok-parameter}, yaitu invarian yang menjamin \textit{safety} tetap dikunci sedangkan empat parameter kelompok B menjadi adaptif. Penyerang tidak lagi menghadapi sasaran diam, sehingga strategi yang berhasil pada satu \textit{epoch} belum tentu berhasil pada \textit{epoch} berikutnya. Pola ini meniru temuan \textcite{skowronski2026adaptive} ketika pertahanan yang terus menyesuaikan diri mencegah penyerang kembali untung.
 
-\textbf{S2 menjawab M2.} Tambalan manual yang khusus untuk satu serangan digantikan siklus otomatis yang menimbang efek dua sisi setiap parameter melalui Persamaan~\eqref{eq:reward-def}. Perubahan tetap dibatasi, yaitu satu parameter per \textit{epoch}, langkah 5\%, dan pergeseran kumulatif terbatas, sehingga tidak terjadi lonjakan atau osilasi parameter seperti yang dilaporkan \textcite{bhore2026bayesian} pada pengendali tanpa histeresis.
+\textbf{S2 menjawab M2.} Tambalan manual untuk satu serangan digantikan siklus otomatis yang menimbang efek dua sisi setiap parameter melalui Persamaan~\eqref{eq:reward-def}. Perubahannya tetap dibatasi, yaitu satu parameter per \textit{epoch}, langkah 5\%, dan pergeseran kumulatif terbatas, sehingga tidak terjadi osilasi parameter seperti yang dilaporkan \textcite{bhore2026bayesian} pada pengendali tanpa histeresis.
 
-\textbf{S3 menjawab M3.} Evaluasi terhadap penyerang terskenario digantikan evaluasi terhadap tiga rezim penyerang, termasuk penyerang yang dilatih khusus melawan pertahanan yang sudah dibekukan \parencite{wushishi2026coadam}, dengan keempat pertahanan diuji pada skenario serangan setara (Tabel~\ref{tab:setara}). Simulator juga diverifikasi terhadap model \textcite{laneve2025stochastic} dan dikalibrasi dengan data \textit{on-chain} \parencite{yan2025data}, sehingga hasilnya tidak bergantung pada satu model yang belum tervalidasi.
+\textbf{S3 menjawab M3.} Evaluasi terhadap penyerang terskenario digantikan evaluasi terhadap tiga rezim penyerang, termasuk penyerang yang dilatih khusus melawan pertahanan beku \parencite{wushishi2026coadam}, dengan keempat pertahanan diuji pada skenario setara (Tabel~\ref{tab:setara}). Simulatornya juga diverifikasi terhadap model \textcite{laneve2025stochastic} dan dikalibrasi dengan data \textit{on-chain} \parencite{yan2025data}.
 
-\textbf{S4 menjawab M4.} Biaya bagi validator jujur dan operator menjadi metrik keluaran yang diukur setiap \textit{epoch} dan masuk ke fungsi \textit{reward} pertahanan. Pertahanan yang menekan penyerang dengan cara membebani validator jujur akan terlihat dan dihukum. Pendekatan ini mengikuti \textcite{skowronski2026adaptive} yang menghitung kerugian pihak jujur sebagai bagian dari \textit{reward}.
+\textbf{S4 menjawab M4.} Biaya bagi validator jujur dan operator menjadi metrik keluaran yang diukur setiap \textit{epoch} dan masuk ke fungsi \textit{reward}, mengikuti \textcite{skowronski2026adaptive} yang menghitung kerugian pihak jujur sebagai bagian dari \textit{reward}. Dengan begitu, pertahanan yang menekan penyerang dengan cara membebani validator jujur akan terlihat dan dihukum.
 
-Beberapa bagian sengaja tidak diubah. Validator jujur tetap mengikuti protokol, aturan pemilihan rantai tetap sama, dan ambang dua pertiga tetap dikunci. Pembatasan ini menjaga agar perbedaan hasil antara pertahanan statis dan pertahanan adaptif hanya berasal dari cara parameter insentif disetel, sehingga uji hipotesis pada Subbab~\ref{sec:statistik} membandingkan kondisi yang setara.
+Beberapa bagian sengaja tidak diubah. Validator jujur tetap mengikuti protokol, aturan pemilihan rantai tetap sama, dan ambang dua pertiga tetap dikunci. Pembatasan ini menjaga agar perbedaan hasil antara pertahanan statis dan adaptif hanya berasal dari cara parameter insentif disetel, sehingga uji hipotesis pada Subbab~\ref{sec:statistik} membandingkan kondisi yang setara.
 
 \begin{table}[t]
   \centering
@@ -141,8 +294,7 @@ Beberapa bagian sengaja tidak diubah. Validator jujur tetap mengikuti protokol, 
     \hline
     \textbf{Aspek} & \textbf{Saat ini (Gambar~\ref{fig:kondisi})} & \textbf{Usulan (Gambar~\ref{fig:solusi})} & \textbf{Solusi} \\ \hline
     Parameter insentif & Tetap untuk semua kondisi & Adaptif dalam batas; invarian tetap dikunci & S1 \\ \hline
-    Cara mengubah parameter & Tambalan manual setelah serangan ditemukan & Agen pertahanan setiap \textit{epoch}, disaring \textit{action masking} & S2 \\ \hline
-    Kecepatan respons & Siklus pembaruan protokol & Satu \textit{epoch} di dalam simulasi; rekomendasi bagi tata kelola & S2 \\ \hline
+    Cara dan kecepatan mengubah parameter & Tambalan manual setelah serangan ditemukan, mengikuti siklus pembaruan protokol & Agen pertahanan setiap \textit{epoch} di dalam simulasi, disaring \textit{action masking} & S2 \\ \hline
     Penyerang saat evaluasi & Terskenario & Belajar, berasal dari kumpulan historis, dan dilatih khusus melawan pertahanan beku & S3 \\ \hline
     Pembanding & Tidak ada & Statis, heuristik adaptif, dan RL tunggal pada skenario setara & S3 \\ \hline
     Dasar kepercayaan model & Tanpa acuan \textit{on-chain} & Verifikasi terhadap \textcite{laneve2025stochastic} dan kalibrasi data \textit{on-chain} & S3 \\ \hline

@@ -1,17 +1,17 @@
-\contentsline {myequations}{\numberline {II.1}Kondisi justifikasi \textit {checkpoint}}{14}{equation.2.1}%
-\contentsline {myequations}{\numberline {II.2}Imbalan dasar validator}{15}{equation.2.2}%
-\contentsline {myequations}{\numberline {II.3}Formulasi CMDP}{19}{equation.2.3}%
-\contentsline {myequations}{\numberline {II.4}Tupel \textit {Markov game} dua pihak}{20}{equation.2.4}%
-\contentsline {myequations}{\numberline {II.5}Target pembelajaran DDQN}{21}{equation.2.5}%
-\contentsline {myequations}{\numberline {II.6}Dekomposisi nilai arsitektur \textit {dueling}}{21}{equation.2.6}%
-\contentsline {myequations}{\numberline {II.7}Distribusi penyerang dari kumpulan historis}{22}{equation.2.7}%
-\contentsline {myequations}{\numberline {II.8}Profit relatif penyerang}{23}{equation.2.8}%
-\contentsline {myequations}{\numberline {II.9}\textit {Exploitability}}{23}{equation.2.9}%
-\contentsline {myequations}{\numberline {II.10}\textit {Reward} agen pertahanan}{23}{equation.2.10}%
-\contentsline {myequations}{\numberline {II.11}Batasan perubahan parameter}{25}{equation.2.11}%
-\contentsline {myequations}{\numberline {III.1}Statistik Kolmogorov--Smirnov}{37}{equation.3.1}%
-\contentsline {myequations}{\numberline {III.2}Tingkat pelanggaran \textit {liveness}}{38}{equation.3.2}%
-\contentsline {myequations}{\numberline {III.3}Biaya validator jujur}{38}{equation.3.3}%
-\contentsline {myequations}{\numberline {III.4}Koefisien variasi}{39}{equation.3.4}%
-\contentsline {myequations}{\numberline {III.5}Celah generalisasi}{44}{equation.3.5}%
-\contentsline {myequations}{\numberline {V.1}Faktor perlambatan dan kapasitas blok pelatihan}{55}{equation.5.1}%
+\contentsline {myequations}{\numberline {II.1}Kondisi justifikasi \textit {checkpoint}}{12}{equation.2.1}%
+\contentsline {myequations}{\numberline {II.2}Imbalan dasar validator}{13}{equation.2.2}%
+\contentsline {myequations}{\numberline {II.3}Formulasi CMDP}{16}{equation.2.3}%
+\contentsline {myequations}{\numberline {II.4}Tupel \textit {Markov game} dua pihak}{16}{equation.2.4}%
+\contentsline {myequations}{\numberline {II.5}Target pembelajaran DDQN}{17}{equation.2.5}%
+\contentsline {myequations}{\numberline {II.6}Dekomposisi nilai arsitektur \textit {dueling}}{17}{equation.2.6}%
+\contentsline {myequations}{\numberline {II.7}Distribusi penyerang dari kumpulan historis}{18}{equation.2.7}%
+\contentsline {myequations}{\numberline {II.8}Profit relatif penyerang}{19}{equation.2.8}%
+\contentsline {myequations}{\numberline {II.9}\textit {Exploitability}}{19}{equation.2.9}%
+\contentsline {myequations}{\numberline {II.10}\textit {Reward} agen pertahanan}{19}{equation.2.10}%
+\contentsline {myequations}{\numberline {II.11}Batasan perubahan parameter}{21}{equation.2.11}%
+\contentsline {myequations}{\numberline {III.1}Statistik Kolmogorov--Smirnov}{31}{equation.3.1}%
+\contentsline {myequations}{\numberline {III.2}Tingkat pelanggaran \textit {liveness}}{32}{equation.3.2}%
+\contentsline {myequations}{\numberline {III.3}Biaya validator jujur}{32}{equation.3.3}%
+\contentsline {myequations}{\numberline {III.4}Koefisien variasi}{32}{equation.3.4}%
+\contentsline {myequations}{\numberline {III.5}Celah generalisasi}{37}{equation.3.5}%
+\contentsline {myequations}{\numberline {V.1}Faktor perlambatan dan kapasitas blok pelatihan}{47}{equation.5.1}%

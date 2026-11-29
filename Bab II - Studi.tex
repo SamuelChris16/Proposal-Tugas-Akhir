@@ -1,3 +1,357 @@
+% \chapter{STUDI LITERATUR}
+% \label{chap:literatur}
+
+% Bab ini menyajikan landasan bagi rumusan masalah pada Subbab~\ref{sec:rumusan}. Pembahasan bergerak dari kasus menuju teori dan penelitian terdahulu.
+
+% \section{Metode Penelusuran Literatur}
+% \label{sec:penelusuran}
+
+% Literatur dikumpulkan melalui SLR pada basis data Scopus dengan kueri yang dicantumkan pada Subbab~\ref{sec:metodologi}. Sebuah artikel dipilih sebagai literatur utama jika memenuhi tiga syarat berikut.
+% \begin{enumerate}
+%   \item Terbit pada jurnal bereputasi kuartil pertama (Q1) menurut Scimago Journal \& Country Rank (SJR) pada tahun 2025 atau sesudahnya.
+%   \item Membahas keamanan konsensus \textit{blockchain}, ekonomi dan data protokol, atau penerapan \textit{reinforcement learning} pada keamanan siber.
+%   \item Menyajikan hasil formal atau empiris yang dapat diperiksa ulang.
+% \end{enumerate}
+
+% Penyaringan menghasilkan tujuh artikel jurnal Q1. Ketujuh artikel tersebut dilengkapi dua rujukan fondasional yang tidak terikat syarat tahun karena menjadi sumber primer spesifikasi protokol dan metode DRL penyerang, yaitu spesifikasi Gasper \parencite{buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Kesembilan dokumen acuan dikelompokkan ke dalam empat klaster pada Tabel~\ref{tab:referensi}.
+
+% \begin{table}[t]
+%   \centering
+%   \caption{Sembilan dokumen acuan beserta klaster dan perannya dalam tugas akhir}
+%   \label{tab:referensi}
+%   \small
+%   \begin{tabularx}{\textwidth}{|c|L{3.1cm}|L{3.0cm}|Y|}
+%     \hline
+%     \textbf{Klaster} & \textbf{Dokumen} & \textbf{Jenis dan sumber} & \textbf{Peran dalam tugas akhir} \\ \hline
+%     \multirow{4}{*}{\makecell{1. Gasper,\\ekonomi,\\dan data}} & \textcite{buterin2020combining} & Rujukan fondasional (arXiv) & Spesifikasi Gasper, \textit{safety} dan \textit{liveness}, parameter inklusi \\ \cline{2-4}
+%      & \textcite{laneve2025stochastic} & Jurnal Q1, \textit{Computer Communications} & Model acuan verifikasi, skenario serangan \\ \cline{2-4}
+%      & \textcite{john2025economics} & Jurnal Q1, \textit{Journal of Corporate Finance} & Insentif validator, operator \textit{staking pool}, biaya peluang \\ \cline{2-4}
+%      & \textcite{yan2025data} & Jurnal Q1, \textit{Scientific Data} & Data \textit{reward} Beacon Chain dan metrik desentralisasi untuk kalibrasi \\ \hline
+%     \multirow{2}{*}{\makecell{2. AI dan\\konsensus\\adaptif}} & \textcite{rizal2025enhancing} & Jurnal Q1, \textit{Blockchain: Research and Applications} & Peta fungsi AI pada konsensus dan risikonya \\ \cline{2-4}
+%      & \textcite{bhore2026bayesian} & Jurnal Q1, \textit{Scientific Reports} & Konsensus adaptif Bayesian, histeresis perubahan \\ \hline
+%     \makecell{3. Pertahanan\\DRL} & \textcite{skowronski2026adaptive} & Jurnal Q1, \textit{Sensors} & CMDP, DDQN-\textit{dueling}-PER, \textit{action masking}, pembanding heuristik \\ \hline
+%     \multirow{2}{*}{\makecell{4. Serangan\\otomatis dan\\ko-evolusi}} & \textcite{hou2021squirrl} & Rujukan fondasional (NDSS) & Agen penyerang DRL, POMG, Casper FFG \\ \cline{2-4}
+%      & \textcite{wushishi2026coadam} & Jurnal Q1, \textit{Scientific Reports} & Pelatihan ko-evolusioner, kumpulan penyerang, \textit{exploitability} \\ \hline
+%   \end{tabularx}
+% \end{table}
+
+% \section{Konsensus Proof-of-Stake Gasper}
+% \label{sec:gasper}
+
+% \subsection{Struktur Waktu dan Pemilihan Proposer}
+% \label{sec:waktu}
+
+% Gasper memadukan aturan pemilihan rantai LMD-GHOST dan perangkat finalitas Casper FFG dalam satu protokol PoS \parencite{buterin2020combining}. Waktu dibagi ke dalam slot berdurasi 12 detik. Pada setiap slot, satu validator dipilih secara acak semu melalui RANDAO untuk mengusulkan blok, dan 32 slot membentuk satu \textit{epoch} \parencite{laneve2025stochastic}. Seluruh proposer dan \textit{attester} untuk satu \textit{epoch} ditentukan sejak awal \textit{epoch}, sehingga validator mengetahui jadwal tugasnya lebih dulu \parencite{john2025economics}. Untuk menjadi validator, seseorang harus menyetorkan \textit{stake} minimal 32 ETH. Jika proposer tidak aktif, slot berlalu tanpa blok. Sebaliknya, latensi jaringan dapat membuat beberapa blok diterima pada ketinggian yang sama sehingga terjadi percabangan (\textit{fork}) \parencite{laneve2025stochastic}.
+
+% \subsection{Pemilihan Rantai Utama dan Finalisasi}
+% \label{sec:finalisasi}
+
+% LMD-GHOST menyelesaikan \textit{fork} dengan mengambil suara terbaru setiap validator, lalu memilih cabang dengan bobot dukungan terbesar. Casper FFG memberikan finalitas melalui dua tahap \parencite{buterin2020combining,laneve2025stochastic}. Sebuah \textit{checkpoint} $c$ menjadi \textit{justified} jika total \textit{stake} validator yang memilihnya mencapai minimal dua pertiga total \textit{stake}:
+% \begin{equation}
+%   \sum_{i \in V_c} \mathrm{stake}_i \;\geq\; \frac{2}{3} \sum_{j \in V} \mathrm{stake}_j
+%   \label{eq:justified}
+%   \eqcaption{Kondisi justifikasi \textit{checkpoint}}
+% \end{equation}
+% dengan $V_c$ adalah himpunan validator yang memilih $c$ dan $V$ adalah himpunan seluruh validator aktif. Sebuah \textit{checkpoint} menjadi \textit{finalized} jika ia dan \textit{checkpoint} berikutnya sama-sama \textit{justified}.
+
+% \textcite{buterin2020combining} membuktikan tiga sifat Gasper. Sifat pertama adalah \textit{accountable safety}: dua \textit{checkpoint} pada cabang berbeda tidak dapat sama-sama final kecuali validator yang memegang minimal sepertiga \textit{stake} melanggar aturan \textit{slashing} dan dapat dihukum. Sifat kedua adalah \textit{plausible liveness}: apa pun yang terjadi sebelumnya, selalu ada kemungkinan \textit{checkpoint} baru menjadi final. Sifat ketiga adalah \textit{probabilistic liveness}: pada kondisi jaringan yang wajar, \textit{checkpoint} baru final dengan peluang tinggi. Sifat ketiga inilah yang dapat diganggu penyerang minoritas. Pada latensi rata-rata 12,6 detik, peluang justifikasi dalam 64 slot hanya 0,552, meskipun peluang finalisasi dalam 96 slot hampir 1 \parencite{laneve2025stochastic}.
+
+% \subsection{Insentif, Ekonomi Validator, dan Parameter Finalitas}
+% \label{sec:insentif}
+
+% Bagi validator, \textit{staking} adalah keputusan investasi. Modal yang dikunci tidak dapat dipakai untuk peluang investasi lain, sehingga besar \textit{stake} agregat ditentukan oleh perbandingan imbal hasil \textit{staking} dengan biaya peluang modal \parencite{john2025economics}. Imbal hasil yang relevan bagi keputusan tersebut adalah \textit{reward} validasi dan MEV. \textit{Reward} validasi dicetak protokol mengikuti kurva yang sebanding dengan akar total \textit{stake}, dan secara rata-rata sekitar 7/8 bagiannya berasal dari tugas \textit{attestation} serta 1/8 dari tugas mengusulkan blok \parencite{john2025economics}. \textit{Reward} dasar validator $i$ dirumuskan sebagai berikut \parencite{laneve2025stochastic}:
+% \begin{equation}
+%   \mathrm{base\_reward}_i \;=\; \mathrm{stake}_i \times \frac{64}{4 \times \sqrt{\sum_{j \in V} \mathrm{stake}_j}}
+%   \label{eq:base-reward}
+%   \eqcaption{Imbalan dasar validator}
+% \end{equation}
+% Secara empiris, rata-rata validator memperoleh sekitar 0,76 ETH selama setahun pertama PoS (15 September 2022 sampai 15 September 2023), dan distribusi \textit{reward} tersebut dapat diukur ketimpangannya dengan indeks Gini, entropi Shannon, indeks Herfindahl-Hirschman, dan koefisien Nakamoto \parencite{yan2025data}.
+
+% Validator yang mengusulkan dua blok pada slot yang sama atau memberi suara ganda terkena \textit{slashing}: 1/32 saldonya dihanguskan, ia dikeluarkan selama 36 hari, dan selama itu masih dikenai penalti \parencite{laneve2025stochastic}. Dua aturan lain memengaruhi finalitas secara langsung. Aturan pertama adalah batas inklusi \textit{attestation}: suara hanya diterima jika masuk dalam 32 slot, dan suara yang terlambat ditolak serta dikenai penalti \parencite{laneve2025stochastic}. \textcite{buterin2020combining} juga menjelaskan bahwa parameter tunda inklusi memang dirancang untuk disetel berdasarkan data jaringan nyata, karena nilai kecil mempercepat pemrosesan, sedangkan nilai besar memperbaiki desentralisasi. Aturan kedua adalah \textit{inactivity leak}: validator yang tidak aktif kehilangan \textit{stake} secara bertahap hingga porsi validator aktif kembali cukup untuk finalisasi \parencite{laneve2025stochastic}. Bersama besaran \textit{reward} dan \textit{slashing}, kedua aturan ini menjadi empat parameter yang disetel agen pertahanan.
+
+% Satu hal perlu dicatat. \textit{Slashing} hanya menghukum pesan ganda. Menahan blok atau suara lalu melepasnya pada waktu tertentu tidak dapat dikenai \textit{slashing}, karena waktu pengiriman suara tidak dapat dibuktikan secara kriptografis \parencite{buterin2020combining,hou2021squirrl}. Karena itu, perilaku menahan hanya dapat ditekan melalui \textit{reward} dan penalti yang terkait ketepatan waktu, yaitu batas inklusi dan \textit{inactivity leak}.
+
+% \section{Serangan Strategis dan Mitigasinya}
+% \label{sec:serangan}
+
+% Serangan strategis adalah penyimpangan yang disengaja dari protokol untuk memperoleh keuntungan lebih besar atau mengganggu jaringan. Serangan yang dianalisis \textcite{laneve2025stochastic} maupun yang ditemukan agen DRL \textcite{hou2021squirrl} memiliki pola dasar yang sama, yaitu memanipulasi waktu pelepasan blok dan suara tanpa memalsukan tanda tangan.
+
+% \subsection{Penahanan dan Pelepasan Blok}
+% \label{sec:penahanan}
+
+% \textit{Selfish mining} adalah serangan pada PoW ketika penambang menahan blok lalu melepasnya pada saat yang tepat agar blok penambang jujur terbuang \parencite{hou2021squirrl,skowronski2026adaptive}. Pada Gasper, \textit{fork} dapat muncul secara alami akibat latensi \parencite{laneve2025stochastic}, dan penyerang dapat menciptakan \textit{fork} serupa secara sengaja. Insentif mengatur waktu pelepasan blok juga nyata di Ethereum. Proposer dapat menunda bloknya selama blok tersebut masih diterima \textit{attester} tepat waktu untuk memperoleh nilai transaksi yang lebih besar, yang dikenal sebagai \textit{timing games} \parencite{john2025economics}. \textcite{hou2021squirrl} menunjukkan bahwa ketika Casper FFG dikombinasikan dengan penahanan blok, agen DRL menemukan strategi yang meningkatkan \textit{reward} suara relatifnya hingga 30\% di atas perilaku jujur. Pola manipulasi waktu pelepasan ini menjadi aksi dasar agen penyerang pada tugas akhir ini.
+
+% \subsection{Serangan Balancing dan Bouncing}
+% \label{sec:balancing}
+
+% Pada simulasi \textcite{laneve2025stochastic} dengan 13 validator, 4 validator penyerang menjalankan serangan \textit{balancing}. Satu penyerang mengusulkan dua blok pada slot yang sama dan mengirim masing-masing ke separuh jaringan. Validator jujur memilih sesuai pandangannya, sedangkan penyerang menahan suaranya lalu melepasnya untuk menyeimbangkan kedua cabang. Akibatnya, tidak ada cabang yang mencapai dua pertiga suara dan finalisasi terhenti. Pada serangan \textit{bouncing}, penyerang menunggu seluruh validator jujur memberi suara, lalu melepas suaranya untuk menjustifikasi \textit{checkpoint} di cabang yang berganti-ganti, sehingga dua \textit{checkpoint} berturutan pada cabang yang sama tidak pernah tercapai \parencite{laneve2025stochastic}. Hanya pemicu \textit{balancing}, yaitu dua blok pada satu slot, yang dapat dikenai \textit{slashing}, dan pemicu ini cukup dilakukan satu validator. Sisa serangan berupa penahanan suara tidak tersentuh \textit{slashing} sama sekali.
+
+% \subsection{Censorship terhadap Attestation}
+% \label{sec:censorship}
+
+% Proposer menentukan \textit{attestation} mana yang dimasukkan ke bloknya. Suara yang tidak masuk dalam batas inklusi ditolak dan pemiliknya dikenai penalti \parencite{laneve2025stochastic}. Karena itu, proposer penyerang yang tidak menyertakan suara validator jujur dapat membuat suara tersebut kedaluwarsa. Pada tugas akhir ini, \textit{censorship} hanya berhasil jika proposer penyerang menguasai cukup banyak slot di dalam batas inklusi, sehingga panjang batas inklusi menentukan seberapa mahal \textit{censorship} bagi penyerang.
+
+% \subsection{Ambang Kekuatan Penyerang}
+% \label{sec:ambang-penyerang}
+
+% Dampak serangan bergantung pada porsi \textit{stake} penyerang. Di bawah sepertiga, penyerang tidak dapat menghentikan justifikasi hanya dengan diam, tetapi tetap dapat menggagalkan finalisasi melalui pengaturan waktu suara \parencite{laneve2025stochastic} atau meraih \textit{reward} berlebih \parencite{hou2021squirrl}. \textcite{hou2021squirrl} membatasi analisisnya di bawah sepertiga karena Casper FFG tidak aman di atas sepertiga kekuatan suara lawan. Pada \textit{time attack}, 7 dari 13 validator penyerang memanfaatkan \textit{inactivity leak} untuk menggerus \textit{stake} validator jujur yang tertunda sampai penyerang menguasai dua pertiga suara \parencite{laneve2025stochastic}. Tugas akhir ini berfokus pada penyerang di bawah sepertiga, karena di wilayah ini keberhasilan serangan ditentukan oleh strategi, bukan oleh kekuatan suara semata, sehingga nilai parameter insentif paling menentukan.
+
+% \subsection{Mitigasi Saat Ini dan Dilemanya}
+% \label{sec:mitigasi}
+
+% Mitigasi yang ada berupa tambalan manual melalui pembaruan protokol. Aturan LMD-GHOST disesuaikan dengan \textit{proposer boost}, yaitu bobot tambahan bagi blok yang tiba tepat waktu, untuk meredam serangan \textit{balancing} dan \textit{reorg} \parencite{john2025economics}. Pada model \textcite{laneve2025stochastic}, \textit{boost} 40\% membuat peluang finalisasi kembali bernilai 1 setelah 3 \textit{epoch}. Tambalan \textit{bouncing} berupa batas slot pengiriman suara pernah diterapkan, lalu dihapus karena serangan tersebut sulit direproduksi pada Gasper \parencite{laneve2025stochastic}.
+
+% Setiap parameter memiliki efek dua sisi. Batas inklusi yang ketat menutup ruang penundaan suara, tetapi menghukum validator jujur ketika latensi tinggi, sedangkan batas yang longgar memperbaiki desentralisasi tetapi memperlambat pemrosesan \parencite{buterin2020combining}. \textit{Inactivity leak} dirancang untuk memulihkan finalitas, tetapi justru menjadi alat penyerang pada \textit{time attack} \parencite{laneve2025stochastic}. Perubahan \textit{reward} dasar juga menggeser perbandingan imbal hasil terhadap biaya peluang modal, sehingga dapat mengubah partisipasi validator jujur \parencite{john2025economics}. Dengan demikian, nilai terbaik setiap parameter bergantung pada jenis serangan dan kondisi jaringan. Nilai statis yang tepat untuk satu kondisi dapat merugikan pada kondisi lain, dan temuan inilah yang mendasari perlunya penyetelan adaptif.
+
+% \section{Pendekatan Analisis Keamanan Konsensus}
+% \label{sec:pendekatan}
+
+% Terdapat tiga pendekatan utama untuk menilai dan memperkuat ketahanan konsensus, antara lain:
+% \begin{enumerate}
+%   \item \textbf{Analisis formal stokastik dan data empiris} \\\textcite{laneve2025stochastic} memodelkan Gasper sebagai komposisi proses \texttt{Validator}, \texttt{Network}, \texttt{Vote\_Manager}, \texttt{Randao}, \texttt{RandaoSelection}, dan \texttt{Global} dalam PRISM+, lalu menganalisisnya dengan \textit{statistical model checking} atas 100.000 sampel eksekusi. Pendekatan ini kuat untuk menghitung peluang justifikasi dan finalisasi, tetapi memiliki tiga kelemahan. Pertama, penyerang ditetapkan sejak awal dan parameter diubah manual. Kedua, model hanya dibandingkan dengan protokol pendahulu, Hybrid Casper, tanpa acuan data \textit{on-chain}. Ketiga, analisis \textit{stake}-nya tidak memasukkan \textit{slashing} maupun \textit{inactivity leak}. Kelemahan kedua dapat ditutup dengan data \textit{reward} Beacon Chain yang dikumpulkan dari \textit{archive node} untuk 895.203 validator \parencite{yan2025data}. Karena itu, angka dari model PRISM+ dipakai sebagai acuan verifikasi pada konfigurasi yang sama, sedangkan realisme dikalibrasi dengan data empiris.
+%   \item \textbf{Analisis berbasis \textit{machine learning} dan inferensi Bayesian} \\\textit{Machine learning} (ML) banyak dipakai untuk memprediksi perilaku jaringan, mendeteksi serangan, dan membangun konsensus adaptif \parencite{rizal2025enhancing}. \textcite{bhore2026bayesian} mengusulkan ADACON, kerangka yang memperbarui peluang serangan dengan inferensi Bayesian lalu berpindah di antara lima mekanisme konsensus sesuai ancaman yang terdeteksi. Pendekatan ini menunjukkan bahwa adaptasi otonom pada lapisan konsensus layak secara teknis, tetapi \textcite{bhore2026bayesian} sendiri mencatat bahwa pola serangannya statis dan kinerjanya terhadap penyerang berbasis ML belum tervalidasi.
+%   \item \textbf{Penyerang yang belajar} \\Penyerang dapat dimodelkan sebagai agen RL yang mencari sendiri strategi paling menguntungkan. \textcite{hou2021squirrl} memperkenalkan SquirRL yang memodelkan protokol \textit{blockchain}, termasuk Bitcoin, Ethereum, dan Casper FFG, sebagai MDP atau \textit{Markov game} untuk mengotomatisasi penemuan serangan insentif. Kerangka ini berhasil menemukan kembali strategi \textit{selfish mining} optimal yang sebelumnya diturunkan secara analitis. Sejalan dengan itu, agen penyerang pada \textcite{wushishi2026coadam} secara mandiri paling sering memilih aksi berdampak tinggi dengan intensitas tertinggi, yaitu 51.706 kali dari 500.000 langkah. Namun, evaluasi dengan penyerang yang belajar baru bermakna jika pertahanan juga beradaptasi.
+% \end{enumerate}
+
+% Ketiga pendekatan ini saling melengkapi. Analisis formal dan data Beacon Chain memberikan acuan verifikasi dan kalibrasi simulator \parencite{laneve2025stochastic,yan2025data}. Pendekatan ML dan Bayesian memberikan landasan penyetelan otonom beserta pelajaran tentang pembatasannya \parencite{bhore2026bayesian,rizal2025enhancing}. Penyerang yang belajar memberikan mekanisme uji adversarial yang lebih kuat daripada skenario tetap \parencite{hou2021squirrl,wushishi2026coadam}.
+
+% \section{Dasar Teori Reinforcement Learning}
+% \label{sec:dasar-rl}
+
+% \subsection{Markov Decision Process dan Versi Terbatasnya}
+% \label{sec:cmdp}
+
+% \textit{Reinforcement learning} (RL) adalah metode ketika agen belajar mengambil keputusan dengan mencoba aksi dan menerima umpan balik berupa \textit{reward}. Masalah ini dimodelkan sebagai \textit{Markov Decision Process} (MDP) $(S, A, P, R, \gamma)$, yaitu ruang \textit{state}, ruang aksi, peluang transisi, fungsi \textit{reward}, dan faktor diskon. Tujuan agen adalah menemukan kebijakan $\pi$ yang memaksimalkan total \textit{reward} jangka panjang. Pada sistem kritis seperti konsensus, agen tidak boleh mengejar \textit{reward} dengan mengorbankan keselamatan jaringan. Karena itu digunakan \textit{Constrained} MDP (CMDP) yang menambahkan batas pada biaya tertentu \parencite{skowronski2026adaptive,wushishi2026coadam}:
+% \begin{equation}
+%   \max_{\pi}\; \mathbb{E}_{\pi}\!\left[\sum_{t=0}^{\infty} \gamma^{t} r_t\right]
+%   \quad \text{dengan syarat} \quad
+%   \mathbb{E}_{\pi}[c_i] \leq d_i,\;\; \forall i
+%   \label{eq:cmdp}
+%   \eqcaption{Formulasi CMDP}
+% \end{equation}
+% dengan $c_i$ adalah biaya, misalnya keterlambatan blok atau kerugian pihak jujur, dan $d_i$ adalah batas yang diizinkan. Batas ini dapat ditegakkan melalui \textit{action masking}, yaitu memberi nilai $-\infty$ pada aksi yang melanggar batas sebelum agen memilih aksi \parencite{skowronski2026adaptive}.
+
+% \subsection{Markov Game untuk Interaksi Penyerang dan Pertahanan}
+% \label{sec:markov-game}
+
+% Ketika lebih dari satu agen belajar dalam lingkungan yang sama, MDP diperluas menjadi \textit{Partially Observed Markov Game} (POMG). \textcite{hou2021squirrl} mendefinisikannya sebagai tupel $(N, S, \{A_i\}, P, \{R_i\}, \Omega, \{O_i\})$, dengan $\Omega$ adalah himpunan pengamatan dan $O_i$ adalah fungsi pengamatan agen ke-$i$. Untuk dua agen dengan batasan, interaksi pertahanan dan penyerang pada tugas akhir ini dirumuskan sebagai berikut, mengikuti formulasi CMDP dua pihak \textcite{wushishi2026coadam}:
+% \begin{equation}
+%   \mathcal{G} = \big(S,\, A^{d},\, A^{a},\, P,\, R^{d},\, R^{a},\, O^{d},\, O^{a},\, \gamma,\, \mathcal{C}\big),
+%   \qquad P: S \times A^{d} \times A^{a} \rightarrow \Delta(S)
+%   \label{eq:markov-game}
+%   \eqcaption{Tupel \textit{Markov game} dua pihak}
+% \end{equation}
+% dengan $A^{d}$ dan $A^{a}$ adalah ruang aksi pertahanan dan penyerang, $R^{d}$ dan $R^{a}$ adalah fungsi \textit{reward} masing-masing, $O^{d}$ dan $O^{a}$ adalah fungsi pengamatan, $\Delta(S)$ adalah distribusi peluang atas \textit{state}, dan $\mathcal{C}$ adalah himpunan batasan. \textit{Reward} penyerang berasal dari keuntungan berlebih atau gangguan finalisasi, sedangkan \textit{reward} pertahanan berasal dari terjaganya \textit{safety} dan \textit{liveness} serta rendahnya profit penyerang. Karena kepentingan keduanya berlawanan, setiap perubahan kebijakan satu agen mengubah lingkungan bagi agen lainnya.
+
+% \textbf{Asumsi.} Formulasi ini bertumpu pada empat asumsi.
+% \begin{enumerate}
+%   \item Seluruh validator penyerang bertindak sebagai satu koalisi dengan total \textit{stake} di bawah sepertiga. \textcite{hou2021squirrl} menunjukkan bahwa satu agen strategis melawan kelompok jujur merupakan lawan terkuat untuk sumber daya yang sama.
+%   \item Validator jujur mengikuti protokol secara tetap, seperti pada model \textcite{laneve2025stochastic}, sehingga sumber adaptasi hanya kedua agen.
+%   \item Agen pertahanan berperan sebagai lapisan tata kelola protokol. Ia hanya melihat statistik agregat jaringan dan tidak mengetahui identitas penyerang, sehingga permainan teramati sebagian.
+%   \item Sifat Markov didekati dengan memasukkan ringkasan jendela waktu terakhir ke dalam pengamatan, seperti jendela geser pada \textcite{skowronski2026adaptive}.
+% \end{enumerate}
+
+% \textbf{Keterbatasan.} Asumsi tersebut membawa tiga keterbatasan.
+% \begin{enumerate}
+%   \item Satu koalisi tidak mewakili beberapa penyerang independen yang saling bersaing. \textcite{hou2021squirrl} justru menemukan bahwa keuntungan \textit{selfish mining} lenyap ketika tiga atau lebih agen strategis bersaing.
+%   \item Permainan ini bukan permainan jumlah nol karena pertahanan juga menanggung biaya berupa \textit{reward} validator jujur yang hilang \parencite{john2025economics}. Akibatnya, titik keseimbangan tidak dijamin tunggal.
+%   \item Latensi dimodelkan dengan laju rata-rata, seperti pada \textcite{laneve2025stochastic}, sehingga keterlambatan ekstrem yang jarang terjadi dapat terlewat.
+% \end{enumerate}
+% Keterbatasan ketiga diperiksa saat validasi simulator (RQ1), sedangkan dua keterbatasan pertama dicatat sebagai batas generalisasi hasil (Subbab~\ref{sec:realisme}).
+
+% \subsection{Deep Q-Network dan Variannya}
+% \label{sec:dqn}
+
+% \textit{Deep Q-Network} (DQN) menaksir nilai $Q(s,a)$, yaitu total \textit{reward} yang diharapkan jika aksi $a$ diambil pada \textit{state} $s$, menggunakan jaringan saraf. DQN memakai \textit{experience replay} dan jaringan target agar pelatihan stabil. \textit{Double} DQN (DDQN) mengurangi taksiran nilai yang berlebihan dengan memisahkan pemilihan aksi dan penilaiannya \parencite{skowronski2026adaptive}:
+% \begin{equation}
+%   y_t = r_t + \gamma\, Q_{\theta^{-}}\!\Big(s_{t+1},\, \argmax_{a'} Q_{\theta}(s_{t+1}, a')\Big)
+%   \label{eq:ddqn}
+%   \eqcaption{Target pembelajaran DDQN}
+% \end{equation}
+% dengan $\theta$ adalah parameter jaringan utama yang memilih aksi dan $\theta^{-}$ adalah parameter jaringan target yang menilainya. \textit{Dueling network} memisahkan nilai \textit{state} $V(s)$ dan keunggulan aksi $A(s,a)$ \parencite{skowronski2026adaptive}:
+% \begin{equation}
+%   Q(s,a) = V(s) + \Big(A(s,a) - \frac{1}{|A|}\sum_{a'} A(s,a')\Big)
+%   \label{eq:dueling}
+%   \eqcaption{Dekomposisi nilai arsitektur \textit{dueling}}
+% \end{equation}
+% \textit{Prioritized experience replay} (PER) mengambil sampel berdasarkan besar galat prediksi agar pola serangan yang jarang tetap dipelajari. Pada \textcite{skowronski2026adaptive}, gabungan DDQN, \textit{dueling}, dan PER memberi penekanan serangan tertinggi dengan variasi terkecil dibandingkan DQN dasar. Aksi diskret juga lebih cocok untuk konsensus daripada aksi kontinu: DQN diskret menghasilkan keluaran identik di semua \textit{node}, lebih mudah diaudit, dan konvergen 11\% lebih cepat daripada DDPG dengan kinerja setara. Arsitektur \textit{dueling} yang sama juga dipakai \textcite{hou2021squirrl} untuk agen penyerang tunggal, dan konvergen sekitar satu orde lebih cepat daripada \textit{Proximal Policy Optimization} (PPO) pada kasus Bitcoin.
+
+% \textbf{Asumsi.} Penerapan DDQN mengasumsikan ruang aksi diskret dan ringkas. Asumsi ini terpenuhi karena aksi pertahanan berupa naik, turun, atau tetap pada satu parameter, dan aksi penyerang berupa pilihan diskret di setiap slot.
+
+% \textbf{Keterbatasan.} Ada tiga keterbatasan.
+% \begin{enumerate}
+%   \item Jaminan konvergensi DQN bergantung pada lingkungan yang stasioner. \textcite{hou2021squirrl} mencatat bahwa DDQN dapat gagal ketika terdapat beberapa agen yang sama-sama beradaptasi, sehingga pada pengaturan multi-agen mereka beralih ke PPO.
+%   \item Satu jaringan DQN memiliki batas kapasitas. Pada \textcite{wushishi2026coadam}, kinerja pertahanan DQN mulai mendekati batas kapasitasnya di atas 500 perangkat.
+%   \item Keunggulan DQN diskret atas \textit{actor-critic} pada \textcite{skowronski2026adaptive} diuji melawan penyerang yang tidak belajar, sehingga keunggulannya pada permainan dua agen belum terbukti.
+% \end{enumerate}
+% Keterbatasan pertama ditangani dengan kumpulan lawan dan pelatihan bergantian (Subbab~\ref{sec:selfplay} dan~\ref{sec:penentuan}), keterbatasan kedua dengan uji skala, dan keterbatasan ketiga dengan menyiapkan PPO sebagai alternatif.
+
+% \subsection{Self-Play dan Kumpulan Lawan}
+% \label{sec:selfplay}
+
+% Pada \textit{self-play} atau pelatihan ko-evolusioner, agen pertahanan dilatih melawan agen penyerang yang juga terus belajar sehingga keduanya saling mendorong menjadi lebih kuat \parencite{wushishi2026coadam}. Risikonya, agen pertahanan dapat terlalu menyesuaikan diri dengan lawan terakhir dan melemah terhadap strategi lama. \textcite{wushishi2026coadam} mengatasinya dengan menyimpan $K=10$ potret kebijakan penyerang historis. Pada setiap episode, lawan diambil dari kumpulan tersebut dengan peluang $p_{\mathrm{pool}} = 0{,}30$, dan selebihnya memakai penyerang terkini:
+% \begin{equation}
+%   \pi^{a} \sim (1 - p_{\mathrm{pool}})\,\delta_{\pi^{a}_{\mathrm{kini}}} + \frac{p_{\mathrm{pool}}}{K}\sum_{k=1}^{K} \delta_{\pi^{a}_{(k)}}
+%   \label{eq:pool}
+%   \eqcaption{Distribusi penyerang dari kumpulan historis}
+% \end{equation}
+% dengan $\delta_{\pi}$ adalah distribusi yang seluruh peluangnya berada pada kebijakan $\pi$. Dengan cara ini, tingkat mitigasi pertahanan hanya turun 4,9\% dari penyerang acak hingga penyerang yang dilatih khusus melawannya \parencite{wushishi2026coadam}.
+
+% \textbf{Asumsi.} Kebijakan penyerang yang tersimpan diasumsikan cukup mewakili ragam strategi penyerang sungguhan. Pada tugas akhir ini, ragam tersebut diperluas dengan dua tujuan penyerang, yaitu mencari keuntungan \parencite{hou2021squirrl} dan mengganggu finalisasi \parencite{laneve2025stochastic}.
+
+% \textbf{Keterbatasan.} Kumpulan lawan selalu terbatas, sehingga ukuran keseimbangan hanya relatif terhadap kumpulan, bukan galat keseimbangan Nash yang formal \parencite{wushishi2026coadam}. Studi ablasi yang sama juga menunjukkan bahwa keragaman kumpulan secara tersendiri tidak berpengaruh signifikan ($d = 0{,}00$), meskipun ikut menjaga ketangguhan keseluruhan. Mitigasi keterbatasan ini dijabarkan pada Subbab~\ref{sec:penentuan}.
+
+% \subsection{Metrik Ketangguhan}
+% \label{sec:metrik}
+
+% Ketangguhan pertahanan diukur terhadap penyerang terkuat, bukan hanya rata-rata. Ukuran pertama adalah profit relatif penyerang, yaitu selisih imbal hasil penyerang terhadap imbal hasil seandainya ia jujur \parencite{hou2021squirrl,skowronski2026adaptive}:
+% \begin{equation}
+%   \mathrm{Profit}\,(\%) = 100 \times \frac{\mathrm{ROI}_{\mathrm{penyerang}} - \mathrm{ROI}_{\mathrm{jujur}}}{\left|\mathrm{ROI}_{\mathrm{jujur}}\right|}
+%   \label{eq:profit}
+%   \eqcaption{Profit relatif penyerang}
+% \end{equation}
+% Nilai positif berarti serangan menguntungkan, sedangkan nilai negatif berarti serangan merugikan penyerang. Ukuran kedua adalah \textit{exploitability}, yaitu seberapa jauh penyerang terbaik dalam kumpulan masih dapat meningkatkan hasilnya terhadap pertahanan yang sudah dibekukan \parencite{wushishi2026coadam}:
+% \begin{equation}
+%   \varepsilon_{\mathrm{exploit}} = \max_{\pi^{a} \in \Pi^{a}} V^{\pi^{a}}\!\big(\pi^{d}_{*}\big) - V^{\pi^{a}_{\mathrm{ko}}}\!\big(\pi^{d}_{*}\big)
+%   \label{eq:exploit}
+%   \eqcaption{\textit{Exploitability}}
+% \end{equation}
+% dengan $\pi^{d}_{*}$ adalah kebijakan pertahanan yang dibekukan, $\Pi^{a}$ adalah kumpulan kebijakan penyerang, dan $V^{\pi^{a}_{\mathrm{ko}}}$ adalah nilai penyerang ko-evolusioner. Semakin kecil nilainya, semakin dekat pasangan kebijakan dengan titik keseimbangan. \textcite{wushishi2026coadam} melaporkan $\varepsilon_{\mathrm{exploit}} = 2{,}4523$ atau 4,43\% setelah dinormalisasi, dan menegaskan bahwa nilai ini merupakan indikator empiris, bukan galat keseimbangan yang ketat.
+
+% \subsection{Rancangan Awal Ruang State, Action, dan Reward}
+% \label{sec:ruang-agen}
+
+% Tabel~\ref{tab:ruang-agen} menyajikan rancangan awal ruang agen. Penyerang mengadaptasi representasi \textit{state} ringkas \textcite{hou2021squirrl}, sedangkan pertahanan memakai ringkasan statistik jendela geser \parencite{skowronski2026adaptive}. Agen penyerang mengambil keputusan setiap slot karena serangan bergantung pada waktu pelepasan blok dan suara. Agen pertahanan mengambil keputusan setiap \textit{epoch} karena parameter pada Subbab~\ref{sec:batas-parameter} bekerja pada skala \textit{epoch}. Fungsi \textit{reward} agen pertahanan dirancang sebagai berikut:
+% \begin{equation}
+%   R^{d}_t = - w_1\,\mathrm{Profit}_t - w_2\,\mathrm{Live}_t - w_3\,\mathrm{Safe}_t - w_4\,\mathrm{Cost}_t - w_5 \sum_{j} \left|\phi_{j,t} - \phi_{j,t-1}\right|
+%   \label{eq:reward-def}
+%   \eqcaption{\textit{Reward} agen pertahanan}
+% \end{equation}
+% dengan keterangan sebagai berikut.
+% \begin{itemize}
+%   \item $\mathrm{Profit}_t$ adalah profit relatif penyerang pada \textit{epoch} $t$ (Persamaan~\eqref{eq:profit}).
+%   \item $\mathrm{Live}_t$ adalah jumlah \textit{epoch} keterlambatan finalisasi di atas toleransi tiga \textit{epoch}. Toleransi ini dipilih karena dalam kondisi normal finalisasi hampir selalu terjadi dalam 96 slot atau tiga \textit{epoch} \parencite{laneve2025stochastic}.
+%   \item $\mathrm{Safe}_t$ bernilai 1 jika dua \textit{checkpoint} yang saling bertentangan sama-sama final, dan 0 jika tidak.
+%   \item $\mathrm{Cost}_t$ adalah penurunan relatif \textit{reward} bersih validator jujur dibandingkan parameter bawaan (Persamaan~\eqref{eq:biaya} pada Bab~\ref{chap:analisis}).
+%   \item $\phi_{j,t}$ adalah nilai parameter ke-$j$ pada \textit{epoch} $t$, dan $w_1,\ldots,w_5$ adalah bobot setiap komponen.
+% \end{itemize}
+% Struktur ini mengikuti \textcite{skowronski2026adaptive} yang menggabungkan profit penyerang, gangguan \textit{liveness}, biaya perubahan parameter, dan biaya bagi pihak jujur, tanpa memerlukan label serangan. Bobot $w_3$ ditetapkan paling besar karena pelanggaran \textit{safety} tidak dapat dipulihkan, dan suku $w_5$ mencegah agen mengubah parameter terlalu sering. Nilai bobot dipilih melalui pencarian grid dan uji sensitivitas \parencite{skowronski2026adaptive,wushishi2026coadam}.
+
+% \begin{table}[t]
+%   \centering
+%   \caption{Rancangan awal ruang \textit{state}, \textit{action}, dan \textit{reward} kedua agen}
+%   \label{tab:ruang-agen}
+%   \small
+%   \begin{tabularx}{\textwidth}{|L{2.0cm}|Y|Y|}
+%     \hline
+%     \textbf{Komponen} & \textbf{Agen penyerang} & \textbf{Agen pertahanan} \\ \hline
+%     Frekuensi keputusan & Setiap slot & Setiap \textit{epoch} \\ \hline
+%     Pengamatan & Porsi \textit{stake} koalisi, jadwal proposer beberapa slot ke depan, selisih bobot antarcabang, jumlah blok dan suara yang ditahan, jarak ke \textit{checkpoint} final terakhir, nilai parameter pertahanan saat ini \parencite{hou2021squirrl} & Tingkat partisipasi \textit{attestation}, jumlah dan kedalaman \textit{reorg} pada jendela terakhir, jumlah \textit{epoch} sejak finalisasi terakhir, rasio slot kosong, rata-rata \textit{reward} validator, nilai parameter saat ini \parencite{skowronski2026adaptive} \\ \hline
+%     Aksi & Diskret: mengusulkan blok secara jujur, menahan blok, atau melepas blok yang ditahan; memberi suara tepat waktu, menahan suara, atau melepasnya ke cabang tertentu; tidak menyertakan \textit{attestation} tertentu & Diskret: menaikkan, menurunkan, atau mempertahankan satu parameter pada Tabel~\ref{tab:parameter}; satu parameter per keputusan \\ \hline
+%     \textit{Reward} & Profit relatif (Persamaan~\eqref{eq:profit}) untuk varian pencari keuntungan, atau lama keterlambatan finalisasi untuk varian pengganggu & Persamaan~\eqref{eq:reward-def} \\ \hline
+%   \end{tabularx}
+% \end{table}
+
+% \subsection{Batas Perubahan Parameter Konsensus}
+% \label{sec:batas-parameter}
+
+% Agar kebijakan pertahanan tidak melanggar spesifikasi dasar protokol, parameter dibagi menjadi dua kelompok. Kelompok pertama adalah invarian yang dikunci, yaitu ambang dua pertiga pada Persamaan~\eqref{eq:justified}, durasi slot 12 detik, panjang \textit{epoch} 32 slot, \textit{stake} minimal 32 ETH, dan aturan pemilihan rantai termasuk \textit{proposer boost}. Ambang dua pertiga dikunci karena menurunkannya langsung melemahkan jaminan \textit{accountable safety} \parencite{buterin2020combining}. Kelompok kedua adalah empat parameter yang boleh disetel pada Tabel~\ref{tab:parameter}.
+
+% \begin{table}[t]
+%   \centering
+%   \caption{Rancangan awal parameter yang dapat disetel agen pertahanan beserta batas perubahannya}
+%   \label{tab:parameter}
+%   \small
+%   \begin{tabularx}{\textwidth}{|Y|L{3.4cm}|C{2.2cm}|C{2.1cm}|}
+%     \hline
+%     \textbf{Parameter} & \textbf{Nilai acuan} & \textbf{Rentang awal} & \textbf{Langkah per keputusan} \\ \hline
+%     Pengali \textit{reward} dasar $\kappa_r$ & 1 (Persamaan~\eqref{eq:base-reward}) & $[0{,}8;\;1{,}2]$ & 5\% nilai acuan \\ \hline
+%     Pengali penalti \textit{slashing} $\kappa_s$ & 1, setara 1/32 saldo \parencite{laneve2025stochastic} & $[0{,}5;\;2{,}0]$ & 5\% nilai acuan \\ \hline
+%     Batas inklusi \textit{attestation} $\lambda_{inc}$ & 32 slot \parencite{laneve2025stochastic} & $[16;\;32]$ slot & 4 slot \\ \hline
+%     Pengali laju \textit{inactivity leak} $\kappa_l$ & 1 \parencite{laneve2025stochastic} & $[0{,}5;\;2{,}0]$ & 5\% nilai acuan \\ \hline
+%   \end{tabularx}
+% \end{table}
+
+% Setiap keputusan agen pertahanan juga harus memenuhi batasan berikut:
+% \begin{equation}
+%   \begin{aligned}
+%   &\phi^{\min}_{j} \leq \phi_{j,t} \leq \phi^{\max}_{j}, &\quad& \left|\phi_{j,t} - \phi_{j,t-1}\right| \leq \Delta_j,\\
+%   &\sum_{j} \mathbb{1}\!\left[\phi_{j,t} \neq \phi_{j,t-1}\right] \leq 1, &\quad& \left|\phi_{j,t} - \phi_{j,t-H}\right| \leq \delta^{\max}_{j}
+%   \end{aligned}
+%   \label{eq:batasan}
+%   \eqcaption{Batasan perubahan parameter}
+% \end{equation}
+% dengan $\phi^{\min}_{j}$ dan $\phi^{\max}_{j}$ adalah batas rentang, $\Delta_j$ adalah langkah maksimum per keputusan, $\mathbb{1}[\cdot]$ bernilai 1 jika kondisinya benar, dan $\delta^{\max}_{j}$ adalah perubahan kumulatif maksimum dalam jendela $H$ \textit{epoch}. Dasar setiap batasan adalah sebagai berikut.
+% \begin{itemize}
+%   \item Langkah 5\% dipilih karena langkah 1\% membuat parameter berganti terlalu sering, sedangkan langkah 10--15\% membuat kinerja tidak stabil \parencite{skowronski2026adaptive}.
+%   \item Hanya satu parameter yang boleh berubah per keputusan karena mengubah beberapa parameter sekaligus memperlambat pelatihan (347 ribu berbanding 197 ribu langkah) tanpa menaikkan kinerja dan menyulitkan penelusuran penyebab kegagalan \parencite{skowronski2026adaptive}.
+%   \item Batas perubahan kumulatif mencegah agen menggeser parameter sedikit demi sedikit hingga jauh dari nilai aman. Kebutuhan ini juga diperkuat temuan \textcite{bhore2026bayesian}: tanpa histeresis, pengendali adaptif berpindah 699 kali dalam 1.000 langkah, sehingga diperlukan waktu tinggal minimum 10 langkah agar tidak berosilasi.
+% \end{itemize}
+% Seluruh batasan ditegakkan dengan \textit{action masking}. \textcite{skowronski2026adaptive} melaporkan nol pelanggaran batas dengan cara ini, dan \textcite{wushishi2026coadam} memakai mekanisme serupa untuk batas anggaran pertahanan. Batas atas $\lambda_{inc}$ ditetapkan 32 slot karena suara di luar batas tersebut memang tidak diterima pada model acuan \parencite{laneve2025stochastic}. Rentang lainnya merupakan rancangan awal penulis yang dikalibrasi pada tahap implementasi agar perilaku normal simulator tetap sesuai data \textit{on-chain} \parencite{yan2025data}.
+
+% \section{Penerapan AI, Optimasi Bayesian, dan Tata Kelola pada Konsensus}
+% \label{sec:ai-tatakelola}
+
+% \textcite{rizal2025enhancing} menyaring lebih dari 500 publikasi terbitan 2010 sampai 2023 menjadi 120 publikasi dan memetakan tiga fungsi AI pada konsensus, yaitu prediksi, deteksi anomali dan serangan, serta konsensus adaptif. Contoh konsensus adaptif adalah protokol Sabine yang mengatur jumlah validator PBFT dengan model regresi dan menekan selisih antara target dan capaian \textit{throughput} menjadi 7,79\%, jauh di bawah 39,5\% pada rantai konvensional. Melengkapi arah tersebut, ADACON mengombinasikan detektor ancaman Bayesian, pemantau keadaan jaringan, dan pengadaptasi konsensus yang berpindah di antara PoW, PoS, PBFT, PoA, dan DPoS. Pada simulasi 1.000 \textit{node} dengan enam jenis serangan, kerangka ini merespons dengan latensi 29,7 ms \parencite{bhore2026bayesian}.
+
+% Integrasi mekanisme adaptif juga membawa risiko tata kelola. \textcite{rizal2025enhancing} mencatat risiko beban komputasi, sentralisasi, kerentanan adversarial, dan sifat kotak hitam yang sulit diaudit. \textcite{bhore2026bayesian} menunjukkan bahwa adaptasi tanpa pembatas mudah berosilasi, dan bahwa penyerang dapat memanipulasi metrik jaringan secara bertahap agar tetap di bawah ambang deteksi. Dari sisi ekonomi, sebagian besar \textit{stake} Ethereum dikelola segelintir \textit{staking pool} melalui operator \textit{node}, misalnya satu \textit{pool} besar membagi \textit{stake}-nya kepada 35 operator \parencite{john2025economics}. Perubahan aturan insentif karena itu tidak hanya berdampak pada validator perorangan, tetapi juga pada operator yang mengelola banyak validator sekaligus. Untuk menjaga auditabilitas, \textcite{skowronski2026adaptive} mengusulkan model tata kelola ketika usulan parameter dari agen dijalankan dulu dalam mode bayangan selama 1.008 blok, ditinjau komunitas, dibatasi paling banyak satu perubahan per 2.016 blok, dan dapat dibatalkan darurat. Risiko sentralisasi dan kotak hitam inilah yang menjadi alasan rancangan pada Subbab~\ref{sec:batas-parameter} hanya mengizinkan perubahan diskret yang berlaku seragam bagi seluruh validator dan tercatat pemicunya setiap \textit{epoch}.
+
+% \section{Pertahanan Adaptif Berbasis Reinforcement Learning}
+% \label{sec:pertahanan-rl}
+
+% \textcite{skowronski2026adaptive} meneliti \textit{wave attack} pada PoW, yaitu serangan ketika penambang mengatur naik turunnya partisipasi untuk mengeksploitasi algoritma penyesuaian kesulitan. Pertahanan statis awalnya membuat serangan merugi ($-95\%$ pada hari ke-0 sampai ke-5). Penyerang kemudian menguji ambang secara bertahap, menemukan amplitudo 0,75 yang lolos deteksi, dan kembali untung hingga $+122\%$ pada akhir 30 hari. Penulis lalu menambahkan agen DDQN yang menyetel ambang deteksi dan masa jeda dalam kerangka CMDP dengan \textit{action masking}. Dalam 30 kali uji, profit penyerang tetap negatif ($-42 \pm 13\%$), dibandingkan $+65 \pm 22\%$ pada pertahanan statis, dengan tingkat salah tuduh terhadap penambang jujur 3,8\%. Pengendali adaptif yang tidak berbasis DRL, yaitu \textit{Thompson sampling}, PID, EWMA, dan \textit{contextual bandit}, tetap membiarkan profit penyerang positif antara $+58\%$ dan $+92\%$ ketika diuji melawan penyerang adaptif yang sama.
+
+% \textcite{wushishi2026coadam} melatih agen pertahanan DQN secara ko-evolusioner melawan agen penyerang \textit{Q-learning} tabel dan kumpulan penyerang historis pada IIoT. Ketika seluruh metode diuji melawan penyerang adaptif yang sama, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, sedangkan pertahanan statis 0,693, heuristik 0,712, dan DQN yang dilatih tanpa lawan ko-evolusioner 0,681. Pertahanan tanpa ko-evolusi bahkan tampak lebih baik pada pengujian standar (0,8236), tetapi angka itu semu karena belum pernah diuji melawan penyerang yang ikut berkembang.
+
+% Kedua studi saling melengkapi. \textcite{skowronski2026adaptive} memberikan mekanisme pembatasan parameter yang aman dengan CMDP dan \textit{action masking}, \textcite{hou2021squirrl} memberikan formulasi DRL untuk mengeksploitasi insentif konsensus, dan \textcite{wushishi2026coadam} memberikan skema pelatihan ko-evolusioner dua sisi beserta cara mengukur \textit{exploitability}.
+
+% \section{Penelitian Terkait dan Posisi Tugas Akhir}
+% \label{sec:terkait}
+
+% \subsection{Studi Primer Terdekat}
+% \label{sec:studi-terdekat}
+
+% Dalam cakupan sembilan dokumen acuan, dua studi paling dekat dengan tugas akhir ini adalah \textcite{skowronski2026adaptive} dan \textcite{hou2021squirrl}. \textcite{skowronski2026adaptive} memenuhi tiga unsur penting, yaitu domain \textit{blockchain}, agen DRL yang mengubah parameter pertahanan, dan penyerang yang beradaptasi. Namun, terdapat empat perbedaan mendasar: (1) penyerangnya mengikuti aturan, bukan belajar berbasis DRL; (2) parameter yang disetel adalah ambang deteksi dan masa jeda, bukan parameter insentif dan finalitas PoS; (3) domainnya PoW, bukan Gasper; serta (4) estimasi salah tuduhnya memerlukan penambang jujur bayangan yang identitasnya diketahui. \textcite{skowronski2026adaptive} sendiri menempatkan pelatihan \textit{self-play} berbasis MARL dan perluasan ke PoS sebagai pekerjaan lanjutan.
+
+% \textcite{hou2021squirrl} memodelkan protokol \textit{blockchain}, termasuk Casper FFG, sebagai MDP dan POMG, lalu melatih agen penyerang untuk menemukan eksploitasi insentif secara otomatis. Perbedaannya, DRL dipakai murni di sisi penyerang untuk mengevaluasi protokol statis, tanpa agen pertahanan yang ikut belajar menyetel parameter insentif.
+
+% \textcite{skowronski2026adaptive} juga merujuk karya di luar sembilan dokumen ini, termasuk MRL-PoS yang merancang algoritma konsensus PoS baru berbasis MARL. Sejauh dilaporkan, karya tersebut merancang mekanisme konsensus baru, bukan menyetel parameter insentif Gasper dalam batas invarian protokol. Karena itu, kebaruan tugas akhir ini tidak diklaim sebagai MARL pertama untuk PoS, melainkan dibatasi pada kombinasi spesifik pada Subbab~\ref{sec:celah}.
+
+% \subsection{Perbandingan Penelitian Terkait}
+% \label{sec:perbandingan-terkait}
+
+% Tabel~\ref{tab:perbandingan} merangkum perbandingan sembilan dokumen acuan berdasarkan klasternya beserta bagian yang diadopsi tugas akhir ini.
+
+% \begin{table}[t]
+%   \centering
+%   \caption{Perbandingan penelitian terkait dari sembilan dokumen acuan dan bagian yang diadopsi tugas akhir ini}
+%   \label{tab:perbandingan}
+%   \scriptsize
+%   \begin{tabularx}{\textwidth}{|L{2.2cm}|L{1.4cm}|L{1.5cm}|L{1.7cm}|Y|Y|}
+%     \hline
+%     \textbf{Penelitian} & \textbf{Objek} & \textbf{Penyerang} & \textbf{Yang diatur pertahanan} & \textbf{Keterbatasan utama} & \textbf{Yang diadopsi} \\ \hline
+%     \textcite{buterin2020combining}; \textcite{laneve2025stochastic} & Gasper & Terskenario & Tidak ada (tambalan manual) & Penyerang tidak adaptif, tanpa acuan \textit{on-chain} & Spesifikasi, modul simulator, angka verifikasi, skenario serangan \\ \hline
+%     \textcite{john2025economics}; \textcite{yan2025data} & Ekonomi dan data Ethereum & -- & -- & Deskriptif, bukan pengendali pertahanan & Pihak terdampak, metrik kalibrasi, biaya validator jujur \\ \hline
+%     \textcite{rizal2025enhancing}; \textcite{bhore2026bayesian} & Konsensus adaptif & Ancaman jaringan, pola tetap & Pilihan mekanisme konsensus & Tidak menghadapi agen yang memanipulasi insentif & Histeresis, auditabilitas, risiko tata kelola \\ \hline
+%     \textcite{hou2021squirrl} & Konsensus (termasuk Casper FFG) & Agen DRL & Tidak ada (protokol statis) & Hanya sisi penyerang & Representasi \textit{state} ringkas, agen penyerang DRL \\ \hline
+%     \textcite{skowronski2026adaptive} & PoW & Adaptif berbasis aturan & Ambang deteksi, masa jeda & Bukan PoS, penyerang tidak belajar & CMDP, DDQN-\textit{dueling}-PER, \textit{action masking}, profit relatif \\ \hline
+%     \textcite{wushishi2026coadam} & IIoT & Agen RL ko-evolusioner & Profil pertahanan siber & Bukan \textit{blockchain}, keseimbangan relatif terhadap kumpulan & Kumpulan penyerang, tiga rezim uji, uji statistik \\ \hline
+%     \textbf{Tugas akhir ini} & Gasper & Agen DDQN ko-evolusioner & $\kappa_r$, $\kappa_s$, $\lambda_{inc}$, $\kappa_l$ & -- & -- \\ \hline
+%   \end{tabularx}
+% \end{table}
+
+% \subsection{Celah Penelitian dalam Cakupan Penelusuran}
+% \label{sec:celah}
+
+% Berdasarkan Tabel~\ref{tab:perbandingan}, dalam batas cakupan sembilan dokumen acuan, teridentifikasi tiga celah berikut.
+% \begin{enumerate}
+%   \item \textbf{Penyerang yang belajar belum diuji secara ko-evolusioner pada Gasper.} Analisis formal Gasper memakai penyerang terskenario \parencite{laneve2025stochastic}, studi DRL pada Casper FFG hanya menguji aturan statis \parencite{hou2021squirrl}, dan pertahanan DRL pada \textit{blockchain} menghadapi penyerang berbasis aturan \parencite{skowronski2026adaptive}.
+%   \item \textbf{Pertahanan adaptif belum menyentuh parameter insentif dan finalitas Gasper.} Pertahanan RL yang ditemukan menyetel ambang deteksi \parencite{skowronski2026adaptive} atau profil pertahanan jaringan \parencite{wushishi2026coadam}, sedangkan konsensus adaptif Bayesian berpindah mekanisme tanpa menargetkan manipulasi insentif \parencite{bhore2026bayesian}.
+%   \item \textbf{Pelatihan dua sisi belum diterapkan pada justifikasi dan finalisasi Gasper sambil mengukur biaya pihak jujur.} Pelatihan ko-evolusioner terbukti tangguh pada IIoT \parencite{wushishi2026coadam} dan perluasannya ke PoS diusulkan sebagai pekerjaan lanjutan \parencite{skowronski2026adaptive}, tetapi belum ada yang melatih kedua agen pada aturan finalisasi Gasper sambil mengukur biaya bagi validator jujur dan operator \parencite{john2025economics}.
+% \end{enumerate}
+
+% Klaim tersebut memiliki dua batasan. Pertama, klaim ini berarti belum ditemukan dalam cakupan sembilan dokumen, bukan belum pernah diteliti di seluruh literatur. Kedua, bidang ini berkembang cepat sehingga penelusuran akan diperbarui sebelum laporan akhir disusun. Dengan batasan tersebut, tugas akhir ini mengisi ketiga celah melalui arena berbasis simulator Gasper yang terkalibrasi data \textit{on-chain} \parencite{yan2025data}. Celah pertama dijawab melalui RQ3, celah kedua melalui RQ1, dan celah ketiga melalui RQ2. Kebutuhan dan pemilihan solusinya dianalisis pada Bab~\ref{chap:analisis}.
+
 \chapter{STUDI LITERATUR}
 \label{chap:literatur}
 
@@ -6,34 +360,9 @@ Bab ini menyajikan landasan bagi rumusan masalah pada Subbab~\ref{sec:rumusan}. 
 \section{Metode Penelusuran Literatur}
 \label{sec:penelusuran}
 
-Literatur dikumpulkan melalui SLR pada basis data Scopus dengan kueri yang dicantumkan pada Subbab~\ref{sec:metodologi}. Sebuah artikel dipilih sebagai literatur utama jika memenuhi tiga syarat berikut.
-\begin{enumerate}
-  \item Terbit pada jurnal bereputasi kuartil pertama (Q1) menurut Scimago Journal \& Country Rank (SJR) pada tahun 2025 atau sesudahnya.
-  \item Membahas keamanan konsensus \textit{blockchain}, ekonomi dan data protokol, atau penerapan \textit{reinforcement learning} pada keamanan siber.
-  \item Menyajikan hasil formal atau empiris yang dapat diperiksa ulang.
-\end{enumerate}
+Literatur dikumpulkan melalui SLR pada basis data Scopus dengan kueri yang dicantumkan pada Subbab~\ref{sec:metodologi}. Sebuah artikel dipilih sebagai literatur utama jika terbit pada jurnal kuartil pertama (Q1) menurut Scimago Journal \& Country Rank (SJR) tahun 2025 atau sesudahnya, membahas keamanan konsensus \textit{blockchain}, ekonomi dan data protokol, atau penerapan \textit{reinforcement learning} pada keamanan siber, serta menyajikan hasil formal atau empiris yang dapat diperiksa ulang.
 
-Penyaringan menghasilkan tujuh artikel jurnal Q1. Ketujuh artikel tersebut dilengkapi dua rujukan fondasional yang tidak terikat syarat tahun karena menjadi sumber primer spesifikasi protokol dan metode DRL penyerang, yaitu spesifikasi Gasper \parencite{buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Kesembilan dokumen acuan dikelompokkan ke dalam empat klaster pada Tabel~\ref{tab:referensi}.
-
-\begin{table}[t]
-  \centering
-  \caption{Sembilan dokumen acuan beserta klaster dan perannya dalam tugas akhir}
-  \label{tab:referensi}
-  \small
-  \begin{tabularx}{\textwidth}{|c|L{3.1cm}|L{3.0cm}|Y|}
-    \hline
-    \textbf{Klaster} & \textbf{Dokumen} & \textbf{Jenis dan sumber} & \textbf{Peran dalam tugas akhir} \\ \hline
-    \multirow{4}{*}{\makecell{1. Gasper,\\ekonomi,\\dan data}} & \textcite{buterin2020combining} & Rujukan fondasional (arXiv) & Spesifikasi Gasper, \textit{safety} dan \textit{liveness}, parameter inklusi \\ \cline{2-4}
-     & \textcite{laneve2025stochastic} & Jurnal Q1, \textit{Computer Communications} & Model acuan verifikasi, skenario serangan \\ \cline{2-4}
-     & \textcite{john2025economics} & Jurnal Q1, \textit{Journal of Corporate Finance} & Insentif validator, operator \textit{staking pool}, biaya peluang \\ \cline{2-4}
-     & \textcite{yan2025data} & Jurnal Q1, \textit{Scientific Data} & Data \textit{reward} Beacon Chain dan metrik desentralisasi untuk kalibrasi \\ \hline
-    \multirow{2}{*}{\makecell{2. AI dan\\konsensus\\adaptif}} & \textcite{rizal2025enhancing} & Jurnal Q1, \textit{Blockchain: Research and Applications} & Peta fungsi AI pada konsensus dan risikonya \\ \cline{2-4}
-     & \textcite{bhore2026bayesian} & Jurnal Q1, \textit{Scientific Reports} & Konsensus adaptif Bayesian, histeresis perubahan \\ \hline
-    \makecell{3. Pertahanan\\DRL} & \textcite{skowronski2026adaptive} & Jurnal Q1, \textit{Sensors} & CMDP, DDQN-\textit{dueling}-PER, \textit{action masking}, pembanding heuristik \\ \hline
-    \multirow{2}{*}{\makecell{4. Serangan\\otomatis dan\\ko-evolusi}} & \textcite{hou2021squirrl} & Rujukan fondasional (NDSS) & Agen penyerang DRL, POMG, Casper FFG \\ \cline{2-4}
-     & \textcite{wushishi2026coadam} & Jurnal Q1, \textit{Scientific Reports} & Pelatihan ko-evolusioner, kumpulan penyerang, \textit{exploitability} \\ \hline
-  \end{tabularx}
-\end{table}
+Penyaringan menghasilkan tujuh artikel Q1 yang terbagi ke dalam empat klaster. Klaster pertama membahas Gasper, ekonomi, dan data Ethereum, yaitu \textcite{laneve2025stochastic}, \textcite{john2025economics}, dan \textcite{yan2025data}. Klaster kedua membahas AI dan konsensus adaptif, yaitu \textcite{rizal2025enhancing} dan \textcite{bhore2026bayesian}. Klaster ketiga berisi pertahanan DRL, yaitu \textcite{skowronski2026adaptive}, sedangkan klaster keempat membahas serangan otomatis dan ko-evolusi, yaitu \textcite{wushishi2026coadam}. Ketujuhnya dilengkapi dua rujukan fondasional yang tidak terikat syarat tahun karena menjadi sumber primer spesifikasi protokol dan metode DRL penyerang, yaitu spesifikasi Gasper \parencite{buterin2020combining} pada klaster pertama dan kerangka SquirRL \parencite{hou2021squirrl} pada klaster keempat. Peran setiap dokumen beserta bagian yang diadopsi tugas akhir ini dirangkum pada Tabel~\ref{tab:perbandingan}.
 
 \section{Konsensus Proof-of-Stake Gasper}
 \label{sec:gasper}
@@ -41,7 +370,7 @@ Penyaringan menghasilkan tujuh artikel jurnal Q1. Ketujuh artikel tersebut dilen
 \subsection{Struktur Waktu dan Pemilihan Proposer}
 \label{sec:waktu}
 
-Gasper memadukan aturan pemilihan rantai LMD-GHOST dan perangkat finalitas Casper FFG dalam satu protokol PoS \parencite{buterin2020combining}. Waktu dibagi ke dalam slot berdurasi 12 detik. Pada setiap slot, satu validator dipilih secara acak semu melalui RANDAO untuk mengusulkan blok, dan 32 slot membentuk satu \textit{epoch} \parencite{laneve2025stochastic}. Seluruh proposer dan \textit{attester} untuk satu \textit{epoch} ditentukan sejak awal \textit{epoch}, sehingga validator mengetahui jadwal tugasnya lebih dulu \parencite{john2025economics}. Untuk menjadi validator, seseorang harus menyetorkan \textit{stake} minimal 32 ETH. Jika proposer tidak aktif, slot berlalu tanpa blok. Sebaliknya, latensi jaringan dapat membuat beberapa blok diterima pada ketinggian yang sama sehingga terjadi percabangan (\textit{fork}) \parencite{laneve2025stochastic}.
+Gasper memadukan aturan pemilihan rantai LMD-GHOST dan perangkat finalitas Casper FFG dalam satu protokol PoS \parencite{buterin2020combining}. Waktu dibagi ke dalam slot berdurasi 12 detik, dan setiap 32 slot membentuk satu \textit{epoch}. Pada setiap slot, satu validator dipilih secara acak semu melalui RANDAO untuk mengusulkan blok \parencite{laneve2025stochastic}. Seluruh proposer dan \textit{attester} untuk satu \textit{epoch} sudah ditentukan sejak awal \textit{epoch}, sehingga validator mengetahui jadwal tugasnya lebih dulu \parencite{john2025economics}. Untuk menjadi validator, seseorang harus menyetorkan \textit{stake} minimal 32 ETH. Jika proposer tidak aktif, slot berlalu tanpa blok. Sebaliknya, latensi jaringan dapat membuat beberapa blok diterima pada ketinggian yang sama sehingga terjadi percabangan (\textit{fork}) \parencite{laneve2025stochastic}.
 
 \subsection{Pemilihan Rantai Utama dan Finalisasi}
 \label{sec:finalisasi}
@@ -54,22 +383,22 @@ LMD-GHOST menyelesaikan \textit{fork} dengan mengambil suara terbaru setiap vali
 \end{equation}
 dengan $V_c$ adalah himpunan validator yang memilih $c$ dan $V$ adalah himpunan seluruh validator aktif. Sebuah \textit{checkpoint} menjadi \textit{finalized} jika ia dan \textit{checkpoint} berikutnya sama-sama \textit{justified}.
 
-\textcite{buterin2020combining} membuktikan tiga sifat Gasper. Sifat pertama adalah \textit{accountable safety}: dua \textit{checkpoint} pada cabang berbeda tidak dapat sama-sama final kecuali validator yang memegang minimal sepertiga \textit{stake} melanggar aturan \textit{slashing} dan dapat dihukum. Sifat kedua adalah \textit{plausible liveness}: apa pun yang terjadi sebelumnya, selalu ada kemungkinan \textit{checkpoint} baru menjadi final. Sifat ketiga adalah \textit{probabilistic liveness}: pada kondisi jaringan yang wajar, \textit{checkpoint} baru final dengan peluang tinggi. Sifat ketiga inilah yang dapat diganggu penyerang minoritas. Pada latensi rata-rata 12,6 detik, peluang justifikasi dalam 64 slot hanya 0,552, meskipun peluang finalisasi dalam 96 slot hampir 1 \parencite{laneve2025stochastic}.
+\textcite{buterin2020combining} membuktikan tiga sifat Gasper. \textit{Accountable safety} menjamin dua \textit{checkpoint} pada cabang berbeda tidak dapat sama-sama final kecuali validator pemegang minimal sepertiga \textit{stake} melanggar \textit{slashing} dan dapat dihukum. \textit{Plausible liveness} menjamin selalu ada kemungkinan \textit{checkpoint} baru menjadi final, sedangkan \textit{probabilistic liveness} menyatakan bahwa pada kondisi jaringan yang wajar \textit{checkpoint} baru final dengan peluang tinggi. Sifat ketiga inilah yang dapat diganggu penyerang minoritas, sebab pada latensi rata-rata 12,6 detik peluang justifikasi dalam 64 slot hanya 0,552 meskipun peluang finalisasi dalam 96 slot hampir 1 \parencite{laneve2025stochastic}.
 
 \subsection{Insentif, Ekonomi Validator, dan Parameter Finalitas}
 \label{sec:insentif}
 
-Bagi validator, \textit{staking} adalah keputusan investasi. Modal yang dikunci tidak dapat dipakai untuk peluang investasi lain, sehingga besar \textit{stake} agregat ditentukan oleh perbandingan imbal hasil \textit{staking} dengan biaya peluang modal \parencite{john2025economics}. Imbal hasil yang relevan bagi keputusan tersebut adalah \textit{reward} validasi dan MEV. \textit{Reward} validasi dicetak protokol mengikuti kurva yang sebanding dengan akar total \textit{stake}, dan secara rata-rata sekitar 7/8 bagiannya berasal dari tugas \textit{attestation} serta 1/8 dari tugas mengusulkan blok \parencite{john2025economics}. \textit{Reward} dasar validator $i$ dirumuskan sebagai berikut \parencite{laneve2025stochastic}:
+Bagi validator, \textit{staking} adalah keputusan investasi. Modal yang dikunci tidak dapat dipakai untuk peluang lain, sehingga besar \textit{stake} agregat ditentukan oleh perbandingan imbal hasil \textit{staking} dengan biaya peluang modal \parencite{john2025economics}. Imbal hasilnya berasal dari \textit{reward} validasi dan MEV, dengan \textit{reward} validasi dicetak protokol mengikuti kurva yang sebanding dengan akar total \textit{stake} dan sekitar 7/8 bagiannya berasal dari tugas \textit{attestation} \parencite{john2025economics}. \textit{Reward} dasar validator $i$ dirumuskan sebagai berikut \parencite{laneve2025stochastic}:
 \begin{equation}
   \mathrm{base\_reward}_i \;=\; \mathrm{stake}_i \times \frac{64}{4 \times \sqrt{\sum_{j \in V} \mathrm{stake}_j}}
   \label{eq:base-reward}
   \eqcaption{Imbalan dasar validator}
 \end{equation}
-Secara empiris, rata-rata validator memperoleh sekitar 0,76 ETH selama setahun pertama PoS (15 September 2022 sampai 15 September 2023), dan distribusi \textit{reward} tersebut dapat diukur ketimpangannya dengan indeks Gini, entropi Shannon, indeks Herfindahl-Hirschman, dan koefisien Nakamoto \parencite{yan2025data}.
+Secara empiris, rata-rata validator memperoleh sekitar 0,76 ETH selama setahun pertama PoS, dan ketimpangan distribusinya dapat diukur dengan indeks Gini, entropi Shannon, indeks Herfindahl-Hirschman, dan koefisien Nakamoto \parencite{yan2025data}.
 
-Validator yang mengusulkan dua blok pada slot yang sama atau memberi suara ganda terkena \textit{slashing}: 1/32 saldonya dihanguskan, ia dikeluarkan selama 36 hari, dan selama itu masih dikenai penalti \parencite{laneve2025stochastic}. Dua aturan lain memengaruhi finalitas secara langsung. Aturan pertama adalah batas inklusi \textit{attestation}: suara hanya diterima jika masuk dalam 32 slot, dan suara yang terlambat ditolak serta dikenai penalti \parencite{laneve2025stochastic}. \textcite{buterin2020combining} juga menjelaskan bahwa parameter tunda inklusi memang dirancang untuk disetel berdasarkan data jaringan nyata, karena nilai kecil mempercepat pemrosesan, sedangkan nilai besar memperbaiki desentralisasi. Aturan kedua adalah \textit{inactivity leak}: validator yang tidak aktif kehilangan \textit{stake} secara bertahap hingga porsi validator aktif kembali cukup untuk finalisasi \parencite{laneve2025stochastic}. Bersama besaran \textit{reward} dan \textit{slashing}, kedua aturan ini menjadi empat parameter yang disetel agen pertahanan.
+Validator yang mengusulkan dua blok pada slot yang sama atau memberi suara ganda terkena \textit{slashing}, yaitu 1/32 saldonya dihanguskan dan ia dikeluarkan selama 36 hari sambil tetap dikenai penalti \parencite{laneve2025stochastic}. Dua aturan lain memengaruhi finalitas secara langsung. Pertama, batas inklusi \textit{attestation}, yaitu suara hanya diterima jika masuk dalam 32 slot sedangkan suara terlambat ditolak dan dikenai penalti \parencite{laneve2025stochastic}. Parameter tunda inklusi ini memang dirancang untuk disetel berdasarkan data jaringan nyata, sebab nilai kecil mempercepat pemrosesan sedangkan nilai besar memperbaiki desentralisasi \parencite{buterin2020combining}. Kedua, \textit{inactivity leak}, yaitu validator yang tidak aktif kehilangan \textit{stake} secara bertahap hingga porsi validator aktif kembali cukup untuk finalisasi \parencite{laneve2025stochastic}. Bersama besaran \textit{reward} dan \textit{slashing}, kedua aturan ini menjadi empat parameter yang disetel agen pertahanan.
 
-Satu hal perlu dicatat. \textit{Slashing} hanya menghukum pesan ganda. Menahan blok atau suara lalu melepasnya pada waktu tertentu tidak dapat dikenai \textit{slashing}, karena waktu pengiriman suara tidak dapat dibuktikan secara kriptografis \parencite{buterin2020combining,hou2021squirrl}. Karena itu, perilaku menahan hanya dapat ditekan melalui \textit{reward} dan penalti yang terkait ketepatan waktu, yaitu batas inklusi dan \textit{inactivity leak}.
+Satu hal perlu dicatat. \textit{Slashing} hanya menghukum pesan ganda, sedangkan menahan blok atau suara lalu melepasnya pada waktu tertentu tidak dapat dikenai \textit{slashing} karena waktu pengiriman suara tidak dapat dibuktikan secara kriptografis \parencite{buterin2020combining,hou2021squirrl}. Perilaku menahan karena itu hanya dapat ditekan melalui batas inklusi dan \textit{inactivity leak} yang terkait ketepatan waktu.
 
 \section{Serangan Strategis dan Mitigasinya}
 \label{sec:serangan}
@@ -79,41 +408,31 @@ Serangan strategis adalah penyimpangan yang disengaja dari protokol untuk memper
 \subsection{Penahanan dan Pelepasan Blok}
 \label{sec:penahanan}
 
-\textit{Selfish mining} adalah serangan pada PoW ketika penambang menahan blok lalu melepasnya pada saat yang tepat agar blok penambang jujur terbuang \parencite{hou2021squirrl,skowronski2026adaptive}. Pada Gasper, \textit{fork} dapat muncul secara alami akibat latensi \parencite{laneve2025stochastic}, dan penyerang dapat menciptakan \textit{fork} serupa secara sengaja. Insentif mengatur waktu pelepasan blok juga nyata di Ethereum. Proposer dapat menunda bloknya selama blok tersebut masih diterima \textit{attester} tepat waktu untuk memperoleh nilai transaksi yang lebih besar, yang dikenal sebagai \textit{timing games} \parencite{john2025economics}. \textcite{hou2021squirrl} menunjukkan bahwa ketika Casper FFG dikombinasikan dengan penahanan blok, agen DRL menemukan strategi yang meningkatkan \textit{reward} suara relatifnya hingga 30\% di atas perilaku jujur. Pola manipulasi waktu pelepasan ini menjadi aksi dasar agen penyerang pada tugas akhir ini.
+\textit{Selfish mining} adalah serangan pada PoW ketika penambang menahan blok lalu melepasnya pada saat yang tepat agar blok penambang jujur terbuang \parencite{hou2021squirrl,skowronski2026adaptive}. Pada Gasper, \textit{fork} dapat muncul secara alami akibat latensi \parencite{laneve2025stochastic} dan penyerang dapat menciptakannya secara sengaja. Insentif mengatur waktu pelepasan blok juga nyata di Ethereum melalui \textit{timing games}, yaitu proposer menunda bloknya selama masih diterima \textit{attester} tepat waktu demi nilai transaksi yang lebih besar \parencite{john2025economics}. Ketika Casper FFG dikombinasikan dengan penahanan blok, agen DRL menemukan strategi yang meningkatkan \textit{reward} suara relatifnya hingga 30\% di atas perilaku jujur \parencite{hou2021squirrl}. Pola inilah yang menjadi aksi dasar agen penyerang pada tugas akhir ini.
 
 \subsection{Serangan Balancing dan Bouncing}
 \label{sec:balancing}
 
-Pada simulasi \textcite{laneve2025stochastic} dengan 13 validator, 4 validator penyerang menjalankan serangan \textit{balancing}. Satu penyerang mengusulkan dua blok pada slot yang sama dan mengirim masing-masing ke separuh jaringan. Validator jujur memilih sesuai pandangannya, sedangkan penyerang menahan suaranya lalu melepasnya untuk menyeimbangkan kedua cabang. Akibatnya, tidak ada cabang yang mencapai dua pertiga suara dan finalisasi terhenti. Pada serangan \textit{bouncing}, penyerang menunggu seluruh validator jujur memberi suara, lalu melepas suaranya untuk menjustifikasi \textit{checkpoint} di cabang yang berganti-ganti, sehingga dua \textit{checkpoint} berturutan pada cabang yang sama tidak pernah tercapai \parencite{laneve2025stochastic}. Hanya pemicu \textit{balancing}, yaitu dua blok pada satu slot, yang dapat dikenai \textit{slashing}, dan pemicu ini cukup dilakukan satu validator. Sisa serangan berupa penahanan suara tidak tersentuh \textit{slashing} sama sekali.
+Pada simulasi \textcite{laneve2025stochastic} dengan 13 validator, 4 validator penyerang menjalankan serangan \textit{balancing}. Satu penyerang mengusulkan dua blok pada slot yang sama dan mengirim masing-masing ke separuh jaringan. Validator jujur memilih sesuai pandangannya, sedangkan penyerang menahan suaranya lalu melepasnya untuk menyeimbangkan kedua cabang, sehingga tidak ada cabang yang mencapai dua pertiga suara dan finalisasi terhenti. Pada serangan \textit{bouncing}, penyerang menunggu seluruh validator jujur memberi suara, lalu melepas suaranya untuk menjustifikasi \textit{checkpoint} di cabang yang berganti-ganti sehingga dua \textit{checkpoint} berturutan pada cabang yang sama tidak pernah tercapai \parencite{laneve2025stochastic}. Dari seluruh rangkaian itu, hanya pemicu \textit{balancing} berupa dua blok pada satu slot yang dapat dikenai \textit{slashing}, dan pemicu tersebut cukup dilakukan satu validator. Sisanya berupa penahanan suara tidak tersentuh \textit{slashing}.
 
 \subsection{Censorship terhadap Attestation}
 \label{sec:censorship}
 
-Proposer menentukan \textit{attestation} mana yang dimasukkan ke bloknya. Suara yang tidak masuk dalam batas inklusi ditolak dan pemiliknya dikenai penalti \parencite{laneve2025stochastic}. Karena itu, proposer penyerang yang tidak menyertakan suara validator jujur dapat membuat suara tersebut kedaluwarsa. Pada tugas akhir ini, \textit{censorship} hanya berhasil jika proposer penyerang menguasai cukup banyak slot di dalam batas inklusi, sehingga panjang batas inklusi menentukan seberapa mahal \textit{censorship} bagi penyerang.
+Proposer menentukan \textit{attestation} mana yang dimasukkan ke bloknya, sedangkan suara yang tidak masuk dalam batas inklusi ditolak dan pemiliknya dikenai penalti \parencite{laneve2025stochastic}. Proposer penyerang karena itu dapat membuat suara validator jujur kedaluwarsa dengan tidak menyertakannya. Pada tugas akhir ini, \textit{censorship} hanya berhasil jika proposer penyerang menguasai cukup banyak slot di dalam batas inklusi, sehingga panjang batas inklusi menentukan seberapa mahal \textit{censorship} bagi penyerang.
 
 \subsection{Ambang Kekuatan Penyerang}
 \label{sec:ambang-penyerang}
 
-Dampak serangan bergantung pada porsi \textit{stake} penyerang. Di bawah sepertiga, penyerang tidak dapat menghentikan justifikasi hanya dengan diam, tetapi tetap dapat menggagalkan finalisasi melalui pengaturan waktu suara \parencite{laneve2025stochastic} atau meraih \textit{reward} berlebih \parencite{hou2021squirrl}. \textcite{hou2021squirrl} membatasi analisisnya di bawah sepertiga karena Casper FFG tidak aman di atas sepertiga kekuatan suara lawan. Pada \textit{time attack}, 7 dari 13 validator penyerang memanfaatkan \textit{inactivity leak} untuk menggerus \textit{stake} validator jujur yang tertunda sampai penyerang menguasai dua pertiga suara \parencite{laneve2025stochastic}. Tugas akhir ini berfokus pada penyerang di bawah sepertiga, karena di wilayah ini keberhasilan serangan ditentukan oleh strategi, bukan oleh kekuatan suara semata, sehingga nilai parameter insentif paling menentukan.
+Dampak serangan bergantung pada porsi \textit{stake} penyerang. Di bawah sepertiga, penyerang tidak dapat menghentikan justifikasi hanya dengan diam, tetapi tetap dapat menggagalkan finalisasi melalui pengaturan waktu suara \parencite{laneve2025stochastic} atau meraih \textit{reward} berlebih \parencite{hou2021squirrl}. \textcite{hou2021squirrl} membatasi analisisnya di bawah sepertiga karena Casper FFG tidak aman di atas sepertiga kekuatan suara lawan. Pada \textit{time attack}, 7 dari 13 validator penyerang memanfaatkan \textit{inactivity leak} untuk menggerus \textit{stake} validator jujur yang tertunda sampai penyerang menguasai dua pertiga suara \parencite{laneve2025stochastic}. Tugas akhir ini berfokus pada penyerang di bawah sepertiga, karena di wilayah inilah keberhasilan serangan ditentukan oleh strategi dan bukan oleh kekuatan suara semata, sehingga nilai parameter insentif paling menentukan.
 
 \subsection{Mitigasi Saat Ini dan Dilemanya}
 \label{sec:mitigasi}
 
-Mitigasi yang ada berupa tambalan manual melalui pembaruan protokol. Aturan LMD-GHOST disesuaikan dengan \textit{proposer boost}, yaitu bobot tambahan bagi blok yang tiba tepat waktu, untuk meredam serangan \textit{balancing} dan \textit{reorg} \parencite{john2025economics}. Pada model \textcite{laneve2025stochastic}, \textit{boost} 40\% membuat peluang finalisasi kembali bernilai 1 setelah 3 \textit{epoch}. Tambalan \textit{bouncing} berupa batas slot pengiriman suara pernah diterapkan, lalu dihapus karena serangan tersebut sulit direproduksi pada Gasper \parencite{laneve2025stochastic}.
+Mitigasi yang ada berupa tambalan manual melalui pembaruan protokol. Aturan LMD-GHOST disesuaikan dengan \textit{proposer boost}, yaitu bobot tambahan bagi blok yang tiba tepat waktu, untuk meredam \textit{balancing} dan \textit{reorg} \parencite{john2025economics}. Pada model \textcite{laneve2025stochastic}, \textit{boost} 40\% membuat peluang finalisasi kembali bernilai 1 setelah 3 \textit{epoch}. Tambalan \textit{bouncing} berupa batas slot pengiriman suara pernah diterapkan, lalu dihapus karena serangan tersebut sulit direproduksi pada Gasper \parencite{laneve2025stochastic}.
 
-Setiap parameter memiliki efek dua sisi. Batas inklusi yang ketat menutup ruang penundaan suara, tetapi menghukum validator jujur ketika latensi tinggi, sedangkan batas yang longgar memperbaiki desentralisasi tetapi memperlambat pemrosesan \parencite{buterin2020combining}. \textit{Inactivity leak} dirancang untuk memulihkan finalitas, tetapi justru menjadi alat penyerang pada \textit{time attack} \parencite{laneve2025stochastic}. Perubahan \textit{reward} dasar juga menggeser perbandingan imbal hasil terhadap biaya peluang modal, sehingga dapat mengubah partisipasi validator jujur \parencite{john2025economics}. Dengan demikian, nilai terbaik setiap parameter bergantung pada jenis serangan dan kondisi jaringan. Nilai statis yang tepat untuk satu kondisi dapat merugikan pada kondisi lain, dan temuan inilah yang mendasari perlunya penyetelan adaptif.
+Masalahnya, setiap parameter memiliki efek dua sisi. Batas inklusi yang ketat menutup ruang penundaan suara tetapi menghukum validator jujur ketika latensi tinggi \parencite{buterin2020combining}, \textit{inactivity leak} dirancang untuk memulihkan finalitas tetapi justru menjadi alat penyerang pada \textit{time attack} \parencite{laneve2025stochastic}, dan perubahan \textit{reward} dasar dapat mengubah partisipasi validator jujur karena menggeser imbal hasil terhadap biaya peluang modal \parencite{john2025economics}. Nilai terbaik setiap parameter dengan demikian bergantung pada jenis serangan dan kondisi jaringan, sehingga nilai statis yang tepat untuk satu kondisi dapat merugikan pada kondisi lain. Temuan inilah yang mendasari perlunya penyetelan adaptif.
 
-\section{Pendekatan Analisis Keamanan Konsensus}
-\label{sec:pendekatan}
-
-Terdapat tiga pendekatan utama untuk menilai dan memperkuat ketahanan konsensus, antara lain:
-\begin{enumerate}
-  \item \textbf{Analisis formal stokastik dan data empiris} \\\textcite{laneve2025stochastic} memodelkan Gasper sebagai komposisi proses \texttt{Validator}, \texttt{Network}, \texttt{Vote\_Manager}, \texttt{Randao}, \texttt{RandaoSelection}, dan \texttt{Global} dalam PRISM+, lalu menganalisisnya dengan \textit{statistical model checking} atas 100.000 sampel eksekusi. Pendekatan ini kuat untuk menghitung peluang justifikasi dan finalisasi, tetapi memiliki tiga kelemahan. Pertama, penyerang ditetapkan sejak awal dan parameter diubah manual. Kedua, model hanya dibandingkan dengan protokol pendahulu, Hybrid Casper, tanpa acuan data \textit{on-chain}. Ketiga, analisis \textit{stake}-nya tidak memasukkan \textit{slashing} maupun \textit{inactivity leak}. Kelemahan kedua dapat ditutup dengan data \textit{reward} Beacon Chain yang dikumpulkan dari \textit{archive node} untuk 895.203 validator \parencite{yan2025data}. Karena itu, angka dari model PRISM+ dipakai sebagai acuan verifikasi pada konfigurasi yang sama, sedangkan realisme dikalibrasi dengan data empiris.
-  \item \textbf{Analisis berbasis \textit{machine learning} dan inferensi Bayesian} \\\textit{Machine learning} (ML) banyak dipakai untuk memprediksi perilaku jaringan, mendeteksi serangan, dan membangun konsensus adaptif \parencite{rizal2025enhancing}. \textcite{bhore2026bayesian} mengusulkan ADACON, kerangka yang memperbarui peluang serangan dengan inferensi Bayesian lalu berpindah di antara lima mekanisme konsensus sesuai ancaman yang terdeteksi. Pendekatan ini menunjukkan bahwa adaptasi otonom pada lapisan konsensus layak secara teknis, tetapi \textcite{bhore2026bayesian} sendiri mencatat bahwa pola serangannya statis dan kinerjanya terhadap penyerang berbasis ML belum tervalidasi.
-  \item \textbf{Penyerang yang belajar} \\Penyerang dapat dimodelkan sebagai agen RL yang mencari sendiri strategi paling menguntungkan. \textcite{hou2021squirrl} memperkenalkan SquirRL yang memodelkan protokol \textit{blockchain}, termasuk Bitcoin, Ethereum, dan Casper FFG, sebagai MDP atau \textit{Markov game} untuk mengotomatisasi penemuan serangan insentif. Kerangka ini berhasil menemukan kembali strategi \textit{selfish mining} optimal yang sebelumnya diturunkan secara analitis. Sejalan dengan itu, agen penyerang pada \textcite{wushishi2026coadam} secara mandiri paling sering memilih aksi berdampak tinggi dengan intensitas tertinggi, yaitu 51.706 kali dari 500.000 langkah. Namun, evaluasi dengan penyerang yang belajar baru bermakna jika pertahanan juga beradaptasi.
-\end{enumerate}
-
-Ketiga pendekatan ini saling melengkapi. Analisis formal dan data Beacon Chain memberikan acuan verifikasi dan kalibrasi simulator \parencite{laneve2025stochastic,yan2025data}. Pendekatan ML dan Bayesian memberikan landasan penyetelan otonom beserta pelajaran tentang pembatasannya \parencite{bhore2026bayesian,rizal2025enhancing}. Penyerang yang belajar memberikan mekanisme uji adversarial yang lebih kuat daripada skenario tetap \parencite{hou2021squirrl,wushishi2026coadam}.
+Literatur menjawab dilema tersebut dengan tiga pendekatan yang saling melengkapi. Analisis formal stokastik memodelkan Gasper dalam PRISM+ dan menguji 100.000 sampel eksekusi sehingga peluang justifikasi dan finalisasi terukur presisi \parencite{laneve2025stochastic}, lalu dilengkapi data \textit{reward} Beacon Chain untuk 895.203 validator sebagai acuan empiris \parencite{yan2025data}. Pendekatan berbasis ML dan inferensi Bayesian membuktikan bahwa penyetelan konsensus secara otonom layak secara teknis, misalnya ADACON yang berpindah di antara PoW, PoS, PBFT, PoA, dan DPoS dengan latensi respons 29,7 ms pada 1.000 \textit{node} \parencite{rizal2025enhancing,bhore2026bayesian}. Pendekatan ketiga memodelkan penyerang sebagai agen RL yang mencari strategi menguntungkan sendiri, dan pendekatan inilah yang memberi uji adversarial lebih kuat daripada skenario tetap \parencite{hou2021squirrl}. Ketiganya dipakai bersama pada tugas akhir ini, yaitu angka PRISM+ sebagai acuan verifikasi, data \textit{on-chain} sebagai kalibrasi, penyetelan otonom sebagai mekanisme pertahanan, dan penyerang yang belajar sebagai penguji.
 
 \section{Dasar Teori Reinforcement Learning}
 \label{sec:dasar-rl}
@@ -121,7 +440,7 @@ Ketiga pendekatan ini saling melengkapi. Analisis formal dan data Beacon Chain m
 \subsection{Markov Decision Process dan Versi Terbatasnya}
 \label{sec:cmdp}
 
-\textit{Reinforcement learning} (RL) adalah metode ketika agen belajar mengambil keputusan dengan mencoba aksi dan menerima umpan balik berupa \textit{reward}. Masalah ini dimodelkan sebagai \textit{Markov Decision Process} (MDP) $(S, A, P, R, \gamma)$, yaitu ruang \textit{state}, ruang aksi, peluang transisi, fungsi \textit{reward}, dan faktor diskon. Tujuan agen adalah menemukan kebijakan $\pi$ yang memaksimalkan total \textit{reward} jangka panjang. Pada sistem kritis seperti konsensus, agen tidak boleh mengejar \textit{reward} dengan mengorbankan keselamatan jaringan. Karena itu digunakan \textit{Constrained} MDP (CMDP) yang menambahkan batas pada biaya tertentu \parencite{skowronski2026adaptive,wushishi2026coadam}:
+\textit{Reinforcement learning} (RL) adalah metode ketika agen belajar mengambil keputusan dengan mencoba aksi dan menerima umpan balik berupa \textit{reward}. Masalahnya dimodelkan sebagai \textit{Markov Decision Process} (MDP) $(S, A, P, R, \gamma)$, yaitu ruang \textit{state}, ruang aksi, peluang transisi, fungsi \textit{reward}, dan faktor diskon, dengan tujuan menemukan kebijakan $\pi$ yang memaksimalkan total \textit{reward} jangka panjang. Pada sistem kritis seperti konsensus, agen tidak boleh mengejar \textit{reward} dengan mengorbankan keselamatan jaringan, sehingga digunakan \textit{Constrained} MDP (CMDP) yang menambahkan batas pada biaya tertentu \parencite{skowronski2026adaptive,wushishi2026coadam}:
 \begin{equation}
   \max_{\pi}\; \mathbb{E}_{\pi}\!\left[\sum_{t=0}^{\infty} \gamma^{t} r_t\right]
   \quad \text{dengan syarat} \quad
@@ -129,7 +448,7 @@ Ketiga pendekatan ini saling melengkapi. Analisis formal dan data Beacon Chain m
   \label{eq:cmdp}
   \eqcaption{Formulasi CMDP}
 \end{equation}
-dengan $c_i$ adalah biaya, misalnya keterlambatan blok atau kerugian pihak jujur, dan $d_i$ adalah batas yang diizinkan. Batas ini dapat ditegakkan melalui \textit{action masking}, yaitu memberi nilai $-\infty$ pada aksi yang melanggar batas sebelum agen memilih aksi \parencite{skowronski2026adaptive}.
+dengan $c_i$ adalah biaya, misalnya keterlambatan blok atau kerugian pihak jujur, dan $d_i$ adalah batas yang diizinkan. Batas ini ditegakkan melalui \textit{action masking}, yaitu memberi nilai $-\infty$ pada aksi yang melanggar batas sebelum agen memilih aksi \parencite{skowronski2026adaptive}.
 
 \subsection{Markov Game untuk Interaksi Penyerang dan Pertahanan}
 \label{sec:markov-game}
@@ -141,28 +460,16 @@ Ketika lebih dari satu agen belajar dalam lingkungan yang sama, MDP diperluas me
   \label{eq:markov-game}
   \eqcaption{Tupel \textit{Markov game} dua pihak}
 \end{equation}
-dengan $A^{d}$ dan $A^{a}$ adalah ruang aksi pertahanan dan penyerang, $R^{d}$ dan $R^{a}$ adalah fungsi \textit{reward} masing-masing, $O^{d}$ dan $O^{a}$ adalah fungsi pengamatan, $\Delta(S)$ adalah distribusi peluang atas \textit{state}, dan $\mathcal{C}$ adalah himpunan batasan. \textit{Reward} penyerang berasal dari keuntungan berlebih atau gangguan finalisasi, sedangkan \textit{reward} pertahanan berasal dari terjaganya \textit{safety} dan \textit{liveness} serta rendahnya profit penyerang. Karena kepentingan keduanya berlawanan, setiap perubahan kebijakan satu agen mengubah lingkungan bagi agen lainnya.
+dengan $A^{d}$ dan $A^{a}$ adalah ruang aksi pertahanan dan penyerang, $R^{d}$ dan $R^{a}$ adalah fungsi \textit{reward} masing-masing, $O^{d}$ dan $O^{a}$ adalah fungsi pengamatan, $\Delta(S)$ adalah distribusi peluang atas \textit{state}, dan $\mathcal{C}$ adalah himpunan batasan. \textit{Reward} penyerang berasal dari keuntungan berlebih atau gangguan finalisasi, sedangkan \textit{reward} pertahanan berasal dari terjaganya \textit{safety} dan \textit{liveness} serta rendahnya profit penyerang, sehingga setiap perubahan kebijakan satu agen mengubah lingkungan bagi agen lainnya.
 
-\textbf{Asumsi.} Formulasi ini bertumpu pada empat asumsi.
-\begin{enumerate}
-  \item Seluruh validator penyerang bertindak sebagai satu koalisi dengan total \textit{stake} di bawah sepertiga. \textcite{hou2021squirrl} menunjukkan bahwa satu agen strategis melawan kelompok jujur merupakan lawan terkuat untuk sumber daya yang sama.
-  \item Validator jujur mengikuti protokol secara tetap, seperti pada model \textcite{laneve2025stochastic}, sehingga sumber adaptasi hanya kedua agen.
-  \item Agen pertahanan berperan sebagai lapisan tata kelola protokol. Ia hanya melihat statistik agregat jaringan dan tidak mengetahui identitas penyerang, sehingga permainan teramati sebagian.
-  \item Sifat Markov didekati dengan memasukkan ringkasan jendela waktu terakhir ke dalam pengamatan, seperti jendela geser pada \textcite{skowronski2026adaptive}.
-\end{enumerate}
+Formulasi ini bertumpu pada empat asumsi. Seluruh validator penyerang bertindak sebagai satu koalisi dengan \textit{stake} di bawah sepertiga, sebab satu agen strategis melawan kelompok jujur merupakan lawan terkuat untuk sumber daya yang sama \parencite{hou2021squirrl}. Validator jujur mengikuti protokol secara tetap seperti pada model \textcite{laneve2025stochastic}, sehingga sumber adaptasi hanya kedua agen. Agen pertahanan berperan sebagai lapisan tata kelola yang hanya melihat statistik agregat dan tidak mengetahui identitas penyerang, sehingga permainan teramati sebagian. Sifat Markov didekati dengan memasukkan ringkasan jendela waktu terakhir ke dalam pengamatan \parencite{skowronski2026adaptive}.
 
-\textbf{Keterbatasan.} Asumsi tersebut membawa tiga keterbatasan.
-\begin{enumerate}
-  \item Satu koalisi tidak mewakili beberapa penyerang independen yang saling bersaing. \textcite{hou2021squirrl} justru menemukan bahwa keuntungan \textit{selfish mining} lenyap ketika tiga atau lebih agen strategis bersaing.
-  \item Permainan ini bukan permainan jumlah nol karena pertahanan juga menanggung biaya berupa \textit{reward} validator jujur yang hilang \parencite{john2025economics}. Akibatnya, titik keseimbangan tidak dijamin tunggal.
-  \item Latensi dimodelkan dengan laju rata-rata, seperti pada \textcite{laneve2025stochastic}, sehingga keterlambatan ekstrem yang jarang terjadi dapat terlewat.
-\end{enumerate}
-Keterbatasan ketiga diperiksa saat validasi simulator (RQ1), sedangkan dua keterbatasan pertama dicatat sebagai batas generalisasi hasil (Subbab~\ref{sec:realisme}).
+Asumsi tersebut membawa tiga keterbatasan. Satu koalisi tidak mewakili beberapa penyerang independen yang saling bersaing, padahal keuntungan \textit{selfish mining} justru lenyap ketika tiga atau lebih agen strategis bersaing \parencite{hou2021squirrl}. Permainan ini juga bukan permainan jumlah nol karena pertahanan menanggung \textit{reward} validator jujur yang hilang \parencite{john2025economics}, sehingga titik keseimbangannya tidak dijamin tunggal. Latensi pun dimodelkan dengan laju rata-rata sehingga keterlambatan ekstrem dapat terlewat. Keterbatasan terakhir diperiksa saat validasi simulator (RQ1), sedangkan dua yang pertama dicatat sebagai batas generalisasi hasil (Subbab~\ref{sec:realisme}).
 
 \subsection{Deep Q-Network dan Variannya}
 \label{sec:dqn}
 
-\textit{Deep Q-Network} (DQN) menaksir nilai $Q(s,a)$, yaitu total \textit{reward} yang diharapkan jika aksi $a$ diambil pada \textit{state} $s$, menggunakan jaringan saraf. DQN memakai \textit{experience replay} dan jaringan target agar pelatihan stabil. \textit{Double} DQN (DDQN) mengurangi taksiran nilai yang berlebihan dengan memisahkan pemilihan aksi dan penilaiannya \parencite{skowronski2026adaptive}:
+\textit{Deep Q-Network} (DQN) menaksir nilai $Q(s,a)$, yaitu total \textit{reward} yang diharapkan jika aksi $a$ diambil pada \textit{state} $s$, menggunakan jaringan saraf, serta memakai \textit{experience replay} dan jaringan target agar pelatihan stabil. \textit{Double} DQN (DDQN) mengurangi taksiran nilai yang berlebihan dengan memisahkan pemilihan aksi dan penilaiannya \parencite{skowronski2026adaptive}:
 \begin{equation}
   y_t = r_t + \gamma\, Q_{\theta^{-}}\!\Big(s_{t+1},\, \argmax_{a'} Q_{\theta}(s_{t+1}, a')\Big)
   \label{eq:ddqn}
@@ -174,17 +481,9 @@ dengan $\theta$ adalah parameter jaringan utama yang memilih aksi dan $\theta^{-
   \label{eq:dueling}
   \eqcaption{Dekomposisi nilai arsitektur \textit{dueling}}
 \end{equation}
-\textit{Prioritized experience replay} (PER) mengambil sampel berdasarkan besar galat prediksi agar pola serangan yang jarang tetap dipelajari. Pada \textcite{skowronski2026adaptive}, gabungan DDQN, \textit{dueling}, dan PER memberi penekanan serangan tertinggi dengan variasi terkecil dibandingkan DQN dasar. Aksi diskret juga lebih cocok untuk konsensus daripada aksi kontinu: DQN diskret menghasilkan keluaran identik di semua \textit{node}, lebih mudah diaudit, dan konvergen 11\% lebih cepat daripada DDPG dengan kinerja setara. Arsitektur \textit{dueling} yang sama juga dipakai \textcite{hou2021squirrl} untuk agen penyerang tunggal, dan konvergen sekitar satu orde lebih cepat daripada \textit{Proximal Policy Optimization} (PPO) pada kasus Bitcoin.
+\textit{Prioritized experience replay} (PER) mengambil sampel berdasarkan besar galat prediksi agar pola serangan yang jarang tetap dipelajari. Pada \textcite{skowronski2026adaptive}, gabungan DDQN, \textit{dueling}, dan PER memberi penekanan serangan tertinggi dengan variasi terkecil dibandingkan DQN dasar. Aksi diskret juga lebih cocok untuk konsensus daripada aksi kontinu, sebab keluarannya identik di semua \textit{node}, lebih mudah diaudit, dan konvergen 11\% lebih cepat daripada DDPG dengan kinerja setara. Arsitektur \textit{dueling} yang sama dipakai untuk agen penyerang tunggal dan konvergen sekitar satu orde lebih cepat daripada \textit{Proximal Policy Optimization} (PPO) pada kasus Bitcoin \parencite{hou2021squirrl}.
 
-\textbf{Asumsi.} Penerapan DDQN mengasumsikan ruang aksi diskret dan ringkas. Asumsi ini terpenuhi karena aksi pertahanan berupa naik, turun, atau tetap pada satu parameter, dan aksi penyerang berupa pilihan diskret di setiap slot.
-
-\textbf{Keterbatasan.} Ada tiga keterbatasan.
-\begin{enumerate}
-  \item Jaminan konvergensi DQN bergantung pada lingkungan yang stasioner. \textcite{hou2021squirrl} mencatat bahwa DDQN dapat gagal ketika terdapat beberapa agen yang sama-sama beradaptasi, sehingga pada pengaturan multi-agen mereka beralih ke PPO.
-  \item Satu jaringan DQN memiliki batas kapasitas. Pada \textcite{wushishi2026coadam}, kinerja pertahanan DQN mulai mendekati batas kapasitasnya di atas 500 perangkat.
-  \item Keunggulan DQN diskret atas \textit{actor-critic} pada \textcite{skowronski2026adaptive} diuji melawan penyerang yang tidak belajar, sehingga keunggulannya pada permainan dua agen belum terbukti.
-\end{enumerate}
-Keterbatasan pertama ditangani dengan kumpulan lawan dan pelatihan bergantian (Subbab~\ref{sec:selfplay} dan~\ref{sec:penentuan}), keterbatasan kedua dengan uji skala, dan keterbatasan ketiga dengan menyiapkan PPO sebagai alternatif.
+Penerapan DDQN mengasumsikan ruang aksi diskret dan ringkas, dan asumsi ini terpenuhi karena aksi pertahanan berupa naik, turun, atau tetap pada satu parameter sedangkan aksi penyerang berupa pilihan diskret di setiap slot. Tiga keterbatasannya perlu diantisipasi. Jaminan konvergensi DQN bergantung pada lingkungan yang stasioner, dan DDQN dapat gagal ketika beberapa agen sama-sama beradaptasi sehingga \textcite{hou2021squirrl} beralih ke PPO. Satu jaringan DQN juga memiliki batas kapasitas, terlihat ketika kinerja pertahanan mulai mendekati batasnya di atas 500 perangkat \parencite{wushishi2026coadam}. Selain itu, keunggulan DQN diskret atas \textit{actor-critic} diuji melawan penyerang yang tidak belajar \parencite{skowronski2026adaptive}. Ketiganya ditangani dengan kumpulan lawan dan pelatihan bergantian (Subbab~\ref{sec:selfplay} dan~\ref{sec:penentuan}), uji skala, serta penyiapan PPO sebagai alternatif.
 
 \subsection{Self-Play dan Kumpulan Lawan}
 \label{sec:selfplay}
@@ -197,9 +496,7 @@ Pada \textit{self-play} atau pelatihan ko-evolusioner, agen pertahanan dilatih m
 \end{equation}
 dengan $\delta_{\pi}$ adalah distribusi yang seluruh peluangnya berada pada kebijakan $\pi$. Dengan cara ini, tingkat mitigasi pertahanan hanya turun 4,9\% dari penyerang acak hingga penyerang yang dilatih khusus melawannya \parencite{wushishi2026coadam}.
 
-\textbf{Asumsi.} Kebijakan penyerang yang tersimpan diasumsikan cukup mewakili ragam strategi penyerang sungguhan. Pada tugas akhir ini, ragam tersebut diperluas dengan dua tujuan penyerang, yaitu mencari keuntungan \parencite{hou2021squirrl} dan mengganggu finalisasi \parencite{laneve2025stochastic}.
-
-\textbf{Keterbatasan.} Kumpulan lawan selalu terbatas, sehingga ukuran keseimbangan hanya relatif terhadap kumpulan, bukan galat keseimbangan Nash yang formal \parencite{wushishi2026coadam}. Studi ablasi yang sama juga menunjukkan bahwa keragaman kumpulan secara tersendiri tidak berpengaruh signifikan ($d = 0{,}00$), meskipun ikut menjaga ketangguhan keseluruhan. Mitigasi keterbatasan ini dijabarkan pada Subbab~\ref{sec:penentuan}.
+Skema tersebut mengasumsikan kebijakan penyerang yang tersimpan cukup mewakili ragam strategi penyerang sungguhan, dan pada tugas akhir ini ragam tersebut diperluas dengan dua tujuan penyerang, yaitu mencari keuntungan \parencite{hou2021squirrl} dan mengganggu finalisasi \parencite{laneve2025stochastic}. Keterbatasannya, kumpulan lawan selalu terbatas sehingga ukuran keseimbangan hanya relatif terhadap kumpulan dan bukan galat keseimbangan Nash yang formal \parencite{wushishi2026coadam}. Mitigasinya dijabarkan pada Subbab~\ref{sec:penentuan}.
 
 \subsection{Metrik Ketangguhan}
 \label{sec:metrik}
@@ -210,32 +507,24 @@ Ketangguhan pertahanan diukur terhadap penyerang terkuat, bukan hanya rata-rata.
   \label{eq:profit}
   \eqcaption{Profit relatif penyerang}
 \end{equation}
-Nilai positif berarti serangan menguntungkan, sedangkan nilai negatif berarti serangan merugikan penyerang. Ukuran kedua adalah \textit{exploitability}, yaitu seberapa jauh penyerang terbaik dalam kumpulan masih dapat meningkatkan hasilnya terhadap pertahanan yang sudah dibekukan \parencite{wushishi2026coadam}:
+Nilai positif berarti serangan menguntungkan dan nilai negatif berarti sebaliknya. Ukuran kedua adalah \textit{exploitability}, yaitu seberapa jauh penyerang terbaik dalam kumpulan masih dapat meningkatkan hasilnya terhadap pertahanan beku \parencite{wushishi2026coadam}:
 \begin{equation}
   \varepsilon_{\mathrm{exploit}} = \max_{\pi^{a} \in \Pi^{a}} V^{\pi^{a}}\!\big(\pi^{d}_{*}\big) - V^{\pi^{a}_{\mathrm{ko}}}\!\big(\pi^{d}_{*}\big)
   \label{eq:exploit}
   \eqcaption{\textit{Exploitability}}
 \end{equation}
-dengan $\pi^{d}_{*}$ adalah kebijakan pertahanan yang dibekukan, $\Pi^{a}$ adalah kumpulan kebijakan penyerang, dan $V^{\pi^{a}_{\mathrm{ko}}}$ adalah nilai penyerang ko-evolusioner. Semakin kecil nilainya, semakin dekat pasangan kebijakan dengan titik keseimbangan. \textcite{wushishi2026coadam} melaporkan $\varepsilon_{\mathrm{exploit}} = 2{,}4523$ atau 4,43\% setelah dinormalisasi, dan menegaskan bahwa nilai ini merupakan indikator empiris, bukan galat keseimbangan yang ketat.
+dengan $\pi^{d}_{*}$ adalah kebijakan pertahanan yang dibekukan, $\Pi^{a}$ adalah kumpulan kebijakan penyerang, dan $V^{\pi^{a}_{\mathrm{ko}}}$ adalah nilai penyerang ko-evolusioner. Semakin kecil nilainya, semakin dekat pasangan kebijakan dengan titik keseimbangan. \textcite{wushishi2026coadam} melaporkan $\varepsilon_{\mathrm{exploit}} = 2{,}4523$ atau 4,43\% setelah dinormalisasi, dan menegaskan bahwa nilai tersebut merupakan indikator empiris dan bukan galat keseimbangan yang ketat.
 
 \subsection{Rancangan Awal Ruang State, Action, dan Reward}
 \label{sec:ruang-agen}
 
-Tabel~\ref{tab:ruang-agen} menyajikan rancangan awal ruang agen. Penyerang mengadaptasi representasi \textit{state} ringkas \textcite{hou2021squirrl}, sedangkan pertahanan memakai ringkasan statistik jendela geser \parencite{skowronski2026adaptive}. Agen penyerang mengambil keputusan setiap slot karena serangan bergantung pada waktu pelepasan blok dan suara. Agen pertahanan mengambil keputusan setiap \textit{epoch} karena parameter pada Subbab~\ref{sec:batas-parameter} bekerja pada skala \textit{epoch}. Fungsi \textit{reward} agen pertahanan dirancang sebagai berikut:
+Tabel~\ref{tab:ruang-agen} menyajikan rancangan awal ruang agen. Penyerang mengadaptasi representasi \textit{state} ringkas \textcite{hou2021squirrl} dan mengambil keputusan setiap slot karena serangan bergantung pada waktu pelepasan blok dan suara. Pertahanan memakai ringkasan statistik jendela geser \parencite{skowronski2026adaptive} dan mengambil keputusan setiap \textit{epoch} karena parameter pada Subbab~\ref{sec:batas-parameter} bekerja pada skala \textit{epoch}. Fungsi \textit{reward} agen pertahanan dirancang sebagai berikut:
 \begin{equation}
   R^{d}_t = - w_1\,\mathrm{Profit}_t - w_2\,\mathrm{Live}_t - w_3\,\mathrm{Safe}_t - w_4\,\mathrm{Cost}_t - w_5 \sum_{j} \left|\phi_{j,t} - \phi_{j,t-1}\right|
   \label{eq:reward-def}
   \eqcaption{\textit{Reward} agen pertahanan}
 \end{equation}
-dengan keterangan sebagai berikut.
-\begin{itemize}
-  \item $\mathrm{Profit}_t$ adalah profit relatif penyerang pada \textit{epoch} $t$ (Persamaan~\eqref{eq:profit}).
-  \item $\mathrm{Live}_t$ adalah jumlah \textit{epoch} keterlambatan finalisasi di atas toleransi tiga \textit{epoch}. Toleransi ini dipilih karena dalam kondisi normal finalisasi hampir selalu terjadi dalam 96 slot atau tiga \textit{epoch} \parencite{laneve2025stochastic}.
-  \item $\mathrm{Safe}_t$ bernilai 1 jika dua \textit{checkpoint} yang saling bertentangan sama-sama final, dan 0 jika tidak.
-  \item $\mathrm{Cost}_t$ adalah penurunan relatif \textit{reward} bersih validator jujur dibandingkan parameter bawaan (Persamaan~\eqref{eq:biaya} pada Bab~\ref{chap:analisis}).
-  \item $\phi_{j,t}$ adalah nilai parameter ke-$j$ pada \textit{epoch} $t$, dan $w_1,\ldots,w_5$ adalah bobot setiap komponen.
-\end{itemize}
-Struktur ini mengikuti \textcite{skowronski2026adaptive} yang menggabungkan profit penyerang, gangguan \textit{liveness}, biaya perubahan parameter, dan biaya bagi pihak jujur, tanpa memerlukan label serangan. Bobot $w_3$ ditetapkan paling besar karena pelanggaran \textit{safety} tidak dapat dipulihkan, dan suku $w_5$ mencegah agen mengubah parameter terlalu sering. Nilai bobot dipilih melalui pencarian grid dan uji sensitivitas \parencite{skowronski2026adaptive,wushishi2026coadam}.
+dengan $\mathrm{Profit}_t$ adalah profit relatif penyerang pada \textit{epoch} $t$ (Persamaan~\eqref{eq:profit}), $\mathrm{Live}_t$ adalah jumlah \textit{epoch} keterlambatan finalisasi di atas toleransi tiga \textit{epoch}, $\mathrm{Safe}_t$ bernilai 1 jika dua \textit{checkpoint} yang bertentangan sama-sama final dan 0 jika tidak, $\mathrm{Cost}_t$ adalah penurunan relatif \textit{reward} bersih validator jujur dibandingkan parameter bawaan (Persamaan~\eqref{eq:biaya} pada Bab~\ref{chap:analisis}), $\phi_{j,t}$ adalah nilai parameter ke-$j$ pada \textit{epoch} $t$, dan $w_1$ sampai $w_5$ adalah bobotnya. Toleransi tiga \textit{epoch} dipilih karena dalam kondisi normal finalisasi hampir selalu terjadi dalam 96 slot \parencite{laneve2025stochastic}. Struktur ini mengikuti \textcite{skowronski2026adaptive} yang menggabungkan profit penyerang, gangguan \textit{liveness}, biaya perubahan parameter, dan biaya pihak jujur tanpa memerlukan label serangan. Bobot $w_3$ ditetapkan paling besar karena pelanggaran \textit{safety} tidak dapat dipulihkan, sedangkan suku $w_5$ mencegah agen mengubah parameter terlalu sering, dan nilai bobotnya dipilih melalui pencarian grid serta uji sensitivitas \parencite{skowronski2026adaptive,wushishi2026coadam}.
 
 \begin{table}[t]
   \centering
@@ -254,6 +543,8 @@ Struktur ini mengikuti \textcite{skowronski2026adaptive} yang menggabungkan prof
 
 \subsection{Batas Perubahan Parameter Konsensus}
 \label{sec:batas-parameter}
+
+Penyetelan otonom membawa risiko tata kelolanya sendiri, yaitu beban komputasi, sentralisasi, kerentanan adversarial, dan sifat kotak hitam yang sulit diaudit \parencite{rizal2025enhancing}, ditambah kecenderungan berosilasi jika tidak dibatasi \parencite{bhore2026bayesian}. Risiko tersebut tidak berhenti pada validator perorangan, sebab sebagian besar \textit{stake} Ethereum dikelola segelintir \textit{staking pool} melalui operator \textit{node}, misalnya satu \textit{pool} besar membagi \textit{stake}-nya kepada 35 operator \parencite{john2025economics}. Karena itu \textcite{skowronski2026adaptive} mengusulkan agar usulan parameter dijalankan dulu dalam mode bayangan selama 1.008 blok, ditinjau komunitas, dibatasi satu perubahan per 2.016 blok, dan dapat dibatalkan darurat. Rancangan berikut mengikuti semangat yang sama, yaitu perubahan diskret yang berlaku seragam bagi seluruh validator dan tercatat pemicunya setiap \textit{epoch}.
 
 Agar kebijakan pertahanan tidak melanggar spesifikasi dasar protokol, parameter dibagi menjadi dua kelompok. Kelompok pertama adalah invarian yang dikunci, yaitu ambang dua pertiga pada Persamaan~\eqref{eq:justified}, durasi slot 12 detik, panjang \textit{epoch} 32 slot, \textit{stake} minimal 32 ETH, dan aturan pemilihan rantai termasuk \textit{proposer boost}. Ambang dua pertiga dikunci karena menurunkannya langsung melemahkan jaminan \textit{accountable safety} \parencite{buterin2020combining}. Kelompok kedua adalah empat parameter yang boleh disetel pada Tabel~\ref{tab:parameter}.
 
@@ -281,29 +572,16 @@ Setiap keputusan agen pertahanan juga harus memenuhi batasan berikut:
   \label{eq:batasan}
   \eqcaption{Batasan perubahan parameter}
 \end{equation}
-dengan $\phi^{\min}_{j}$ dan $\phi^{\max}_{j}$ adalah batas rentang, $\Delta_j$ adalah langkah maksimum per keputusan, $\mathbb{1}[\cdot]$ bernilai 1 jika kondisinya benar, dan $\delta^{\max}_{j}$ adalah perubahan kumulatif maksimum dalam jendela $H$ \textit{epoch}. Dasar setiap batasan adalah sebagai berikut.
-\begin{itemize}
-  \item Langkah 5\% dipilih karena langkah 1\% membuat parameter berganti terlalu sering, sedangkan langkah 10--15\% membuat kinerja tidak stabil \parencite{skowronski2026adaptive}.
-  \item Hanya satu parameter yang boleh berubah per keputusan karena mengubah beberapa parameter sekaligus memperlambat pelatihan (347 ribu berbanding 197 ribu langkah) tanpa menaikkan kinerja dan menyulitkan penelusuran penyebab kegagalan \parencite{skowronski2026adaptive}.
-  \item Batas perubahan kumulatif mencegah agen menggeser parameter sedikit demi sedikit hingga jauh dari nilai aman. Kebutuhan ini juga diperkuat temuan \textcite{bhore2026bayesian}: tanpa histeresis, pengendali adaptif berpindah 699 kali dalam 1.000 langkah, sehingga diperlukan waktu tinggal minimum 10 langkah agar tidak berosilasi.
-\end{itemize}
-Seluruh batasan ditegakkan dengan \textit{action masking}. \textcite{skowronski2026adaptive} melaporkan nol pelanggaran batas dengan cara ini, dan \textcite{wushishi2026coadam} memakai mekanisme serupa untuk batas anggaran pertahanan. Batas atas $\lambda_{inc}$ ditetapkan 32 slot karena suara di luar batas tersebut memang tidak diterima pada model acuan \parencite{laneve2025stochastic}. Rentang lainnya merupakan rancangan awal penulis yang dikalibrasi pada tahap implementasi agar perilaku normal simulator tetap sesuai data \textit{on-chain} \parencite{yan2025data}.
+dengan $\phi^{\min}_{j}$ dan $\phi^{\max}_{j}$ adalah batas rentang, $\Delta_j$ adalah langkah maksimum per keputusan, $\mathbb{1}[\cdot]$ bernilai 1 jika kondisinya benar, dan $\delta^{\max}_{j}$ adalah perubahan kumulatif maksimum dalam jendela $H$ \textit{epoch}. Langkah 5\% dipilih karena langkah 1\% membuat parameter berganti terlalu sering sedangkan langkah 10 sampai 15\% membuat kinerja tidak stabil, dan hanya satu parameter yang boleh berubah per keputusan karena mengubah beberapa parameter sekaligus memperlambat pelatihan (347 ribu berbanding 197 ribu langkah) tanpa menaikkan kinerja \parencite{skowronski2026adaptive}. Batas perubahan kumulatif mencegah agen menggeser parameter sedikit demi sedikit hingga jauh dari nilai aman, dan kebutuhannya diperkuat temuan bahwa tanpa histeresis pengendali adaptif berpindah 699 kali dalam 1.000 langkah \parencite{bhore2026bayesian}.
 
-\section{Penerapan AI, Optimasi Bayesian, dan Tata Kelola pada Konsensus}
-\label{sec:ai-tatakelola}
-
-\textcite{rizal2025enhancing} menyaring lebih dari 500 publikasi terbitan 2010 sampai 2023 menjadi 120 publikasi dan memetakan tiga fungsi AI pada konsensus, yaitu prediksi, deteksi anomali dan serangan, serta konsensus adaptif. Contoh konsensus adaptif adalah protokol Sabine yang mengatur jumlah validator PBFT dengan model regresi dan menekan selisih antara target dan capaian \textit{throughput} menjadi 7,79\%, jauh di bawah 39,5\% pada rantai konvensional. Melengkapi arah tersebut, ADACON mengombinasikan detektor ancaman Bayesian, pemantau keadaan jaringan, dan pengadaptasi konsensus yang berpindah di antara PoW, PoS, PBFT, PoA, dan DPoS. Pada simulasi 1.000 \textit{node} dengan enam jenis serangan, kerangka ini merespons dengan latensi 29,7 ms \parencite{bhore2026bayesian}.
-
-Integrasi mekanisme adaptif juga membawa risiko tata kelola. \textcite{rizal2025enhancing} mencatat risiko beban komputasi, sentralisasi, kerentanan adversarial, dan sifat kotak hitam yang sulit diaudit. \textcite{bhore2026bayesian} menunjukkan bahwa adaptasi tanpa pembatas mudah berosilasi, dan bahwa penyerang dapat memanipulasi metrik jaringan secara bertahap agar tetap di bawah ambang deteksi. Dari sisi ekonomi, sebagian besar \textit{stake} Ethereum dikelola segelintir \textit{staking pool} melalui operator \textit{node}, misalnya satu \textit{pool} besar membagi \textit{stake}-nya kepada 35 operator \parencite{john2025economics}. Perubahan aturan insentif karena itu tidak hanya berdampak pada validator perorangan, tetapi juga pada operator yang mengelola banyak validator sekaligus. Untuk menjaga auditabilitas, \textcite{skowronski2026adaptive} mengusulkan model tata kelola ketika usulan parameter dari agen dijalankan dulu dalam mode bayangan selama 1.008 blok, ditinjau komunitas, dibatasi paling banyak satu perubahan per 2.016 blok, dan dapat dibatalkan darurat. Risiko sentralisasi dan kotak hitam inilah yang menjadi alasan rancangan pada Subbab~\ref{sec:batas-parameter} hanya mengizinkan perubahan diskret yang berlaku seragam bagi seluruh validator dan tercatat pemicunya setiap \textit{epoch}.
+Seluruh batasan ditegakkan dengan \textit{action masking}, yang pada \textcite{skowronski2026adaptive} menghasilkan nol pelanggaran batas. Batas atas $\lambda_{inc}$ ditetapkan 32 slot karena suara di luar batas tersebut memang tidak diterima pada model acuan \parencite{laneve2025stochastic}, sedangkan rentang lainnya adalah rancangan awal penulis yang dikalibrasi saat implementasi agar perilaku normal simulator tetap sesuai data \textit{on-chain} \parencite{yan2025data}.
 
 \section{Pertahanan Adaptif Berbasis Reinforcement Learning}
 \label{sec:pertahanan-rl}
 
-\textcite{skowronski2026adaptive} meneliti \textit{wave attack} pada PoW, yaitu serangan ketika penambang mengatur naik turunnya partisipasi untuk mengeksploitasi algoritma penyesuaian kesulitan. Pertahanan statis awalnya membuat serangan merugi ($-95\%$ pada hari ke-0 sampai ke-5). Penyerang kemudian menguji ambang secara bertahap, menemukan amplitudo 0,75 yang lolos deteksi, dan kembali untung hingga $+122\%$ pada akhir 30 hari. Penulis lalu menambahkan agen DDQN yang menyetel ambang deteksi dan masa jeda dalam kerangka CMDP dengan \textit{action masking}. Dalam 30 kali uji, profit penyerang tetap negatif ($-42 \pm 13\%$), dibandingkan $+65 \pm 22\%$ pada pertahanan statis, dengan tingkat salah tuduh terhadap penambang jujur 3,8\%. Pengendali adaptif yang tidak berbasis DRL, yaitu \textit{Thompson sampling}, PID, EWMA, dan \textit{contextual bandit}, tetap membiarkan profit penyerang positif antara $+58\%$ dan $+92\%$ ketika diuji melawan penyerang adaptif yang sama.
+\textcite{skowronski2026adaptive} meneliti \textit{wave attack} pada PoW, yaitu serangan ketika penambang mengatur naik turunnya partisipasi untuk mengeksploitasi algoritma penyesuaian kesulitan. Pertahanan statis awalnya membuat serangan merugi hingga $-95\%$, tetapi penyerang menguji ambang secara bertahap, menemukan amplitudo 0,75 yang lolos deteksi, dan kembali untung hingga $+122\%$ pada akhir 30 hari. Penulis lalu menambahkan agen DDQN yang menyetel ambang deteksi dan masa jeda dalam kerangka CMDP dengan \textit{action masking}. Dalam 30 kali uji, profit penyerang tetap negatif ($-42 \pm 13\%$) dibandingkan $+65 \pm 22\%$ pada pertahanan statis, dengan salah tuduh terhadap penambang jujur 3,8\%. Pengendali adaptif nonDRL, yaitu \textit{Thompson sampling}, PID, EWMA, dan \textit{contextual bandit}, tetap membiarkan profit penyerang positif antara $+58\%$ dan $+92\%$ pada penyerang adaptif yang sama.
 
-\textcite{wushishi2026coadam} melatih agen pertahanan DQN secara ko-evolusioner melawan agen penyerang \textit{Q-learning} tabel dan kumpulan penyerang historis pada IIoT. Ketika seluruh metode diuji melawan penyerang adaptif yang sama, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, sedangkan pertahanan statis 0,693, heuristik 0,712, dan DQN yang dilatih tanpa lawan ko-evolusioner 0,681. Pertahanan tanpa ko-evolusi bahkan tampak lebih baik pada pengujian standar (0,8236), tetapi angka itu semu karena belum pernah diuji melawan penyerang yang ikut berkembang.
-
-Kedua studi saling melengkapi. \textcite{skowronski2026adaptive} memberikan mekanisme pembatasan parameter yang aman dengan CMDP dan \textit{action masking}, \textcite{hou2021squirrl} memberikan formulasi DRL untuk mengeksploitasi insentif konsensus, dan \textcite{wushishi2026coadam} memberikan skema pelatihan ko-evolusioner dua sisi beserta cara mengukur \textit{exploitability}.
+\textcite{wushishi2026coadam} melatih agen pertahanan DQN secara ko-evolusioner melawan agen penyerang \textit{Q-learning} tabel dan kumpulan penyerang historis pada IIoT. Ketika seluruh metode diuji melawan penyerang adaptif yang sama, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, sedangkan pertahanan statis 0,693, heuristik 0,712, dan DQN tanpa lawan ko-evolusioner 0,681. Pertahanan tanpa ko-evolusi bahkan tampak lebih baik pada pengujian standar (0,8236), tetapi angka itu semu karena belum pernah diuji melawan penyerang yang ikut berkembang. Ketiga studi saling melengkapi: \textcite{skowronski2026adaptive} memberi mekanisme pembatasan parameter yang aman, \textcite{hou2021squirrl} memberi formulasi DRL untuk mengeksploitasi insentif, dan \textcite{wushishi2026coadam} memberi skema pelatihan dua sisi beserta cara mengukur \textit{exploitability}.
 
 \section{Penelitian Terkait dan Posisi Tugas Akhir}
 \label{sec:terkait}
@@ -311,11 +589,7 @@ Kedua studi saling melengkapi. \textcite{skowronski2026adaptive} memberikan meka
 \subsection{Studi Primer Terdekat}
 \label{sec:studi-terdekat}
 
-Dalam cakupan sembilan dokumen acuan, dua studi paling dekat dengan tugas akhir ini adalah \textcite{skowronski2026adaptive} dan \textcite{hou2021squirrl}. \textcite{skowronski2026adaptive} memenuhi tiga unsur penting, yaitu domain \textit{blockchain}, agen DRL yang mengubah parameter pertahanan, dan penyerang yang beradaptasi. Namun, terdapat empat perbedaan mendasar: (1) penyerangnya mengikuti aturan, bukan belajar berbasis DRL; (2) parameter yang disetel adalah ambang deteksi dan masa jeda, bukan parameter insentif dan finalitas PoS; (3) domainnya PoW, bukan Gasper; serta (4) estimasi salah tuduhnya memerlukan penambang jujur bayangan yang identitasnya diketahui. \textcite{skowronski2026adaptive} sendiri menempatkan pelatihan \textit{self-play} berbasis MARL dan perluasan ke PoS sebagai pekerjaan lanjutan.
-
-\textcite{hou2021squirrl} memodelkan protokol \textit{blockchain}, termasuk Casper FFG, sebagai MDP dan POMG, lalu melatih agen penyerang untuk menemukan eksploitasi insentif secara otomatis. Perbedaannya, DRL dipakai murni di sisi penyerang untuk mengevaluasi protokol statis, tanpa agen pertahanan yang ikut belajar menyetel parameter insentif.
-
-\textcite{skowronski2026adaptive} juga merujuk karya di luar sembilan dokumen ini, termasuk MRL-PoS yang merancang algoritma konsensus PoS baru berbasis MARL. Sejauh dilaporkan, karya tersebut merancang mekanisme konsensus baru, bukan menyetel parameter insentif Gasper dalam batas invarian protokol. Karena itu, kebaruan tugas akhir ini tidak diklaim sebagai MARL pertama untuk PoS, melainkan dibatasi pada kombinasi spesifik pada Subbab~\ref{sec:celah}.
+Dalam cakupan sembilan dokumen acuan, dua studi paling dekat dengan tugas akhir ini adalah \textcite{skowronski2026adaptive} dan \textcite{hou2021squirrl}. \textcite{skowronski2026adaptive} memenuhi tiga unsur penting, yaitu domain \textit{blockchain}, agen DRL yang mengubah parameter pertahanan, dan penyerang yang beradaptasi. Perbedaannya tetap mendasar, sebab penyerangnya mengikuti aturan dan tidak belajar berbasis DRL, parameter yang disetel adalah ambang deteksi dan masa jeda, domainnya PoW, dan estimasi salah tuduhnya memerlukan penambang jujur bayangan yang identitasnya diketahui. Penulisnya sendiri menempatkan pelatihan \textit{self-play} berbasis MARL dan perluasan ke PoS sebagai pekerjaan lanjutan. Sementara itu, \textcite{hou2021squirrl} memodelkan protokol \textit{blockchain} termasuk Casper FFG sebagai MDP dan POMG lalu melatih agen penyerang untuk menemukan eksploitasi insentif, tetapi DRL dipakai murni di sisi penyerang untuk mengevaluasi protokol statis tanpa pertahanan yang ikut belajar. \textcite{skowronski2026adaptive} juga merujuk karya di luar sembilan dokumen ini, termasuk MRL-PoS yang merancang algoritma konsensus PoS baru berbasis MARL. Karya tersebut merancang mekanisme konsensus baru dan bukan menyetel parameter insentif Gasper dalam batas invarian protokol. Karena itu kebaruan tugas akhir ini tidak diklaim sebagai MARL pertama untuk PoS, melainkan dibatasi pada kombinasi spesifik pada Subbab~\ref{sec:celah}.
 
 \subsection{Perbandingan Penelitian Terkait}
 \label{sec:perbandingan-terkait}
@@ -343,11 +617,6 @@ Tabel~\ref{tab:perbandingan} merangkum perbandingan sembilan dokumen acuan berda
 \subsection{Celah Penelitian dalam Cakupan Penelusuran}
 \label{sec:celah}
 
-Berdasarkan Tabel~\ref{tab:perbandingan}, dalam batas cakupan sembilan dokumen acuan, teridentifikasi tiga celah berikut.
-\begin{enumerate}
-  \item \textbf{Penyerang yang belajar belum diuji secara ko-evolusioner pada Gasper.} Analisis formal Gasper memakai penyerang terskenario \parencite{laneve2025stochastic}, studi DRL pada Casper FFG hanya menguji aturan statis \parencite{hou2021squirrl}, dan pertahanan DRL pada \textit{blockchain} menghadapi penyerang berbasis aturan \parencite{skowronski2026adaptive}.
-  \item \textbf{Pertahanan adaptif belum menyentuh parameter insentif dan finalitas Gasper.} Pertahanan RL yang ditemukan menyetel ambang deteksi \parencite{skowronski2026adaptive} atau profil pertahanan jaringan \parencite{wushishi2026coadam}, sedangkan konsensus adaptif Bayesian berpindah mekanisme tanpa menargetkan manipulasi insentif \parencite{bhore2026bayesian}.
-  \item \textbf{Pelatihan dua sisi belum diterapkan pada justifikasi dan finalisasi Gasper sambil mengukur biaya pihak jujur.} Pelatihan ko-evolusioner terbukti tangguh pada IIoT \parencite{wushishi2026coadam} dan perluasannya ke PoS diusulkan sebagai pekerjaan lanjutan \parencite{skowronski2026adaptive}, tetapi belum ada yang melatih kedua agen pada aturan finalisasi Gasper sambil mengukur biaya bagi validator jujur dan operator \parencite{john2025economics}.
-\end{enumerate}
+Berdasarkan Tabel~\ref{tab:perbandingan}, dalam cakupan sembilan dokumen acuan teridentifikasi tiga celah. Pertama, penyerang yang belajar belum diuji secara ko-evolusioner pada Gasper, sebab analisis formalnya memakai penyerang terskenario \parencite{laneve2025stochastic}, studi DRL pada Casper FFG hanya menguji aturan statis \parencite{hou2021squirrl}, dan pertahanan DRL pada \textit{blockchain} menghadapi penyerang berbasis aturan \parencite{skowronski2026adaptive}. Kedua, pertahanan adaptif belum menyentuh parameter insentif dan finalitas Gasper, sebab pertahanan RL yang ada menyetel ambang deteksi \parencite{skowronski2026adaptive} atau profil pertahanan jaringan \parencite{wushishi2026coadam}, sedangkan konsensus adaptif Bayesian berpindah mekanisme tanpa menargetkan manipulasi insentif \parencite{bhore2026bayesian}. Ketiga, pelatihan dua sisi belum diterapkan pada aturan finalisasi Gasper sambil mengukur biaya pihak jujur, sebab skema tersebut baru terbukti pada IIoT \parencite{wushishi2026coadam} dan perluasannya ke PoS masih berupa usulan \parencite{skowronski2026adaptive}.
 
-Klaim tersebut memiliki dua batasan. Pertama, klaim ini berarti belum ditemukan dalam cakupan sembilan dokumen, bukan belum pernah diteliti di seluruh literatur. Kedua, bidang ini berkembang cepat sehingga penelusuran akan diperbarui sebelum laporan akhir disusun. Dengan batasan tersebut, tugas akhir ini mengisi ketiga celah melalui arena berbasis simulator Gasper yang terkalibrasi data \textit{on-chain} \parencite{yan2025data}. Celah pertama dijawab melalui RQ3, celah kedua melalui RQ1, dan celah ketiga melalui RQ2. Kebutuhan dan pemilihan solusinya dianalisis pada Bab~\ref{chap:analisis}.
+Klaim ini berarti belum ditemukan dalam cakupan sembilan dokumen, bukan belum pernah diteliti di seluruh literatur, dan karena bidangnya berkembang cepat penelusuran akan diperbarui sebelum laporan akhir disusun. Dengan batasan tersebut, tugas akhir ini mengisi ketiga celah melalui arena berbasis simulator Gasper yang terkalibrasi data \textit{on-chain} \parencite{yan2025data}. Celah pertama dijawab melalui RQ3, celah kedua melalui RQ1, dan celah ketiga melalui RQ2. Kebutuhan dan pemilihan solusinya dianalisis pada Bab~\ref{chap:analisis}.
