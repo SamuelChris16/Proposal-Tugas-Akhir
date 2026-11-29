@@ -14,13 +14,13 @@ Implementasi direncanakan selama 16 minggu dengan tahapan pada Tabel~\ref{tab:ja
   \begin{tabularx}{\textwidth}{|L{3.3cm}|Y|L{1.6cm}|}
     \hline
     \textbf{Tahap} & \textbf{Kegiatan} & \textbf{Minggu} \\ \hline
-    1. Perancangan rinci & Diagram C4 dan UML, spesifikasi agen, penguncian versi spesifikasi (VF-00) & 1--2 \\ \hline
-    2. Simulator & Modul validator, jaringan, suara, proposer, insentif, dan biaya; uji unit VF-01 sampai VF-04 & 2--5 \\ \hline
-    3. Verifikasi dan kalibrasi & Reproduksi model acuan (VF-05), data \textit{on-chain}, uji KS (G1), pengukuran perangkat (G0) & 5--6 \\ \hline
-    4. Pembanding & Statis bawaan, statis terbaik (pencarian grid), heuristik adaptif, RL tunggal & 7 \\ \hline
-    5. Ko-evolusi & Pelatihan dua agen, penyetelan bobot \textit{reward}, pemeriksaan konvergensi (G2) & 8--10 \\ \hline
-    6. Eksperimen & Penyerang \textit{best-response}, ablasi, kurva Pareto, sensitivitas, dan uji skala & 11--13 \\ \hline
-    7. Penulisan & Uji hipotesis, analisis strategi, dan laporan & 13--16 \\ \hline
+    Perancangan rinci & Diagram C4 dan UML, spesifikasi agen, penguncian versi spesifikasi (VF-00) & 1--2 \\ \hline
+    Simulator & Modul validator, jaringan, suara, proposer, insentif, dan biaya; uji unit VF-01 sampai VF-04 & 2--5 \\ \hline
+    Verifikasi dan kalibrasi & Reproduksi model acuan (VF-05), data \textit{on-chain}, uji KS (G1), pengukuran perangkat (G0) & 5--6 \\ \hline
+    Pembanding & Statis bawaan, statis terbaik (pencarian grid), heuristik adaptif, RL tunggal & 7 \\ \hline
+    Ko-evolusi & Pelatihan dua agen, penyetelan bobot \textit{reward}, pemeriksaan konvergensi (G2) & 8--10 \\ \hline
+    Eksperimen & Penyerang \textit{best-response}, ablasi, kurva Pareto, sensitivitas, dan uji skala & 11--13 \\ \hline
+    GBUPenulisan & Uji hipotesis, analisis strategi, dan laporan & 13--16 \\ \hline
   \end{tabularx}
 \end{table}
 
@@ -59,7 +59,7 @@ MARL ko-evolusioner dibandingkan dengan empat pertahanan pada Tabel~\ref{tab:pem
 \subsection{Prosedur Statistik}
 \label{sec:statistik}
 
-Ada dua sumber variasi, yaitu \textit{seed} pelatihan pertahanan (10) dan \textit{seed} evaluasi (30 episode). Satuan inferensi utamanya adalah \textit{seed} pelatihan. Untuk setiap \textit{seed}, kinerja dirata-ratakan atas 30 episode, lalu perbedaan antarpertahanan diuji dengan uji Wilcoxon bertanda satu sisi atas 10 pasang. Selang kepercayaan 95\% diperoleh dengan \textit{bootstrap} hierarkis, yaitu \textit{seed} pelatihan diambil ulang lebih dulu, lalu episode di dalamnya. Ke-24 uji pada Persamaan~\eqref{eq:hipotesis} dikoreksi dengan prosedur Holm, dan besar efeknya dilaporkan dengan Cohen's $d$. Biaya validator jujur (KB4) dinilai dari batas atas selang kepercayaannya terhadap ambang.
+Ada dua sumber variasi, yaitu \textit{seed} pelatihan pertahanan (10) dan \textit{seed} evaluasi (30 episode). Satuan inferensi utamanya adalah \textit{seed} pelatihan. Untuk setiap \textit{seed}, kinerja dirata-ratakan atas 30 episode, lalu perbedaan antarpertahanan diuji dengan uji peringkat bertanda satu sisi atas 10 pasang, yang tidak mengasumsikan sebaran normal. Selang kepercayaan 95\% diperoleh dengan pengambilan ulang sampel (\textit{resampling}) hierarkis, yaitu \textit{seed} pelatihan diambil ulang lebih dulu, lalu episode di dalamnya. Ke-24 uji pada Persamaan~\eqref{eq:hipotesis} dikoreksi untuk pengujian berganda dengan prosedur bertahap, dan besar efeknya dilaporkan sebagai ukuran efek terstandar. Biaya validator jujur (KB4) dinilai dari batas atas selang kepercayaannya terhadap ambang.
 
 Perbandingan keamanan dilakukan pada biaya validator jujur yang setara. Setiap pertahanan dipetakan ke kurva Pareto profit penyerang terhadap biaya, lalu dibandingkan pada tingkat biaya yang sama. Tanpa langkah ini, suatu pertahanan dapat tampak ``menang'' hanya dengan menaikkan penalti setinggi mungkin dan membebankan kerugiannya kepada validator jujur.
 

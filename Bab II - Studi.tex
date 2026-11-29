@@ -4,7 +4,7 @@
 \section{Metode Penelusuran}
 \label{sec:penelusuran}
 
-Penelusuran dilakukan di Scopus dengan kueri \texttt{TITLE-ABS-KEY(("proof of stake" OR blockchain OR consensus) AND "reinforcement learning" AND (attack OR defense OR security OR "selfish mining"))}. Hasilnya disaring menjadi tujuh artikel jurnal Q1 terbitan 2025 atau sesudahnya, lalu dilengkapi dua rujukan fondasional, yaitu spesifikasi Gasper \parencite{buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Sembilan dokumen acuan ini masih tergolong sempit, sehingga penelusuran akan diperluas dengan kueri serangan PoS tanpa syarat RL, kueri metode MARL berbasis populasi, dan kueri desain insentif PoS. Protokol perluasannya dicantumkan pada Lampiran~\ref{lamp:penelusuran}.
+Penelusuran dilakukan di Scopus dengan kueri \texttt{TITLE-ABS-KEY(("proof of stake" OR blockchain OR consensus) AND "reinforcement learning" AND (attack OR defense OR security OR "selfish mining"))}. Seluruh hasilnya di-\textit{filter} menjadi tujuh artikel jurnal Q1 terbitan minimal 2025, lalu dilengkapi dua rujukan fondasional, yaitu spesifikasi Gasper \parencite{buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Sembilan dokumen acuan ini masih tergolong sempit, sehingga penelusuran akan diperluas dengan kueri serangan PoS tanpa syarat RL, kueri metode MARL berbasis populasi, dan kueri desain insentif PoS. Protokol perluasannya dicantumkan pada Lampiran~\ref{lamp:penelusuran}.
 
 \section{Konsensus Proof-of-Stake Gasper}
 \label{sec:gasper}
@@ -17,7 +17,12 @@ Gasper memadukan dua aturan \parencite{buterin2020combining,laneve2025stochastic
 \end{equation}
 dengan $V_c$ adalah validator yang memilih $c$ dan $V$ adalah seluruh validator aktif. Artinya, \textit{checkpoint} baru dianggap sah jika pendukungnya memegang minimal dua pertiga total \textit{stake}.
 
-\textcite{buterin2020combining} membuktikan tiga sifat Gasper. \textit{Accountable safety} menjamin dua \textit{checkpoint} yang bertentangan tidak dapat sama-sama final kecuali validator pemegang sepertiga \textit{stake} melanggar aturan dan dapat dihukum. \textit{Plausible liveness} menjamin selalu ada kemungkinan finalisasi berlanjut, sedangkan \textit{probabilistic liveness} menyatakan bahwa finalisasi terjadi dengan peluang tinggi pada jaringan yang wajar. Sifat ketiga inilah yang dapat diganggu penyerang minoritas, sebab pada latensi 12,6 detik peluang justifikasi dalam 64 slot hanya 0,552 \parencite{laneve2025stochastic}.
+\textcite{buterin2020combining} membuktikan tiga sifat Gasper, sebagai berikut:
+\begin{enumerate}
+  \item \textit{Accountable safety} \\Dua \textit{checkpoint} yang bertentangan tidak dapat sama-sama final kecuali validator pemegang sepertiga \textit{stake} melanggar aturan dan dapat dihukum.
+  \item \textit{Plausible liveness} \\Selalu ada kemungkinan finalisasi berlanjut.
+  \item \textit{Probabilistic liveness} \\Finalisasi terjadi dengan peluang tinggi pada jaringan yang wajar.
+\end{enumerate}
 
 Insentif validator dibangun dari \textit{reward} dasar berikut \parencite{laneve2025stochastic}:
 \begin{equation}
@@ -30,7 +35,7 @@ Artinya, \textit{reward} sebanding dengan \textit{stake} validator dan berbandin
 \section{Serangan Strategis dan Mitigasinya}
 \label{sec:serangan}
 
-Serangan terhadap Gasper umumnya memanipulasi waktu pelepasan blok dan suara tanpa memalsukan tanda tangan. Tabel~\ref{tab:serangan} merangkum serangan utama beserta mitigasi yang ada. Hal yang perlu dicatat, \textit{slashing} hanya menghukum pesan ganda, sedangkan menahan blok atau suara lalu melepasnya pada waktu tertentu tidak dapat dibuktikan secara kriptografis \parencite{buterin2020combining,hou2021squirrl}. Perilaku menahan karena itu hanya dapat ditekan melalui insentif yang terkait ketepatan waktu, yaitu batas inklusi dan \textit{inactivity leak}.
+Serangan terhadap Gasper umumnya memanipulasi waktu pelepasan blok dan suara tanpa memalsukan tanda tangan. Tabel~\ref{tab:serangan} merangkum serangan utama beserta mitigasi yang ada. Perlu diperhatikan bahwa \textit{slashing} hanya menghukum pesan ganda, sedangkan menahan blok atau suara lalu melepasnya pada waktu tertentu tidak dapat dibuktikan secara kriptografis \parencite{buterin2020combining,hou2021squirrl}. Perilaku menahan karena itu hanya dapat ditekan melalui insentif yang terkait ketepatan waktu, yaitu batas inklusi dan \textit{inactivity leak}.
 
 \begin{table}[!htb]
   \centering
@@ -52,12 +57,12 @@ Setiap mitigasi juga bermata dua. Batas inklusi yang ketat menutup ruang penunda
 \section{Analisis Keamanan Konsensus}
 \label{sec:pendekatan}
 
-Ada tiga pendekatan yang relevan. \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur presisi meskipun penyerangnya terskenario. \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. \textcite{rizal2025enhancing} mensurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang belajar. Tugas akhir ini memakai ketiganya sekaligus, yaitu model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
+Terdapat tiga pendekatan yang relevan. Pertama, \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur presisi meskipun penyerangnya terskenario. Kedua, \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. Ketiga, \textcite{rizal2025enhancing} mensurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang belajar. Tugas akhir ini menggunakan model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
 
 \section{Dasar Reinforcement Learning}
 \label{sec:dasar-rl}
 
-Pada \textit{reinforcement learning} (RL), agen belajar mengambil keputusan dengan mencoba aksi dan menerima \textit{reward}. Pada sistem kritis seperti konsensus, agen tidak boleh mengejar \textit{reward} dengan mengorbankan keselamatan jaringan, sehingga dipakai \textit{Constrained Markov Decision Process} (CMDP) \parencite{skowronski2026adaptive}:
+Pada RL, agen belajar mengambil keputusan dengan mencoba aksi dan menerima \textit{reward}. Pada sistem kritis seperti konsensus, agen tidak boleh mengejar \textit{reward} dengan mengorbankan keselamatan jaringan, sehingga dipakai \textit{Constrained Markov Decision Process} (CMDP) \parencite{skowronski2026adaptive}:
 \begin{equation}
   \max_{\pi}\; \mathbb{E}_{\pi}\!\left[\sum_{t} \gamma^{t} r_t\right]
   \quad \text{dengan syarat} \quad
@@ -65,9 +70,7 @@ Pada \textit{reinforcement learning} (RL), agen belajar mengambil keputusan deng
   \label{eq:cmdp}
   \eqcaption{Formulasi CMDP}
 \end{equation}
-Artinya, agen mencari kebijakan $\pi$ yang memaksimalkan \textit{reward} terdiskon sambil menjaga rata-rata biaya $c_i$ di bawah batas $d_i$. Pada tugas akhir ini, batas tersebut adalah invarian protokol dan biaya validator jujur.
-
-Karena penyerang dan pertahanan sama-sama belajar, interaksinya dimodelkan sebagai \textit{Markov game} dua agen dengan pengamatan sebagian \parencite{hou2021squirrl,wushishi2026coadam}:
+Artinya, agen mencari kebijakan $\pi$ yang memaksimalkan \textit{reward} terdiskon sambil menjaga rata-rata biaya $c_i$ di bawah batas $d_i$. Pada tugas akhir ini, batas tersebut adalah invarian protokol dan biaya validator jujur. Karena penyerang dan pertahanan sama-sama belajar, interaksinya dimodelkan sebagai \textit{Markov game} dua agen dengan pengamatan sebagian \parencite{hou2021squirrl,wushishi2026coadam}:
 \begin{equation}
   \mathcal{G} = \big\langle S,\, A^{d},\, A^{a},\, P,\, R^{d},\, R^{a},\, O^{d},\, O^{a},\, \gamma,\, \mathcal{C}\big\rangle
   \label{eq:markov-game}
@@ -87,9 +90,7 @@ Jaringan utama $\theta$ memilih aksi terbaik, sedangkan jaringan target $\theta^
   \label{eq:dueling}
   \eqcaption{Dekomposisi nilai arsitektur \textit{dueling}}
 \end{equation}
-sedangkan \textit{Prioritized Experience Replay} (PER) mengutamakan pengalaman yang galatnya besar agar pola serangan yang jarang tetap dipelajari. Gabungan ketiganya memberi penekanan serangan tertinggi dengan variasi terkecil, dan aksinya yang diskret menghasilkan keluaran identik di semua \textit{node} \parencite{skowronski2026adaptive}.
-
-Pelatihan dua agen berisiko membuat pertahanan hanya pandai melawan lawan terakhir. Untuk mencegahnya, lawan pada setiap episode diambil dari kumpulan penyerang historis \parencite{wushishi2026coadam}:
+sedangkan \textit{Prioritized Experience Replay} (PER) mengutamakan pengalaman yang galatnya besar agar pola serangan yang jarang tetap dipelajari. Gabungan ketiganya memberi penekanan serangan tertinggi dengan variasi terkecil, dan aksinya yang diskret menghasilkan keluaran identik di semua \textit{node} \parencite{skowronski2026adaptive}. Pelatihan dua agen berisiko membuat pertahanan hanya pandai melawan lawan terakhir. Untuk mencegahnya, lawan pada setiap episode diambil dari kumpulan penyerang historis \parencite{wushishi2026coadam}:
 \begin{equation}
   \pi^{a} \sim (1 - p_{\mathrm{pool}})\,\delta_{\pi^{a}_{\mathrm{kini}}} + \frac{p_{\mathrm{pool}}}{K}\sum_{k=1}^{K} \delta_{\pi^{a}_{(k)}}
   \label{eq:pool}

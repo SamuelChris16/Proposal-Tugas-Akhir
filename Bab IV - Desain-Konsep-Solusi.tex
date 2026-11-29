@@ -1,7 +1,7 @@
 \chapter{DESAIN KONSEP SOLUSI}
 \label{chap:desain}
 
-Solusi terpilih diwujudkan sebagai arena penyerang dan pertahanan pada Gambar~\ref{fig:solusi}. Tata letaknya sengaja dibuat sama dengan Gambar~\ref{fig:kondisi} agar mudah dibandingkan. Kotak baru diberi warna biru, dan label S1 sampai S4 diletakkan di tempat masalah M1 sampai M4 sebelumnya. Arena terdiri atas spesifikasi protokol dengan invarian terkunci, jaringan validator berisi validator jujur dan koalisi penyerang DDQN, simulator Gasper terverifikasi, keluaran terukur, agen pertahanan DDQN, lapisan \textit{action masking}, kumpulan penyerang historis, dan modul evaluasi.
+Solusi terpilih diwujudkan sebagai arena penyerang dan pertahanan pada Gambar~\ref{fig:solusi}. Kotak baru diberi warna biru, dan label S1 sampai S4 diletakkan di tempat masalah M1 sampai M4 sebelumnya. Arena terdiri atas spesifikasi protokol dengan invarian terkunci, jaringan validator berisi validator jujur dan koalisi penyerang DDQN, simulator Gasper terverifikasi, keluaran terukur, agen pertahanan DDQN, lapisan \textit{action masking}, kumpulan penyerang historis, dan modul evaluasi.
 
 \begin{figure}[!htb]
   \centering
@@ -71,7 +71,7 @@ Arena bekerja dalam dua skala waktu. Pada setiap slot, agen penyerang memilih un
     \RETURN $a_t, \phi_t$
   \end{algorithmic}
 \end{algorithm}
-Kedua agen dilatih bersamaan seperti pada Algoritma~\ref{alg:koevolusi}. Setiap 500 episode, kebijakan penyerang disimpan ke kumpulan, dan lawan pada setiap episode diambil menurut Persamaan~\eqref{eq:pool}. Untuk mengurangi ketidakstasioneran yang dapat menggagalkan DDQN \parencite{hou2021squirrl}, pelatihan dijalankan dalam fase bergantian, yaitu hanya satu agen yang memperbarui jaringannya pada setiap fase sementara agen lainnya dibekukan. Kebijakan akhir dipilih berdasarkan kinerja terburuk terhadap seluruh kumpulan, bukan potret terakhir, agar tidak terjebak pada strategi yang berputar.
+Setiap 500 episode, kebijakan penyerang disimpan ke kumpulan, dan lawan pada setiap episode diambil menurut Persamaan~\eqref{eq:pool}. Untuk mengurangi ketidakstasioneran yang dapat menggagalkan DDQN \parencite{hou2021squirrl}, pelatihan dijalankan dalam fase bergantian, yaitu hanya satu agen yang memperbarui jaringannya pada setiap fase sementara agen lainnya dibekukan. Kebijakan akhir dipilih berdasarkan kinerja terburuk terhadap seluruh kumpulan, bukan potret terakhir, agar tidak terjebak pada strategi yang berputar.
 
 \begin{algorithm}[!htb]
   \caption{Pelatihan ko-evolusioner agen pertahanan dan agen penyerang}
@@ -107,7 +107,7 @@ Kedua agen dilatih bersamaan seperti pada Algoritma~\ref{alg:koevolusi}. Setiap 
     \RETURN $\pi^{d}_{*}$
   \end{algorithmic}
 \end{algorithm}
-Setelah pelatihan selesai, arena menghasilkan dua keluaran. Keluaran pertama adalah kebijakan pertahanan beku yang diuji pada modul evaluasi sebagai usulan mekanisme penyetelan adaptif. Keluaran kedua adalah konfigurasi parameter statis terbaik yang dicari di arena yang sama, yang dapat langsung diusulkan melalui pembaruan protokol biasa. Perbedaan arena ini dengan kondisi saat ini dirangkum pada Tabel~\ref{tab:before-after}. Beberapa bagian sengaja tidak diubah, yaitu validator jujur tetap mengikuti protokol, aturan pemilihan rantai tetap sama, dan ambang dua pertiga tetap dikunci. Dengan begitu, perbedaan hasil antarpertahanan hanya berasal dari cara parameter insentif disetel.
+Setelah pelatihan selesai, arena menghasilkan dua keluaran. Keluaran pertama adalah kebijakan pertahanan beku yang diuji pada modul evaluasi sebagai usulan mekanisme penyetelan adaptif. Keluaran kedua adalah konfigurasi parameter statis terbaik yang dicari di arena yang sama, yang dapat langsung diusulkan melalui pembaruan protokol biasa. Perbedaan arena ini dengan kondisi saat ini dirangkum pada Tabel~\ref{tab:before-after}. Beberapa bagian sengaja tidak diubah, yaitu validator jujur tetap mengikuti protokol, aturan pemilihan rantai tetap sama, dan ambang dua pertiga tetap dikunci. Dengan begitu, perbedaan hasil antarpertahanan hanya berasal dari cara parameter insentif yang disetel.
 
 \begin{table}[!htb]
   \centering
