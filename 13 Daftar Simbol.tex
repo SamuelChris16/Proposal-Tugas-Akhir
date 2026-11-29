@@ -14,95 +14,40 @@
 \endfirsthead
 \textbf{Notasi} & \textbf{Deskripsi} \\
 \endhead
-
-$\kappa_r$ & Pengali imbalan \textit{attestation} (\textit{reward}) \\
-$\kappa_s$ & Pengali penalti \textit{slashing} \\
-$\lambda_{inc}$ & Batas jeda inklusi \textit{attestation} dalam satuan \textit{slot} \\
-$\kappa_l$ & Pengali laju kebocoran inaktivitas (\textit{inactivity leak}) \\
+$\kappa_r$, $\kappa_s$ & Pengali \textit{reward} dasar dan pengali penalti \textit{slashing} \\
+$\lambda_{inc}$ & Batas inklusi \textit{attestation} dalam satuan slot \\
+$\kappa_l$ & Pengali laju \textit{inactivity leak} \\
 $\phi_{j,t}$ & Nilai parameter ke-$j$ pada \textit{epoch} $t$ \\
 $\phi^{\min}_{j}$, $\phi^{\max}_{j}$ & Batas bawah dan batas atas parameter ke-$j$ \\
-$\Delta_j$ & Langkah perubahan maksimum parameter ke-$j$ per keputusan \\
-$\delta^{\max}_{j}$ & Perubahan kumulatif maksimum parameter ke-$j$ dalam jendela $H$ \\
-$H$ & Panjang jendela perubahan kumulatif, dalam \textit{epoch} \\
-$\tilde{\phi}_j$ & Nilai parameter ke-$j$ kandidat sebelum diperiksa batasnya \\
-$\mathbb{1}[\cdot]$ & Fungsi indikator, bernilai 1 jika kondisi benar \\[1ex]
-
-$\mathrm{stake}_i$ & Saldo efektif (\textit{stake}) validator ke-$i$ \\
-$V$ & Himpunan seluruh validator aktif \\
-$V_c$ & Himpunan validator yang memilih \textit{checkpoint} $c$ \\
-$\mathrm{base\_reward}_i$ & Imbalan dasar validator ke-$i$ per \textit{epoch} \\[1ex]
-
-$\pi$ & Kebijakan (\textit{policy}) agen \\
-$\pi^{d}$, $\pi^{a}$ & Kebijakan agen pertahanan dan agen penyerang \\
-$\gamma$ & Faktor diskon \\
-$r_t$ & \textit{Reward} pada langkah waktu $t$ \\
-$c_i$ & Biaya kendala ke-$i$ pada CMDP \\
-$d_i$ & Batas maksimum biaya kendala ke-$i$ \\
-$\mathbb{E}$ & Nilai harapan (ekspektasi) \\
-$\mathcal{G}$ & \textit{Markov game} dua pihak \\
-$N$ & Himpunan agen \\
-$S$ & Ruang \textit{state} \\
-$A^{d}$, $A^{a}$ & Ruang aksi agen pertahanan dan agen penyerang \\
-$P$ & Peluang transisi antar-\textit{state} \\
-$\Delta(S)$ & Himpunan distribusi peluang atas $S$ \\
-$R^{d}$, $R^{a}$ & Fungsi \textit{reward} agen pertahanan dan agen penyerang \\
-$\Omega$ & Himpunan pengamatan \\
-$O_i$, $O^{d}$, $O^{a}$ & Fungsi pengamatan agen ke-$i$, agen pertahanan, dan agen penyerang \\
-$\mathcal{C}$ & Himpunan kendala pada \textit{Markov game} \\[1ex]
-
-$\theta$, $\theta^{-}$ & Parameter jaringan utama dan jaringan target \\
-$Q(s,a)$ & Nilai aksi $a$ pada \textit{state} $s$ \\
-$Q_{\theta}$, $Q_{\psi}$ & Jaringan Q agen pertahanan dan agen penyerang, dengan parameter $\theta$ dan $\psi$ \\
-$y_t$ & Target pembelajaran DDQN pada langkah $t$ \\
-$V(s)$, $A(s,a)$ & Nilai \textit{state} dan keuntungan aksi (\textit{advantage}) pada arsitektur \textit{dueling} \\
-$\epsilon$ & Peluang eksplorasi acak pada \textit{$\epsilon$-greedy} \\
-$p_{\mathrm{pool}}$ & Peluang penyerang diambil dari kumpulan historis \\
-$K$ & Ukuran kumpulan potret penyerang historis \\
-$\delta_{\pi}$ & Distribusi yang seluruh peluangnya berada pada kebijakan $\pi$ \\
-$\pi^{a}_{\mathrm{kini}}$, $\pi^{a}_{(k)}$ & Kebijakan penyerang saat ini dan potret ke-$k$ dalam kumpulan \\
-$\mathcal{P}$ & Kumpulan penyerang historis \\
-$\mathcal{B}^{d}$, $\mathcal{B}^{a}$ & \textit{Replay buffer} agen pertahanan dan agen penyerang \\
-$E$ & Jumlah episode pelatihan \\
-$F$ & Panjang satu fase pelatihan bergantian \\[1ex]
-
-$\mathrm{ROI}$ & \textit{Return on investment} validator \\
-$\mathrm{Profit}$ & Profit relatif penyerang terhadap validator jujur (\%) \\
-$\varepsilon_{\mathrm{exploit}}$ & \textit{Exploitability} terhadap kebijakan pertahanan beku $\pi^{d}_{*}$ \\
-$\varepsilon_{\mathrm{BR}}$ & \textit{Exploitability} terhadap penyerang \textit{best-response} \\
-$\Pi^{a}$ & Himpunan kebijakan penyerang yang diperbolehkan \\
+$\Delta_j$, $\delta^{\max}_{j}$ & Langkah maksimum per keputusan dan pergeseran kumulatif maksimum parameter ke-$j$ \\
+$H$ & Panjang jendela pergeseran kumulatif, dalam \textit{epoch} \\
+$\mathrm{stake}_i$ & \textit{Stake} validator ke-$i$ \\
+$V$, $V_c$ & Himpunan validator aktif dan validator yang memilih \textit{checkpoint} $c$ \\
+$\mathrm{base\_reward}_i$ & \textit{Reward} dasar validator ke-$i$ \\
+$\pi$, $\pi^{d}$, $\pi^{a}$ & Kebijakan agen, kebijakan pertahanan, dan kebijakan penyerang \\
 $\pi^{d}_{*}$ & Kebijakan pertahanan beku hasil pelatihan \\
-$\pi^{a}_{\mathrm{BR}}$, $\pi^{a}_{\mathrm{ko}}$ & Kebijakan penyerang \textit{best-response} dan penyerang hasil ko-evolusi \\
-$w_1,\ldots,w_5$ & Bobot komponen \textit{reward} pertahanan \\
-$\mathrm{Live}_t$, $\mathrm{Safe}_t$, $\mathrm{Cost}_t$ & Komponen gangguan \textit{liveness}, pelanggaran \textit{safety}, dan biaya validator jujur pada \textit{epoch} $t$ \\[1ex]
-
+$\pi^{a}_{\mathrm{kini}}$, $\pi^{a}_{(k)}$, $\pi^{a}_{\mathrm{ko}}$ & Penyerang terkini, potret ke-$k$ dalam kumpulan, dan penyerang hasil ko-evolusi \\
+$\Pi^{a}$, $\mathcal{P}$ & Kumpulan kebijakan penyerang \\
+$\gamma$, $r_t$ & Faktor diskon dan \textit{reward} pada langkah $t$ \\
+$c_i$, $d_i$ & Biaya kendala ke-$i$ dan batasnya pada CMDP \\
+$\mathcal{G}$, $\mathcal{C}$ & \textit{Markov game} dua agen dan himpunan kendalanya \\
+$S$, $P$ & Ruang \textit{state} dan dinamika transisi \\
+$A^{d}$, $A^{a}$; $R^{d}$, $R^{a}$; $O^{d}$, $O^{a}$ & Ruang aksi, fungsi \textit{reward}, dan fungsi pengamatan pertahanan serta penyerang \\
+$Q(s,a)$, $V(s)$, $A(s,a)$ & Nilai aksi, nilai \textit{state}, dan keunggulan aksi \\
+$\theta$, $\theta^{-}$, $\psi$ & Parameter jaringan utama, jaringan target, dan jaringan penyerang \\
+$y_t$ & Target pembelajaran DDQN \\
+$p_{\mathrm{pool}}$, $K$ & Peluang lawan diambil dari kumpulan dan ukuran kumpulan \\
+$\delta_{\pi}$ & Distribusi yang seluruh peluangnya berada pada kebijakan $\pi$ \\
+$\mathrm{ROI}$, $\mathrm{Profit}$ & Imbal hasil dan profit relatif penyerang \\
+$\varepsilon_{\mathrm{exploit}}$, $V^{a}$ & \textit{Exploitability} dan nilai yang diperoleh penyerang \\
+$R^{d}_t$, $w_1,\ldots,w_5$ & \textit{Reward} pertahanan dan bobot komponennya \\
+$\mathrm{Live}_t$, $\mathrm{Safe}_t$, $\mathrm{Cost}_t$ & Komponen \textit{liveness}, \textit{safety}, dan biaya pada \textit{epoch} $t$ \\
 $H_0$, $H_1$ & Hipotesis nol dan hipotesis alternatif \\
-$\mu^{\mathrm{MARL}}_{m,r}$, $\mu^{c}_{m,r}$ & Rata-rata metrik $m$ pada rezim $r$ untuk pertahanan MARL dan pembanding $c$ \\
-$m$, $c$, $r$ & Indeks metrik, pembanding, dan rezim penyerang \\
-$\alpha$, $\alpha'$ & Taraf signifikansi sebelum dan sesudah koreksi Bonferroni \\
-$p$ & Nilai $p$ uji statistik \\
-$d$ & Besar efek (\textit{Cohen's d}) \\
-$\mathcal{D}$, $\mathcal{R}$, $\mathcal{S}$ & Himpunan pertahanan pembanding, rezim penyerang, dan \textit{seed} evaluasi \\
-$\kappa$ & Konfigurasi arena yang dibekukan saat evaluasi \\[1ex]
-
-$D$ & Statistik Kolmogorov--Smirnov \\
-$F_{\mathrm{sim}}$, $F_{\mathrm{data}}$ & Fungsi distribusi kumulatif data simulasi dan data \textit{on-chain} \\
-$L$ & Tingkat pelanggaran \textit{liveness} \\
-$T$ & Jumlah \textit{epoch} dalam satu episode \\
-$t^{\mathrm{fin}}_{t}$ & \textit{Epoch} \textit{checkpoint} final terakhir pada \textit{epoch} $t$ \\
-$\mathrm{CV}$ & Koefisien variasi kinerja akhir agen pertahanan \\
-$\bar{R}^{d}_{k}$ & Rata-rata \textit{reward} pertahanan pada episode validasi \textit{seed} ke-$k$ \\
-$n$ & Jumlah \textit{seed} pelatihan \\
-$\sigma$, $\mu$ & Simpangan baku dan rata-rata \\
-$G_m$ & Celah generalisasi untuk metrik $m$ \\
-$M_m^{\mathrm{latih}}$, $M_m^{\mathrm{uji}}$ & Nilai metrik $m$ melawan penyerang latih dan penyerang uji \\[1ex]
-
-$b$ & Indeks blok pelatihan ($\mathrm{P1}$, $\mathrm{P2}$, $\mathrm{P3}$) \\
-$T^{\mathrm{proy}}_{b}$ & Proyeksi jam komputasi blok $b$ \\
-$J_b$ & Anggaran jam komputasi blok $b$ \\
-$C_b$ & Kapasitas jam komputasi blok $b$ \\
-$h_b$ & Jumlah hari kalender blok $b$ \\
-$\eta$ & Faktor ketersediaan perangkat \\
-$f_b$ & Faktor perlambatan blok $b$ \\
-$\rho_b$ & Rasio kapasitas terhadap anggaran blok $b$ \\
+$\mu^{\mathrm{MARL}}_{m,r}$, $\mu^{c}_{m,r}$ & Rata-rata metrik $m$ pada rezim $r$ untuk MARL dan pembanding $c$ \\
+$D$, $F_{\mathrm{sim}}$, $F_{\mathrm{data}}$ & Statistik Kolmogorov-Smirnov dan distribusi kumulatif simulasi serta data \\
+$L$, $T$, $t^{\mathrm{fin}}_{t}$ & Tingkat pelanggaran \textit{liveness}, jumlah \textit{epoch}, dan \textit{epoch} final terakhir \\
+$\mathrm{Cost}$ & Biaya relatif bagi validator jujur \\
+$\mathbb{1}[\cdot]$, $\mathbb{E}$ & Fungsi indikator dan nilai harapan \\
+$E$, $F$ & Jumlah episode dan panjang fase pelatihan bergantian \\
 
 \end{longtable}

@@ -1,51 +1,91 @@
-% =====================================================================
-%  LAMPIRAN A  (mengganti contoh "binary search" bawaan template)
-% =====================================================================
-\chapter{RANCANGAN ANTARMUKA LINGKUNGAN ARENA}
-\label{lamp:antarmuka}
+\chapter{MATERI PENDUKUNG PROPOSAL}
+\label{lamp:pendukung}
 
-\section{Kerangka Kelas Lingkungan Markov Game Dua Agen}
+\section{Perluasan Penelusuran Pustaka}
+\label{lamp:penelusuran}
+
+Penelusuran awal pada Subbab~\ref{sec:penelusuran} akan diperluas dengan protokol pada Tabel~\ref{tab:penelusuran}. Hasilnya dipakai untuk memperbarui Tabel~\ref{tab:posisi} sebelum laporan akhir disusun.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Protokol perluasan penelusuran}
+  \label{tab:penelusuran}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{|L{2.3cm}|Y|}
+    \hline
+    \textbf{Langkah} & \textbf{Isi} \\ \hline
+    Kueri tambahan 1 & Serangan Ethereum PoS tanpa syarat RL: \texttt{("Ethereum" OR Gasper OR "LMD-GHOST" OR "Casper FFG") AND (attack OR reorg OR balancing OR liveness)} \\ \hline
+    Kueri tambahan 2 & Metode MARL berbasis populasi: \texttt{("multi-agent reinforcement learning" OR "self-play" OR "population-based") AND (security OR adversarial)} \\ \hline
+    Kueri tambahan 3 & Desain insentif PoS: \texttt{(staking OR "proof of stake") AND (incentive OR "reward design" OR "mechanism design")} \\ \hline
+    Luaran & Diagram PRISMA dan pembaruan Tabel~\ref{tab:posisi} \\ \hline
+  \end{tabularx}
+\end{table}
+
+\section{Matriks Keterlacakan}
+\label{lamp:keterlacakan}
+
+Tabel~\ref{tab:keterlacakan} menunjukkan benang merah proposal, yaitu bagaimana setiap pertanyaan penelitian ditarik dari masalah, diturunkan menjadi kebutuhan dan kriteria, lalu dijawab melalui analisis tertentu.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Matriks keterlacakan}
+  \label{tab:keterlacakan}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{|c|L{1.4cm}|L{2.3cm}|L{1.2cm}|Y|L{2.4cm}|}
+    \hline
+    \textbf{RQ} & \textbf{Masalah} & \textbf{Kebutuhan} & \textbf{Kriteria} & \textbf{Analisis} & \textbf{Keluaran} \\ \hline
+    RQ1 & M3 & KF-01 sampai KF-04, KNF-01 & KB1 & VF-00 sampai VF-06; uji KS & Simulator terverifikasi \\ \hline
+    RQ2 & M1, M2, M3 & KF-05 sampai KF-08 & KB2, KB3 & Uji $H_0$ terhadap $H_1$; AE-1 sampai AE-4, AE-6 & Hasil per pembanding dan rezim \\ \hline
+    RQ3 & M4 & KF-09 & KB4 & Kurva Pareto; AE-5 & Pola serangan dan kurva biaya \\ \hline
+  \end{tabularx}
+\end{table}
+
+\section{Rencana Artikel}
+\label{lamp:artikel}
+
+Hasil tugas akhir direncanakan untuk diterbitkan dengan kerangka pada Tabel~\ref{tab:artikel}.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Kerangka rencana artikel}
+  \label{tab:artikel}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{|L{2.3cm}|Y|}
+    \hline
+    \textbf{Bagian} & \textbf{Isi} \\ \hline
+    Judul kerja & \textit{Learning to defend Gasper: co-evolutionary tuning of Ethereum PoS incentive parameters against adaptive attackers} \\ \hline
+    Kontribusi & Arena terbuka; perbandingan dengan statis terbaik pada biaya setara; peta serangan yang dapat dan tidak dapat diredam insentif \\ \hline
+    Sasaran & Jurnal Q1 bidang keamanan \textit{blockchain} atau jaringan; alternatifnya konferensi Financial Cryptography atau AFT \\ \hline
+  \end{tabularx}
+\end{table}
+
+\section{Kerangka Antarmuka Arena}
 \label{lamp:env}
 
-Listing~\ref{lst:env} menunjukkan kerangka antarmuka lingkungan arena berbasis PettingZoo yang akan dirinci pada tahap perancangan. Kerangka ini memperlihatkan dua frekuensi keputusan (slot untuk penyerang dan \textit{epoch} untuk pertahanan), pemisahan invarian dan parameter adaptif, serta tempat \textit{action masking} ditegakkan.
+\textit{Listing}~\ref{lst:env} memperlihatkan kerangka antarmuka arena berbasis PettingZoo, yaitu dua frekuensi keputusan, pemisahan invarian dan parameter adaptif, serta tempat \textit{action masking} ditegakkan.
 
-\begin{minipage}{\textwidth}
-\begin{lstlisting}[caption={Kerangka antarmuka lingkungan arena Gasper}, label={lst:env}, frame=single, captionpos=t, language=Python, basicstyle=\ttfamily\scriptsize]
-from pettingzoo import AECEnv
-
-INVARIAN = dict(ambang=2/3, detik_per_slot=12, slot_per_epoch=32,
-                stake_min=32, proposer_boost=0.40)          # dikunci
-ACUAN = dict(kappa_r=1.0, kappa_s=1.0, lambda_inc=32, kappa_l=1.0)
+\begin{lstlisting}[caption={Kerangka antarmuka lingkungan arena Gasper}, label={lst:env}, frame=single, captionpos=t, language=Python, basicstyle=\ttfamily\scriptsize, numbers=none]
+INVARIAN = dict(ambang=2/3, detik_per_slot=12, slot_per_epoch=32)  # dikunci
 BATAS = dict(kappa_r=(0.8, 1.2), kappa_s=(0.5, 2.0),
              lambda_inc=(16, 32), kappa_l=(0.5, 2.0))
-LANGKAH = dict(kappa_r=0.05, kappa_s=0.05, lambda_inc=4, kappa_l=0.05)
 
-class ArenaGasper(AECEnv):
+class ArenaGasper(AECEnv):                      # PettingZoo
     agents = ["penyerang", "pertahanan"]
 
-    def reset(self, seed=None):
-        self.sim = SimulatorGasper(INVARIAN, dict(ACUAN), seed=seed)
-        self.riwayat_param = [dict(ACUAN)]
-        self.agent_selection = "penyerang"
-
     def observe(self, agent):
-        if agent == "penyerang":       # pengamatan ringkas per slot
-            return self.sim.obs_penyerang()
-        return self.sim.ringkasan_jendela()  # statistik agregat per epoch
+        if agent == "penyerang":
+            return self.sim.obs_penyerang()      # per slot
+        return self.sim.ringkasan_jendela()      # per epoch
 
-    def action_mask(self):            # Algoritma IV.1
-        return hitung_mask(self.riwayat_param, BATAS, LANGKAH)
+    def action_mask(self):                       # Algoritma IV.1
+        return hitung_mask(self.riwayat_param, BATAS)
 
     def step(self, aksi):
         if self.agent_selection == "penyerang":
             self.sim.proses_slot(aksi)
             if self.sim.akhir_epoch():
-                self.sim.hitung_reward_penalti()
                 self.agent_selection = "pertahanan"
         else:
-            param = terapkan_aksi(self.riwayat_param[-1], aksi)
-            self.sim.set_parameter(param)   # berlaku epoch berikutnya
-            self.riwayat_param.append(param)
+            self.sim.set_parameter(terapkan(aksi))  # berlaku epoch berikutnya
             self.agent_selection = "penyerang"
 \end{lstlisting}
-\end{minipage}
