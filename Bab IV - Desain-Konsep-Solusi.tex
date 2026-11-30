@@ -1,7 +1,7 @@
 \chapter{DESAIN KONSEP SOLUSI}
 \label{chap:desain}
 
-Solusi terpilih diwujudkan sebagai arena penyerang dan pertahanan pada Gambar~\ref{fig:solusi}. Kotak baru diberi warna biru, dan label S1 sampai S4 diletakkan di tempat masalah M1 sampai M4 sebelumnya. Arena terdiri atas spesifikasi protokol dengan invarian terkunci, jaringan validator berisi validator jujur dan koalisi penyerang DDQN, simulator Gasper terverifikasi, keluaran terukur, agen pertahanan DDQN, lapisan \textit{action masking}, kumpulan penyerang historis, dan modul evaluasi.
+Solusi terpilih diwujudkan sebagai arena penyerang dan pertahanan pada Gambar~\ref{fig:solusi}. Arena terdiri atas spesifikasi protokol dengan invarian terkunci, jaringan validator berisi validator jujur dan koalisi penyerang DDQN, simulator Gasper terverifikasi, keluaran terukur, agen pertahanan DDQN, lapisan \textit{action masking}, kumpulan penyerang historis, dan modul evaluasi.
 
 \begin{figure}[!htb]
   \centering
@@ -41,11 +41,10 @@ Solusi terpilih diwujudkan sebagai arena penyerang dan pertahanan pada Gambar~\r
     \node[lblS] at ($(evalm.south east)+(0.1,-0.1)$) {S3};
     \node[lblS] at ($(kel.north east)+(0.1,0.1)$) {S4};
   \end{tikzpicture}}
-  \caption{Model konseptual arena penyerang dan pertahanan yang diusulkan. Label S1 sampai S4 menandai solusi atas masalah M1 sampai M4 pada Gambar~\ref{fig:kondisi}}
-  \label{fig:solusi}
+  \caption{Model konseptual arena penyerang dan pertahanan yang diusulkan.
+  \label{fig:solusi}}
 \end{figure}
-Arena bekerja dalam dua skala waktu. Pada setiap slot, agen penyerang memilih untuk mengusulkan blok secara jujur, menahan atau melepas blok dan suara, atau tidak menyertakan \textit{attestation}, lalu simulator menerapkan aturan LMD-GHOST dan Casper FFG. Pada akhir setiap \textit{epoch}, simulator menghitung \textit{reward}, penalti, dan metrik keluaran. Agen pertahanan membaca ringkasan metrik tersebut dan mengusulkan satu dari sembilan aksi, yaitu menaikkan atau menurunkan salah satu dari empat parameter, atau mempertahankan semuanya. \textit{Action masking} menolak usulan yang melanggar Persamaan~\eqref{eq:batasan}, sehingga hanya aksi sah yang diterapkan pada \textit{epoch} berikutnya (Algoritma~\ref{alg:masking}). Aksi mempertahankan selalu sah, sehingga agen tidak pernah kehabisan pilihan, dan setiap perubahan tercatat bersama pengamatan pemicunya.
-
+Arena bekerja dalam dua skala waktu, yaitu per slot dan per \textit{epoch}. Pada setiap slot, agen penyerang memilih salah satu dari tiga hal: mengusulkan blok secara jujur, menahan atau melepas blok dan suara, atau tidak menyertakan \textit{attestation}. Setelah itu simulator menerapkan aturan LMD-GHOST dan Casper FFG. Di akhir setiap \textit{epoch}, simulator menghitung \textit{reward}, penalti, dan metrik keluaran. Agen pertahanan membaca ringkasan metrik tersebut, lalu mengusulkan satu dari sembilan aksi, yaitu menaikkan atau menurunkan salah satu dari empat parameter, atau mempertahankan semuanya. Usulan yang melanggar Persamaan~\eqref{eq:batasan} ditolak oleh \textit{action masking}, sehingga hanya aksi yang sah yang berlaku pada \textit{epoch} berikutnya (Algoritma~\ref{alg:masking}). Aksi mempertahankan selalu sah, jadi agen tidak pernah kehabisan pilihan, dan setiap perubahan parameter dicatat bersama pengamatan yang memicunya.
 \begin{algorithm}[!htb]
   \caption{Penegakan batas perubahan parameter dengan \textit{action masking}}
   \label{alg:masking}

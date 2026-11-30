@@ -52,14 +52,12 @@ Tabel~\ref{tab:kelompok-parameter} memisahkannya menjadi empat kelompok, dan han
   \begin{tabularx}{\textwidth}{|L{4.4cm}|Y|L{3.2cm}|}
     \hline
     \textbf{Kelompok} & \textbf{Contoh} & \textbf{Perlakuan} \\ \hline
-    A. Invarian keamanan & Ambang dua pertiga & Dikunci \\ \hline
-    B. Parameter insentif dan finalitas & $\kappa_r$, $\kappa_s$, $\lambda_{inc}$, $\kappa_l$ & Boleh disetel dalam batas \\ \hline
-    C. Struktur waktu & Slot 12 detik, \textit{epoch} 32 slot, setoran 32 ETH & Dikunci \\ \hline
-    D. Aturan pemilihan rantai & LMD-GHOST, \textit{proposer boost} & Dikunci \\ \hline
+    Invarian keamanan & Ambang dua pertiga & Dikunci \\ \hline
+    Parameter insentif dan finalitas & $\kappa_r$, $\kappa_s$, $\lambda_{inc}$, $\kappa_l$ & Boleh disetel dalam batas \\ \hline
+    Struktur waktu & Slot 12 detik, \textit{epoch} 32 slot, setoran 32 ETH & Dikunci \\ \hline
+    Aturan pemilihan rantai & LMD-GHOST, \textit{proposer boost} & Dikunci \\ \hline
   \end{tabularx}
 \end{table}
-
-Simulator dibuat sederhana agar jutaan langkah pelatihan bisa dijalankan. Karena itu, jaringan P2P, klien full node, dan MEV tidak dimodelkan. Hasil penelitian ini valid sebagai perbandingan antarpertahanan pada model yang sama, tetapi tidak langsung dianggap sebagai prediksi untuk jaringan mainnet. Perbedaan hasil simulasi dan uji fisik bisa besar. \textcite{wushishi2026coadam} melaporkan tingkat mitigasi 0,8363 pada simulasi dan 0,9975 pada uji fisik.
 
 \section{Analisis Kebutuhan}
 \label{sec:kebutuhan}
@@ -93,7 +91,7 @@ Keempat masalah tersebut diterjemahkan menjadi kebutuhan arena. Kebutuhan fungsi
     \textbf{Kode} & \textbf{Kebutuhan nonfungsional} \\ \hline
     KNF-01 & Simulator terverifikasi terhadap model acuan dan terkalibrasi dengan data \textit{on-chain} (KB1) \\ \hline
     KNF-02 & Nol pelanggaran invarian dan batas parameter selama pelatihan dan pengujian \\ \hline
-    KNF-03 & Deterministik: aksi diskret, \textit{seed} tercatat, dan kebijakan beku identik antar-\textit{node} \\ \hline
+    KNF-03 & Aksi diskret, \textit{seed} tercatat, dan kebijakan beku identik antar-\textit{node} \\ \hline
     KNF-04 & Berjalan di MacBook Pro M5 Pro, dengan GPU kampus sebagai cadangan \\ \hline
     KNF-05 & Pelatihan stabil sesuai KB2 \\ \hline
     KNF-06 & Setiap perubahan parameter tercatat bersama pemicunya agar dapat diaudit\\ \hline
@@ -106,7 +104,7 @@ Agar kriteria keberhasilan pada Tabel~\ref{tab:kb} dapat diukur, tiga metrik per
   \label{eq:ks}
   \eqcaption{Statistik Kolmogorov--Smirnov}
 \end{equation}
-yaitu selisih terbesar antara distribusi kumulatif hasil simulator dan data \textit{on-chain}, yang masing-masing diambil dari 1.000 \textit{epoch}. Pelanggaran \textit{liveness} (KB3) adalah proporsi \textit{epoch} yang finalisasinya tertunda lebih dari tiga \textit{epoch}:
+yaitu selisih terbesar antara distribusi kumulatif simulator dan data \textit{on-chain}. Yang dibandingkan adalah \textit{reward attestation} per validator per \textit{epoch} tanpa serangan, yang mencakup sekitar 7/8 \textit{reward} \parencite{john2025economics}, dari 1.000 \textit{epoch} dan dinormalkan terhadap Persamaan~\eqref{eq:base-reward}. Pelanggaran \textit{liveness} (KB3) adalah proporsi \textit{epoch} yang finalisasinya tertunda lebih dari tiga \textit{epoch}:
 \begin{equation}
   L = \frac{1}{T}\sum_{t=1}^{T} \mathbb{1}\!\left[\,t - t^{\mathrm{fin}}_{t} > 3\,\right]
   \label{eq:liveness}
@@ -125,7 +123,7 @@ Rumus yang sama dihitung per kelompok validator milik satu operator untuk memper
 
 Dua studi sebelumnya sudah membandingkan jenis pertahanan melawan penyerang adaptif. Pada \textcite{skowronski2026adaptive}, pertahanan statis dan heuristik ditembus dengan profit penyerang $+58\%$ sampai $+92\%$, sedangkan RL tunggal menekannya menjadi $-42\%$. Pada \textcite{wushishi2026coadam}, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, di atas pertahanan statis (0,693), heuristik (0,712), dan RL tunggal (0,681). Keduanya menunjukkan bahwa pertahanan statis dan heuristik kalah oleh penyerang adaptif, sedangkan pelatihan ko-evolusioner unggul ketika penyerangnya ikut belajar.
 
-Dari bukti ini diambil empat keputusan desain pada Tabel~\ref{tab:keputusan}. Pertahanan statis, heuristik, dan RL tunggal tetap dibangun sebagai pembanding. Jika DDQN tidak konvergen, kedua agen dilatih ulang dengan PPO yang lebih stabil pada banyak agen \parencite{hou2021squirrl}.
+Pada Tabel~\ref{tab:keputusan}, diambil empat keputusan kandidat desain. Pertahanan statis, heuristik, dan RL tunggal tetap dibangun sebagai pembanding. Jika DDQN tidak konvergen, kedua agen dilatih ulang dengan PPO yang lebih stabil pada banyak agen \parencite{hou2021squirrl}.
 
 \begin{table}[!htb]
   \centering
@@ -135,9 +133,9 @@ Dari bukti ini diambil empat keputusan desain pada Tabel~\ref{tab:keputusan}. Pe
   \begin{tabularx}{\textwidth}{|L{2.2cm}|L{3.1cm}|L{3.0cm}|Y|}
     \hline
     \textbf{Keputusan} & \textbf{Alternatif} & \textbf{Pilihan} & \textbf{Alasan} \\ \hline
-    Pendekatan pertahanan & Statis; heuristik; RL tunggal; MARL ko-evolusioner & MARL ko-evolusioner & Satu-satunya yang dilatih menghadapi lawan yang belajar \\ \hline
+    Pendekatan pertahanan & Statis, heuristik, RL tunggal, MARL ko-evolusioner & MARL ko-evolusioner & Satu-satunya yang dilatih menghadapi lawan yang belajar \\ \hline
     Algoritma & DDQN; PPO; DDPG & DDQN \textit{dueling}, PER, dan \textit{action masking} & Aksi diskret, keluaran identik antar-\textit{node}, konvergen 197 ribu langkah \parencite{skowronski2026adaptive} \\ \hline
-    Lawan & Penyerang terkini saja; kumpulan historis & Kumpulan $K=10$, $p_{\mathrm{pool}} = 0{,}30$ & Mencegah pertahanan melupakan strategi lama \parencite{wushishi2026coadam} \\ \hline
-    Simulator & Klien nyata; PRISM; peristiwa diskret ringan & Peristiwa diskret dengan PettingZoo & Cukup cepat untuk jutaan langkah dan dapat diverifikasi terhadap PRISM \\ \hline
+    Lawan & Penyerang terkini saja; kumpulan historis & Kumpulan $K=10$, $p_{\mathrm{pool}} = 0{,}30$ & Mencegah pertahanan melupakan yang lama \parencite{wushishi2026coadam} \\ \hline
+    Simulator & Klien nyata; PRISM; peristiwa diskret ringan & Peristiwa diskret dengan PettingZoo & Cukup cepat untuk eksekusi jutaan langkah dan dapat diverifikasi terhadap PRISM \\ \hline
   \end{tabularx}
 \end{table}
