@@ -4,58 +4,58 @@
 \section{Latar Belakang}
 \label{sec:latar}
 
-Ethereum menjalankan konsensus \textit{Proof-of-Stake} (PoS) melalui protokol Gasper, yaitu gabungan aturan pemilihan cabang LMD-GHOST dan mekanisme finalitas Casper FFG \parencite{buterin2020combining,laneve2025stochastic}. Waktu dibagi menjadi slot berdurasi 12 detik, dan setiap 32 slot membentuk satu \textit{epoch}. Sebuah \textit{checkpoint} menjadi \textit{justified} jika didukung validator yang memegang minimal dua pertiga total \textit{stake}, lalu menjadi \textit{finalized} jika \textit{checkpoint} berikutnya juga \textit{justified}. Keamanan Gasper tidak hanya bertumpu pada kriptografi, tetapi juga pada keseimbangan insentif, sebab menjadi validator pada dasarnya adalah keputusan investasi yang ditimbang terhadap biaya peluang modal \parencite{john2025economics}.
+Ethereum menjalankan konsensus \textit{Proof-of-Stake} (PoS) melalui protokol Gasper, yaitu gabungan aturan pemilihan cabang LMD-GHOST dan mekanisme finalitas Casper FFG \parencite{buterin2020combining,laneve2025stochastic}. Dalam satu \textit{epoch}, waktu dibagi menjadi 32 slot yang berdurasi 12 detik. Sebuah \textit{checkpoint} menjadi \textit{justified} jika didukung validator yang memegang minimal 2/3 dari total \textit{stake}, lalu menjadi \textit{finalized} apabila \textit{checkpoint} berikutnya juga \textit{justified}. Protokol ini dibuat untuk mempertahankan dua sifat, antara lain \textit{Safety} yang berarti dua \textit{checkpoint} yang saling bertentangan tidak boleh sama-sama final, dan \textit{liveness} yang berarti rantai harus tetap bisa difinalisasi. Keamanan Gasper bertumpu pada kriptografi, tetapi yang lebih penting adalah keseimbangan insentif, karena menjadi validator berarti keputusan investasi yang ditimbang terhadap biaya peluang modal \parencite{john2025economics}.
 
-Masalahnya, nilai parameter insentif dan finalitas ditetapkan sebagai konstanta, sementara penyerang bebas mengubah strateginya kapan saja. \textcite{laneve2025stochastic} menunjukkan bahwa pada serangan \textit{balancing}, 4 dari 13 validator atau kurang dari sepertiga \textit{stake} sudah cukup untuk menghentikan finalisasi. Respons yang ada selama ini berupa tambalan manual per jenis serangan, seperti \textit{proposer boost} 40\%. Parameter ditetapkan sekali di awal dan perubahan dilakukan setelah menemukan celahnya.
+Masalahnya, nilai parameter insentif dan finalitas ditetapkan sebagai konstanta, sementara penyerang bebas mengubah strateginya kapan saja. \textcite{laneve2025stochastic} menunjukkan bahwa pada model mereka yang berisi 13 validator, serangan \textit{balancing} oleh 4 validator, atau kurang dari sepertiga \textit{stake}, sudah cukup untuk menghentikan finalisasi. Respons yang ada selama ini berupa tambalan manual per jenis serangan, seperti \textit{proposer boost} 40\%. Parameter ditetapkan sekali di awal dan perubahan dilakukan setelah menemukan celahnya.
 
-Bukti dari konsensus lain memperlihatkan risiko pertahanan statis tersebut. Pada \textit{Proof-of-Work} (PoW), pertahanan dengan ambang tetap awalnya membuat serangan merugi hingga $-95\%$, tetapi penyerang yang menguji ambang secara bertahap membalikkan rata-rata profit 30 hari menjadi $+65\%$ \parencite{skowronski2026adaptive}. Pada studi yang sama, pertahanan berbasis \textit{Deep Reinforcement Learning} (DRL) yang menyetel parameter secara dinamis justru menjaga profit penyerang tetap negatif, yaitu sebesar  $-42\%$. Pelatihan ko-evolusioner dua sisi pada keamanan \textit{Industrial Internet of Things} (IIoT) bahkan hanya kehilangan 4,9\% tingkat mitigasiny, mulai dari penyerang acak hingga penyerang yang dilatih khusus melawannya \parencite{wushishi2026coadam}. Di sisi serangan, agen DRL terbukti mampu menemukan sendiri eksploitasi insentif pada Casper FFG \parencite{hou2021squirrl}.
+Bukti dari konsensus lain memperlihatkan risiko pertahanan statis tersebut. Pada \textit{Proof-of-Work} (PoW), pertahanan dengan ambang tetap awalnya membuat serangan merugi hingga $-95\%$, tetapi penyerang yang menguji ambang secara bertahap membalikkan rata-rata profit 30 hari menjadi $+65\%$ \parencite{skowronski2026adaptive}. Angka ini berlaku pada setelan yang diuji dalam studi tersebut. Pada studi yang sama, pertahanan berbasis \textit{Deep Reinforcement Learning} (DRL) yang menyetel parameter secara dinamis justru menjaga profit penyerang tetap negatif, sekitar $-42\%$. DRL menggabungkan RL dengan jaringan saraf dalam, sehingga agen dapat belajar dari interaksi-interaksi sebelumnya dengan lingkungan untuk memaksimalkan \textit{reward} jangka panjang. Pelatihan dua sisi pada keamanan \textit{Industrial Internet of Things} (IIoT) hanya kehilangan 4,9\% tingkat mitigasinya, mulai dari penyerang acak hingga penyerang yang dilatih khusus melawannya \parencite{wushishi2026coadam}. Di sisi serangan, agen DRL terbukti mampu menemukan sendiri eksploitasi insentif pada Casper FFG \parencite{hou2021squirrl}.
 
-Analisis formal Gasper masih memakai penyerang terskenario \parencite{laneve2025stochastic}, pendekatan AI dan Bayesian belum menghadapi lawan yang ikut belajar \parencite{bhore2026bayesian,rizal2025enhancing}, pertahanan DRL baru diterapkan pada PoW dengan penyerang berbasis aturan \parencite{skowronski2026adaptive}, dan pelatihan ko-evolusioner baru diterapkan pada IIoT \parencite{wushishi2026coadam}. Proposal tugas akhir ini menggabungkan seluruh temuan dengan membangun arena simulasi Gasper, dimana agen pertahanan belajar menyetel parameter insentif dalam batas invarian protokol melawan agen penyerang yang ikut belajar.
+Analisis formal Gasper masih memakai penyerang berskenario, yaitu strategi tetap yang ditulis peneliti \parencite{laneve2025stochastic}. Pendekatan AI dan Bayesian belum menghadapi lawan yang ikut belajar \parencite{bhore2026bayesian,rizal2025enhancing}. Pertahanan DRL baru diterapkan pada PoW dengan penyerang berbasis aturan \parencite{skowronski2026adaptive}, dan pelatihan ko-evolusioner, yaitu dua pihak yang dilatih bergantian sehingga saling menyesuaikan diri, baru diterapkan pada IIoT \parencite{wushishi2026coadam}. Dari pustaka yang ditelaah pada Bab II, belum ditemukan penelitian yang menguji pertahanan adaptif melawan penyerang yang ikut belajar pada konsensus Gasper. Tugas akhir ini mengisi celah tersebut dengan menggabungkan tiga unsur, yaitu protokol Gasper, pertahanan DRL, dan pelatihan ko-evolusioner. Untuk itu dibangun arena simulasi Gasper berbasis \textit{Multi-Agent Reinforcement Learning} (MARL), yaitu beberapa agen RL yang belajar bersamaan. Di arena ini agen pertahanan menyetel parameter insentif dalam batas invarian protokol, sedangkan agen penyerang ikut belajar melawannya.
 
-Akan tetapi, parameter di jaringan nyata hanya dapat diubah melalui pembaruan protokol yang disepakati komunitas, bukan di setiap \textit{epoch}. Oleh karena itu, terdapat dua keluaran utama dari tugas akhir ini, yaitu kebijakan penyetelan adaptif sebagai mekanisme di masa depan, dan konfigurasi parameter statis yang tangguh, diturunkan dari arena yang sama, yang dapat diusulkan melalui pembaruan protokol biasa.
+Akan tetapi, parameter di jaringan nyata hanya dapat diubah melalui pembaruan protokol yang disepakati komunitas, bukan di setiap \textit{epoch}. Oleh karena itu, terdapat dua keluaran utama dari tugas akhir ini, yaitu kebijakan penyetelan adaptif sebagai mekanisme di masa depan, dan konfigurasi parameter statis yang tangguh, diturunkan dari arena yang sama, yang dapat diusulkan melalui pembaruan protokol biasa. Hasilnya bermanfaat bagi pengembang protokol berupa bukti kuantitatif dan konfigurasi yang dapat dipertimbangkan, serta bagi peneliti berupa arena simulasi terbuka dan peta serangan yang dapat dipakai ulang.
 
 \section{Rumusan Masalah}
 \label{sec:rumusan}
 
 Berdasarkan latar belakang tersebut, tugas akhir ini menjawab tiga pertanyaan penelitian berikut.
-\begin{enumerate}[label=\textbf{RQ\arabic*.}, leftmargin=*]
+\begin{enumerate}[label=\textbf{RQ\arabic*:}, leftmargin=*]
   \item Sejauh mana simulator Gasper level \textit{slot} dan \textit{epoch} beserta formulasi \textit{Markov game} dua agen mampu mereproduksi perilaku Gasper dalam kondisi normal dan diserang tanpa melanggar invarian protokol?
-  \item Apakah pertahanan yang dilatih dengan ko-evolusi menghasilkan profit penyerang dan pelanggaran \textit{liveness} yang lebih rendah dibandingkan empat pembanding (parameter statis bawaan, parameter statis terbaik hasil pencarian, pengendali heuristik adaptif, dan RL tunggal), ketika biaya validator jujur dibuat setara dan penyerang yang diuji belum pernah dilihat saat pelatihan?
+  \item Apakah pertahanan yang dilatih dengan ko-evolusi menghasilkan profit penyerang dan pelanggaran \textit{liveness} yang lebih rendah dibandingkan empat pembanding (parameter statis bawaan, parameter statis terbaik hasil pencarian, pengendali heuristik adaptif, dan RL tunggal, yaitu satu agen yang belajar sendirian), ketika biaya validator jujur dibuat setara dan penyerang yang diuji belum pernah dilihat saat pelatihan?
   \item Pola serangan apa yang ditemukan agen penyerang, dan berapa biaya pertahanan yang ditanggung validator jujur?
 \end{enumerate}
 
 \section{Tujuan dan Kriteria Keberhasilan}
 \label{sec:tujuan}
 
-Sejalan dengan ketiga pertanyaan tersebut, tugas akhir ini memiliki tiga tujuan utama, sebagai berikut:
+Sejalan dengan ketiga pertanyaan tersebut, tugas akhir ini memiliki tiga tujuan utama, sebagai berikut.
 \begin{enumerate}
-  \item Membangun simulator Gasper yang terverifikasi terhadap model formal dan terkalibrasi dengan data \textit{on-chain}, lalu merumuskan \textit{Markov game} dengan batas invarian protokol (RQ1)
-  \item Melatih agen pertahanan berbasis \textit{Double Deep Q-Network} (DDQN) secara ko-evolusioner melawan penyerang yang belajar dan kumpulan penyerang historis, lalu membandingkannya dengan empat pembanding (RQ2)
-  \item Menganalisis strategi serangan yang muncul dan memetakan \textit{trade-off} antara keamanan dan biaya (RQ3)
+  \item Membangun simulator Gasper yang terverifikasi terhadap model formal dan terkalibrasi dengan data \textit{on-chain}, lalu merumuskan \textit{Markov game} dengan batas invarian protokol (RQ1);
+  \item Melatih agen pertahanan berbasis \textit{Double Deep Q-Network} (DDQN) secara ko-evolusioner melawan penyerang yang belajar dan kumpulan penyerang historis, lalu membandingkannya dengan empat pembanding (RQ2); dan
+  \item Menganalisis strategi serangan yang muncul dan memetakan \textit{trade-off} antara keamanan dan biaya (RQ3).
 \end{enumerate}
-Setiap tujuan memiliki kriteria keberhasilan yang diukur dengan ambang tertentu, seperti pada Tabel~\ref{tab:kb}.
+Setiap tujuan memiliki kriteria keberhasilan (KB) yang diukur dengan ambang tertentu, seperti pada Tabel~\ref{tab:kb}.
 
 \begin{table}[!htb]
   \centering
   \caption{Kriteria keberhasilan}
   \label{tab:kb}
   \small
-  \begin{tabularx}{\textwidth}{|c|L{2.6cm}|Y|}
+  \begin{tabularx}{\textwidth}{|c|c|L{2.4cm}|Y|}
     \hline
-    \textbf{Kode} & \textbf{Kriteria} & \textbf{Ambang} \\ \hline
-    KB1 & Validitas simulasi & Peluang justifikasi dalam 64 slot (acuan 0,552) dan finalisasi dalam 96 slot berselisih paling besar 0,05 dari \textcite{laneve2025stochastic}; \textit{balancing} 4 dari 13 validator menghentikan finalisasi; \textit{boost} 40\% memulihkannya dalam paling lama 3 \textit{epoch}; distribusi kondisi normal tidak berbeda bermakna dari data \textit{on-chain} menurut uji Kolmogorov-Smirnov \\ \hline
-    KB2 & Stabilitas pelatihan & Konvergen pada minimal 8 dari 10 \textit{seed}, dengan koefisien variasi kinerja akhir paling besar 10\% \\ \hline
-    KB3 & Keamanan & $H_0$ ditolak terhadap semua pembanding pada rezim \textit{best-response}; rata-rata profit penyerang negatif; nol pelanggaran \textit{safety} dan invarian \\ \hline
-    KB4 & Biaya validator jujur & \textit{Reward} bersih turun paling banyak 2\% tanpa serangan dan 5\% saat diserang; indeks Gini naik paling banyak 0,01 \\ \hline
+    \textbf{Kode} & \textbf{RQ} & \textbf{Kriteria} & \textbf{Ambang} \\ \hline
+    KB1 & RQ1 & Validitas simulasi & (a) Peluang justifikasi dalam 64 slot (acuan 0,552) dan finalisasi dalam 96 slot berselisih paling besar 0,05 dari \textcite{laneve2025stochastic}. \newline (b) \textit{Balancing} oleh 4 dari 13 validator menghentikan finalisasi. \newline (c) \textit{Boost} 40\% memulihkannya dalam paling lama 3 \textit{epoch}. \newline (d) Distribusi kondisi normal tidak berbeda bermakna dari data \textit{on-chain} menurut uji Kolmogorov-Smirnov. \\ \hline
+    KB2 & RQ2 & Stabilitas pelatihan & Konvergen pada minimal 8 dari 10 \textit{seed}, dengan koefisien variasi kinerja akhir paling besar 10\% \\ \hline
+    KB3 & RQ2 & Keamanan & $H_0$ ditolak terhadap semua pembanding pada rezim \textit{best-response}; rata-rata profit penyerang negatif; nol pelanggaran \textit{safety} dan invarian \\ \hline
+    KB4 & RQ3 & Biaya validator jujur & \textit{Reward} bersih turun paling banyak 2\% tanpa serangan dan 5\% saat diserang; indeks Gini naik paling banyak 0,01 \\ \hline
   \end{tabularx}
 \end{table}
 
 \section{Hipotesis}
 \label{sec:hipotesis}
 
-Hipotesis diturunkan dari empat premis literatur. Gasper berparameter statis rentan dan mitigasinya masih manual \parencite{hou2021squirrl,laneve2025stochastic}. Pertahanan DRL adaptif mengungguli pertahanan statis dan heuristik \parencite{skowronski2026adaptive}. Pertahanan ko-evolusioner lebih tangguh daripada pertahanan yang dilatih melawan penyerang tetap \parencite{wushishi2026coadam}. Terakhir, penyetelan adaptif layak diterapkan selama perubahannya dibatasi dan dapat diaudit \parencite{bhore2026bayesian,rizal2025enhancing}.
+Hipotesis diturunkan dari empat premis literatur. Gasper berparameter statis rentan dan mitigasinya masih manual \parencite{hou2021squirrl,laneve2025stochastic}. Pertahanan DRL adaptif mengungguli pertahanan statis dan heuristik \parencite{skowronski2026adaptive}. Pertahanan ko-evolusioner lebih tangguh daripada pertahanan yang dilatih melawan penyerang tetap \parencite{wushishi2026coadam}. Terakhir, penyetelan adaptif layak diterapkan selama perubahannya dibatasi dan dapat diaudit \parencite{bhore2026bayesian,rizal2025enhancing}. Premis kedua dan ketiga berasal dari PoW dan IIoT, bukan dari Gasper, sehingga keduanya diperlakukan sebagai dugaan awal yang diuji ulang di arena Gasper, bukan sebagai fakta.
 
-Sebagai contoh,  $\mu^{\mathrm{MARL}}_{m,r}$ dan $\mu^{c}_{m,r}$ adalah rata-rata metrik $m$ untuk pertahanan MARL dan pembanding $c$ ketika menghadapi rezim penyerang $r$. Metrik terpilih adalah profit penyerang dan pelanggaran \textit{liveness}. Pembandingnya adalah statis bawaan, statis terbaik, heuristik adaptif, dan RL tunggal. Rezimnya adalah penyerang terskenario, adaptif daring, dan \textit{best-response}. Untuk setiap kombinasi tersebut diuji
+Misalkan $\mu^{\mathrm{MARL}}_{m,r}$ dan $\mu^{c}_{m,r}$ adalah rata-rata metrik $m$ untuk pertahanan MARL dan pembanding $c$ ketika menghadapi rezim penyerang $r$. Metrik terpilih adalah profit penyerang dan pelanggaran \textit{liveness}. Pembandingnya adalah statis bawaan, statis terbaik, heuristik adaptif, dan RL tunggal. Rezimnya adalah penyerang berskenario, adaptif daring, dan \textit{best-response}. Untuk setiap kombinasi tersebut diuji
 \begin{equation}
   H_0: \mu^{\mathrm{MARL}}_{m,r} = \mu^{c}_{m,r}
   \qquad \text{terhadap} \qquad
@@ -63,7 +63,7 @@ Sebagai contoh,  $\mu^{\mathrm{MARL}}_{m,r}$ dan $\mu^{c}_{m,r}$ adalah rata-rat
   \label{eq:hipotesis}
   \eqcaption{Pasangan hipotesis per metrik, pembanding, dan rezim}
 \end{equation}
-Hipotesis alternatif menyatakan bahwa pertahanan MARL menghasilkan profit penyerang dan pelanggaran \textit{liveness} yang lebih rendah. Dengan dua metrik, empat pembanding, dan tiga rezim, terdapat 24 pasang hipotesis yang dikoreksi untuk pengujian ganda agar peluang kesalahan keseluruhan tetap terkendali. Pelanggaran \textit{safety} tidak diuji sebagai hipotesis karena diperlakukan sebagai syarat mutlak, yaitu harus nol.
+Hipotesis alternatif menyatakan bahwa pertahanan MARL menghasilkan profit penyerang dan pelanggaran \textit{liveness} yang lebih rendah. Dengan dua metrik, empat pembanding, dan tiga rezim, terdapat 24 pasang hipotesis yang dikoreksi untuk pengujian ganda agar peluang kesalahan keseluruhan tetap terkendali. Pelanggaran \textit{safety} tidak diuji sebagai hipotesis karena diperlakukan sebagai syarat mutlak, yaitu harus nol. RQ1 dan RQ3 juga tidak dirumuskan sebagai hipotesis karena sifatnya verifikasi dan deskriptif, sehingga keberhasilannya dinilai langsung lewat KB1 dan KB4.
 
 Terdapat sebuah dugaan tambahan yang diuji sebagai analisis. Melawan penyerang pengganggu yang rela rugi demi menghentikan finalisasi, penyetelan insentif mungkin tidak efektif karena penyerang semacam itu tidak digerakkan oleh profit. Jika dugaan ini benar, temuannya berguna untuk memisahkan serangan yang dapat diredam insentif dari serangan yang membutuhkan perubahan aturan pemilihan cabang.
 
@@ -81,18 +81,18 @@ Agar penelitian dapat diselesaikan dalam dua semester, cakupannya dibatasi seper
     \hline
     \textbf{Komponen} & \textbf{Termasuk} & \textbf{Di luar} \\ \hline
     Protokol & Gasper (LMD-GHOST dan Casper FFG) & Tendermint, Ouroboros \\ \hline
-    Serangan & Penahanan dan pelepasan blok, \textit{balancing}, \textit{censorship attestation}; tujuan profit dan tujuan pengganggu & MEV, \textit{long-range}, \textit{time attack}, \textit{bouncing} terskenario \\ \hline
+    Serangan & Penahanan dan pelepasan blok, \textit{balancing}, \textit{censorship attestation},  tujuan profit, dan tujuan pengganggu & MEV, \textit{long-range}, \textit{time attack}, \textit{bouncing} berskenario \\ \hline
     Aksi pertahanan & $\kappa_r$, $\kappa_s$, $\lambda_{inc}$, $\kappa_l$ dalam batas & Ambang dua pertiga, durasi slot dan \textit{epoch}, aturan pemilihan rantai, \textit{proposer boost} \\ \hline
     Simulator & Model peristiwa diskret level slot dan \textit{epoch} & Klien \textit{full node}, P2P, \textit{testnet}, \textit{mainnet} \\ \hline
     Skala & 13 (verifikasi), 64 sampai 256 (utama), hingga 1.000 (uji skala) validator & Ratusan ribu validator \\ \hline
-    Data dan komputasi & Dataset \textit{reward} Beacon Chain \parencite{yan2025data}, API beaconcha.in; MacBook Pro M5 Pro, GPU kampus bersyarat & Komputasi awan berbayar \\ \hline
+    Data dan komputasi & Dataset \textit{reward} Beacon Chain \parencite{yan2025data}, API beaconcha.in, GPU MacBook Pro M5 Pro, GPU kampus bersyarat & Komputasi awan berbayar \\ \hline
   \end{tabularx}
 \end{table}
 
 \section{Metodologi}
 \label{sec:metodologi}
 
-Penelitian ini memakai metode eksperimen simulasi kuantitatif dalam delapan tahap dengan tiga gerbang keputusan, seperti pada Gambar~\ref{fig:metodologi}. Gerbang G0 menentukan lokasi komputasi, G1 memastikan simulator lolos verifikasi dan kalibrasi, dan G2 memastikan pelatihan konvergen. Pelatihan agen hanya dimulai jika G1 lolos, sehingga hasil eksperimen tidak dibangun di atas simulator yang belum layak.
+Penelitian ini memakai metode eksperimen simulasi kuantitatif dalam delapan tahap dengan tiga gerbang keputusan, seperti pada Gambar~\ref{fig:metodologi}. Gerbang G0 adalah keputusan sumber daya, bukan uji ilmiah, karena hanya memilih lokasi komputasi berdasarkan kecepatan pelatihan yang terukur. Uji kelayakan yang sebenarnya ada pada G1, yang memastikan simulator lolos verifikasi dan kalibrasi, dan G2, yang memastikan pelatihan konvergen. Pelatihan agen hanya dimulai jika G1 lolos, sehingga hasil eksperimen tidak dibangun di atas simulator yang belum layak.
 
 \begin{figure}[!htb]
   \centering
@@ -129,4 +129,4 @@ Penelitian ini memakai metode eksperimen simulasi kuantitatif dalam delapan taha
 \section{Sistematika Penulisan}
 \label{sec:sistematika}
 
-Bab II membahas Gasper, serangan strategis, analisis keamanan konsensus, dasar RL dan MARL, serta posisi penelitian. Bab III menganalisis kondisi saat ini, kebutuhan, dan pemilihan solusi. Bab IV memaparkan desain arena penyerang dan pertahanan. Bab V merinci rencana implementasi, desain pengujian, serta risiko dan mitigasinya.
+Bab II membahas Gasper, serangan strategis, analisis keamanan konsensus, dasar RL dan MARL, serta posisi penelitian. Bab III menganalisis kondisi saat ini, kebutuhan, dan pemilihan solusi. Bab IV memaparkan desain arena penyerang dan pertahanan. Bab V merinci rencana implementasi, desain pengujian, serta risiko dan mitigasinya. Lampiran A memuat perluasan penelusuran pustaka, matriks keterlacakan, rencana artikel, dan kerangka antarmuka arena.

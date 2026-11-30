@@ -4,7 +4,7 @@
 \section{Analisis Kondisi Saat Ini}
 \label{sec:kondisi}
 
-Sistem pertahanan Gasper saat ini berjalan sebagai siklus, seperti pada Gambar~\ref{fig:kondisi}. Spesifikasi protokol menetapkan parameter tetap, lapisan konsensus mengolah blok dan suara menjadi keluaran berupa justifikasi, finalisasi, \textit{reward}, dan penalti, lalu keluaran tersebut dinilai melalui analisis formal dengan penyerang terskenario. Jika serangan baru ditemukan, tambalan dirancang secara manual dan dimasukkan kembali ke spesifikasi. Siklus ini lambat dan bergantung pada manusia, sedangkan penyerang dapat membaca parameter yang tetap dan menyesuaikan strateginya kapan saja.
+Sistem pertahanan Gasper saat ini berjalan sebagai siklus, seperti pada Gambar~\ref{fig:kondisi}. Spesifikasi protokol menetapkan parameter tetap, lapisan konsensus mengolah blok dan suara menjadi keluaran berupa justifikasi, finalisasi, \textit{reward}, dan penalti, lalu keluaran tersebut dinilai melalui analisis formal dengan penyerang berskenario. Jika serangan baru ditemukan, tambalan dirancang secara manual dan dimasukkan kembali ke spesifikasi. Siklus ini lambat dan bergantung pada manusia, sedangkan penyerang dapat membaca parameter yang tetap dan menyesuaikan strateginya kapan saja.
 
 \begin{figure}[!htb]
   \centering
@@ -14,7 +14,7 @@ Sistem pertahanan Gasper saat ini berjalan sebagai siklus, seperti pada Gambar~\
     \node[blok] (val) at (9.6,0) {\textbf{Jaringan validator}\\[1pt]\scriptsize Validator jujur: mengikuti protokol\\\scriptsize Koalisi penyerang: $<1/3$ \textit{stake},\\\scriptsize strategi berubah};
     \node[blok] (kons) at (4.8,-2.6) {\textbf{Lapisan konsensus}\\LMD-GHOST dan\\Casper FFG};
     \node[blok] (kel) at (9.6,-2.6) {\textbf{Keluaran}\\justifikasi, finalisasi,\\\textit{reward}, penalti};
-    \node[blokmasalah] (eval) at (9.6,-5.2) {\textbf{Evaluasi keamanan}\\analisis formal dengan\\penyerang terskenario};
+    \node[blokmasalah] (eval) at (9.6,-5.2) {\textbf{Evaluasi keamanan}\\analisis formal dengan\\penyerang berskenario};
     \node[blok] (temu) at (4.8,-5.2) {\textbf{Temuan}\\serangan baru};
     \node[blokmasalah] (tambal) at (0,-5.2) {\textbf{Tambalan manual}\\melalui pembaruan\\protokol};
     \draw[panah] (spek) |- node[ket, pos=0.72, above]{aturan dan parameter} (kons);

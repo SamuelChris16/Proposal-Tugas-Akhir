@@ -3,19 +3,18 @@
 
 \section{Metode Penelusuran}
 \label{sec:penelusuran}
-
-Penelusuran dilakukan di Scopus dengan kueri \texttt{TITLE-ABS-KEY(("proof of stake" OR blockchain OR consensus) AND "reinforcement learning" AND (attack OR defense OR security OR "selfish mining"))}. Seluruh hasilnya di-\textit{filter} menjadi tujuh artikel jurnal Q1 terbitan minimal 2025, lalu dilengkapi dua rujukan fondasional, yaitu spesifikasi Gasper \parencite{buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Sembilan dokumen acuan ini masih tergolong sempit, sehingga penelusuran akan diperluas dengan kueri serangan PoS tanpa syarat RL, kueri metode MARL berbasis populasi, dan kueri desain insentif PoS. Protokol perluasannya dicantumkan pada Lampiran~\ref{lamp:penelusuran}.
+Penelusuran dilakukan di Scopus dengan kueri \texttt{TITLE-ABS-KEY(("proof of stake" OR blockchain OR consensus) AND "reinforcement learning" AND (attack OR defense OR security OR "selfish mining"))}. Seluruh hasilnya di-\textit{filter} menjadi tujuh artikel jurnal Q1 terbitan minimal 2025, lalu dilengkapi dua rujukan fondasional, yaitu spesifikasi Gasper \parencite {buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Sembilan dokumen acuan ini masih tergolong sempit, sehingga penelusuran akan diperluas dengan kueri serangan PoS tanpa syarat RL, kueri metode MARL berbasis populasi, dan kueri desain insentif PoS. Protokol perluasannya dicantumkan pada Lampiran~\ref{lamp:penelusuran}.
 
 \section{Konsensus Proof-of-Stake Gasper}
 \label{sec:gasper}
 
-Gasper memadukan dua aturan \parencite{buterin2020combining,laneve2025stochastic}. LMD-GHOST memilih cabang dengan bobot suara terbaru terbesar, sedangkan Casper FFG memberi finalitas dua tahap. Sebuah \textit{checkpoint} $c$ menjadi \textit{justified} jika
+Gasper memadukan dua aturan, yaitu LMD-GHOST untuk memilih cabang dengan bobot suara terbaru terbesar dan Casper FFG untuk memberi finalitas dua tahap \parencite{buterin2020combining,laneve2025stochastic}. Sebuah \textit{checkpoint} $c$ menjadi \textit{justified} jika
 \begin{equation}
   \sum_{i \in V_c} \mathrm{stake}_i \;\geq\; \frac{2}{3} \sum_{j \in V} \mathrm{stake}_j
   \label{eq:justified}
   \eqcaption{Kondisi justifikasi \textit{checkpoint}}
 \end{equation}
-dengan $V_c$ adalah validator yang memilih $c$ dan $V$ adalah seluruh validator aktif. Artinya, \textit{checkpoint} baru dianggap sah jika pendukungnya memegang minimal dua pertiga total \textit{stake}.
+dengan $V_c$ adalah validator yang memilih $c$ dan $V$ adalah seluruh validator aktif. Dengan demikian, \textit{checkpoint} baru dianggap sah jika pendukungnya memegang minimal dua pertiga total \textit{stake}.
 
 \textcite{buterin2020combining} membuktikan tiga sifat Gasper, sebagai berikut:
 \begin{enumerate}
@@ -30,12 +29,12 @@ Insentif validator dibangun dari \textit{reward} dasar berikut \parencite{laneve
   \label{eq:base-reward}
   \eqcaption{Imbalan dasar validator}
 \end{equation}
-Artinya, \textit{reward} sebanding dengan \textit{stake} validator dan berbanding terbalik dengan akar total \textit{stake}. Sekitar 7/8 \textit{reward} berasal dari \textit{attestation} dan 1/8 dari mengusulkan blok \parencite{john2025economics}. Rata-rata validator memperoleh sekitar 0,76 ETH pada tahun pertama PoS, dan ketimpangan distribusinya dapat diukur dengan indeks Gini \parencite{yan2025data}. Validator yang memberi suara ganda terkena \textit{slashing} sebesar 1/32 saldo, suara yang melewati batas inklusi 32 slot ditolak, dan validator yang tidak aktif kehilangan \textit{stake} secara bertahap melalui \textit{inactivity leak}. Keempat besaran inilah yang nantinya disetel agen pertahanan.
+Artinya, \textit{reward} sebanding dengan \textit{stake} validator dan berbanding terbalik dengan akar total \textit{stake}. Sekitar 7/8 \textit{reward} berasal dari \textit{attestation} dan 1/8 dari mengusulkan blok \parencite{john2025economics}. Rata-rata validator memperoleh sekitar 0,76 ETH pada tahun pertama PoS, dan ketimpangan distribusinya dapat diukur dengan indeks Gini \parencite{yan2025data}. Validator yang memberi suara ganda terkena \textit{slashing} sebesar 1/32 saldo, suara yang melewati batas inklusi 32 slot ditolak, dan validator yang tidak aktif kehilangan \textit{stake} secara bertahap melalui \textit{inactivity leak}. Keempat parameter inilah yang nantinya diatur oleh agen pertahanan.
 
 \section{Serangan Strategis dan Mitigasinya}
 \label{sec:serangan}
 
-Serangan terhadap Gasper umumnya memanipulasi waktu pelepasan blok dan suara tanpa memalsukan tanda tangan. Tabel~\ref{tab:serangan} merangkum serangan utama beserta mitigasi yang ada. Perlu diperhatikan bahwa \textit{slashing} hanya menghukum pesan ganda, sedangkan menahan blok atau suara lalu melepasnya pada waktu tertentu tidak dapat dibuktikan secara kriptografis \parencite{buterin2020combining,hou2021squirrl}. Perilaku menahan karena itu hanya dapat ditekan melalui insentif yang terkait ketepatan waktu, yaitu batas inklusi dan \textit{inactivity leak}.
+Serangan terhadap Gasper umumnya memanipulasi waktu pelepasan blok dan \textit{voting} tanpa memalsukan tanda tangan. Tabel~\ref{tab:serangan} merangkum serangan utama beserta mitigasi yang ada. Perlu diperhatikan bahwa \textit{slashing} hanya menghukum pesan ganda, sedangkan menahan blok atau suara lalu melepasnya pada waktu tertentu tidak dapat dibuktikan secara kriptografis \parencite{buterin2020combining,hou2021squirrl}. Perilaku menahan karena itu hanya dapat ditekan melalui insentif yang terkait ketepatan waktu, yaitu batas inklusi dan \textit{inactivity leak}.
 
 \begin{table}[!htb]
   \centering
@@ -47,17 +46,17 @@ Serangan terhadap Gasper umumnya memanipulasi waktu pelepasan blok dan suara tan
     \textbf{Serangan} & \textbf{Mekanisme} & \textbf{Mitigasi yang ada} \\ \hline
     \textit{Balancing} & Memecah suara validator jujur ke dua cabang sehingga tidak ada cabang yang mencapai dua pertiga \parencite{laneve2025stochastic} & \textit{Proposer boost} 40\% \\ \hline
     \textit{Bouncing} & Memindahkan justifikasi antarcabang secara bergantian \parencite{laneve2025stochastic} & Batas slot suara, pernah diterapkan lalu dicabut \\ \hline
-    \textit{Time attack} & Memanfaatkan \textit{inactivity leak} untuk menggerus \textit{stake} validator jujur \parencite{laneve2025stochastic} & Di luar cakupan \\ \hline
+    \textit{Time attack} & Memanfaatkan \textit{inactivity leak} untuk mengurangi \textit{stake} validator jujur \parencite{laneve2025stochastic} & Di luar cakupan \\ \hline
     Penahanan blok dan suara & Melepas blok atau suara pada waktu strategis untuk menaikkan \textit{reward} relatif hingga 30\% \parencite{hou2021squirrl} & Belum ada yang khusus \\ \hline
   \end{tabularx}
 \end{table}
 
-Setiap mitigasi juga bermata dua. Batas inklusi yang ketat menutup ruang penundaan suara, tetapi menghukum validator jujur saat latensi tinggi \parencite{buterin2020combining}. \textit{Inactivity leak} dirancang untuk memulihkan finalitas, tetapi dapat dipakai penyerang. Nilai terbaik setiap parameter karena itu bergantung pada jenis serangan dan kondisi jaringan, dan inilah alasan perlunya penyetelan adaptif.
+Batas inklusi yang ketat menutup celah penundaan suara, tetapi validator jujur ikut terhukum saat jaringan sedang lambat \parencite{buterin2020combining}. \textit{Inactivity leak} dirancang untuk memulihkan finalitas, tetapi penyerang juga bisa memanfaatkannya. Oleh karena itu, nilai terbaik tiap parameter bergantung pada jenis serangan dan kondisi jaringan. Ketergantungan inilah yang membuat penyetelan adaptif diperlukan.
 
 \section{Analisis Keamanan Konsensus}
 \label{sec:pendekatan}
 
-Terdapat tiga pendekatan yang relevan. Pertama, \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur presisi meskipun penyerangnya terskenario. Kedua, \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. Ketiga, \textcite{rizal2025enhancing} mensurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang belajar. Tugas akhir ini menggunakan model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
+Terdapat tiga pendekatan yang relevan. Pertama, \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur presisi meskipun penyerangnya berskenario. Kedua, \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. Ketiga, \textcite{rizal2025enhancing} mensurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang belajar. Tugas akhir ini menggunakan model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
 
 \section{Dasar Reinforcement Learning}
 \label{sec:dasar-rl}
@@ -157,7 +156,7 @@ Tabel~\ref{tab:posisi} menempatkan tugas akhir ini di antara penelitian terkait 
   \begin{tabularx}{\textwidth}{|L{3.7cm}|L{2.3cm}|L{2.3cm}|Y|}
     \hline
     \textbf{Penelitian} & \textbf{Domain} & \textbf{Pihak yang belajar} & \textbf{Celah} \\ \hline
-    \textcite{laneve2025stochastic} & Gasper & Tidak ada & Penyerang terskenario \\ \hline
+    \textcite{laneve2025stochastic} & Gasper & Tidak ada & Penyerang berskenario \\ \hline
     \textcite{hou2021squirrl} & PoW, Casper FFG & Penyerang & Pertahanan statis \\ \hline
     \textcite{skowronski2026adaptive} & PoW & Pertahanan & Penyerang berbasis aturan \\ \hline
     \textcite{wushishi2026coadam} & IIoT & Keduanya & Bukan \textit{blockchain} \\ \hline

@@ -79,7 +79,7 @@ Setiap 500 episode, kebijakan penyerang disimpan ke kumpulan, dan lawan pada set
   \begin{algorithmic}[1]
     \Require Simulator Gasper lolos G1, jumlah episode $E$, panjang fase $F$, ukuran kumpulan $K=10$, $p_{\mathrm{pool}}=0{,}30$, interval potret 500 episode
     \Ensure Kebijakan pertahanan beku $\pi^{d}_{*}$
-    \STATE Inisialisasi $Q^{d}_{\theta}$, $Q^{a}_{\psi}$, jaringan target, \textit{replay buffer} $\mathcal{B}^{d}, \mathcal{B}^{a}$, dan kumpulan $\mathcal{P} \leftarrow \{\text{penyerang terskenario}\}$
+    \STATE Inisialisasi $Q^{d}_{\theta}$, $Q^{a}_{\psi}$, jaringan target, \textit{replay buffer} $\mathcal{B}^{d}, \mathcal{B}^{a}$, dan kumpulan $\mathcal{P} \leftarrow \{\text{penyerang berskenario}\}$
     \FOR{$e = 1$ \TO $E$}
       \STATE $\textit{fase} \leftarrow$ \textsc{Pertahanan} jika $\lfloor e/F \rfloor$ genap, selainnya \textsc{Penyerang}
       \STATE Ambil lawan $\pi^{a}$ menurut Persamaan~\eqref{eq:pool} dari $\{\pi^{a}_{\mathrm{kini}}\} \cup \mathcal{P}$
@@ -119,7 +119,7 @@ Setelah pelatihan selesai, arena menghasilkan dua keluaran. Keluaran pertama ada
     \textbf{Aspek} & \textbf{Saat ini} & \textbf{Usulan} & \textbf{Masalah} \\ \hline
     Parameter & Konstanta publik & Disetel dalam batas dan deterministik terhadap keadaan \textit{on-chain} (S1) & M1 \\ \hline
     Mitigasi & Tambalan manual per serangan & Kebijakan umum yang dibatasi dan konfigurasi statis tangguh (S2) & M2 \\ \hline
-    Evaluasi & Penyerang terskenario & Tiga rezim penyerang, termasuk \textit{best-response}, dengan simulator terverifikasi (S3) & M3 \\ \hline
+    Evaluasi & Penyerang berskenario & Tiga rezim penyerang, termasuk \textit{best-response}, dengan simulator terverifikasi (S3) & M3 \\ \hline
     Biaya & Tidak diukur & Biaya per validator, per operator, dan indeks Gini; kurva Pareto (S4) & M4 \\ \hline
   \end{tabularx}
 \end{table}
