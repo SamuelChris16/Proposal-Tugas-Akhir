@@ -1,9 +1,11 @@
 \chapter{STUDI LITERATUR}
 \label{chap:literatur}
 
+Bab ini menyiapkan dasar bagi desain pada Bab IV. Pembahasan dimulai dari cara literatur dikumpulkan, lalu protokol Gasper beserta serangannya, dasar \textit{reinforcement learning} yang dipakai, dan diakhiri dengan posisi tugas akhir ini terhadap penelitian terkait. Persamaan disertakan hanya jika dipakai langsung pada desain dan pengujian.
+
 \section{Metode Penelusuran}
 \label{sec:penelusuran}
-Penelusuran dilakukan di Scopus dengan kueri \texttt{TITLE-ABS-KEY(("proof of stake" OR blockchain OR consensus) AND "reinforcement learning" AND (attack OR defense OR security OR "selfish mining"))}. Seluruh hasilnya di-\textit{filter} menjadi tujuh artikel jurnal Q1 terbitan minimal 2025, lalu dilengkapi dua rujukan fondasional, yaitu spesifikasi Gasper \parencite {buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Sembilan dokumen acuan ini masih tergolong sempit, sehingga penelusuran akan diperluas dengan kueri serangan PoS tanpa syarat RL, kueri metode MARL berbasis populasi, dan kueri desain insentif PoS. Protokol perluasannya dicantumkan pada Lampiran~\ref{lamp:penelusuran}.
+Penelusuran dilakukan di Scopus dengan kueri \texttt{TITLE-ABS-KEY(("proof of stake" OR blockchain OR consensus) AND "reinforcement learning" AND (attack OR defense OR security OR "selfish mining"))}. Seluruh hasilnya di-\textit{filter} menjadi tujuh artikel jurnal Q1 terbitan minimal 2025, lalu dilengkapi dua rujukan fondasional, yaitu spesifikasi Gasper \parencite{buterin2020combining} dan kerangka SquirRL \parencite{hou2021squirrl}. Sembilan dokumen acuan ini masih terlalu sedikit untuk menyatakan adanya celah penelitian, sehingga penelusuran akan diperluas dengan kueri serangan PoS tanpa syarat RL, kueri metode MARL berbasis populasi, dan kueri desain insentif PoS. Protokol perluasannya dicantumkan pada Lampiran~\ref{lamp:penelusuran}.
 
 \section{Konsensus Proof-of-Stake Gasper}
 \label{sec:gasper}
@@ -29,7 +31,7 @@ Insentif validator dibangun dari \textit{reward} dasar berikut \parencite{laneve
   \label{eq:base-reward}
   \eqcaption{Imbalan dasar validator}
 \end{equation}
-Artinya, \textit{reward} sebanding dengan \textit{stake} validator dan berbanding terbalik dengan akar total \textit{stake}. Sekitar 7/8 \textit{reward} berasal dari \textit{attestation} dan 1/8 dari mengusulkan blok \parencite{john2025economics}. Rata-rata validator memperoleh sekitar 0,76 ETH pada tahun pertama PoS, dan ketimpangan distribusinya dapat diukur dengan indeks Gini \parencite{yan2025data}. Validator yang memberi suara ganda terkena \textit{slashing} sebesar 1/32 saldo, suara yang melewati batas inklusi 32 slot ditolak, dan validator yang tidak aktif kehilangan \textit{stake} secara bertahap melalui \textit{inactivity leak}. Keempat parameter inilah yang nantinya diatur oleh agen pertahanan.
+Artinya, \textit{reward} sebanding dengan \textit{stake} validator dan berbanding terbalik dengan akar total \textit{stake}. Sekitar 7/8 \textit{reward} berasal dari \textit{attestation} dan 1/8 dari mengusulkan blok \parencite{john2025economics}. Pada periode 15 September 2022 sampai 15 September 2023, rata-rata validator memperoleh sekitar 0,76 ETH, dan ketimpangan distribusinya dapat diukur dengan indeks Gini \parencite{yan2025data}. Imbalan sekecil ini membuat selisih beberapa persen sudah terasa bagi validator, sehingga biaya pertahanan perlu diukur (KB4). Validator yang memberi suara ganda terkena \textit{slashing} sebesar 1/32 saldo, suara yang melewati batas inklusi 32 slot ditolak, dan validator yang tidak aktif kehilangan \textit{stake} secara bertahap melalui \textit{inactivity leak}. Keempat parameter inilah yang nantinya diatur oleh agen pertahanan.
 
 \section{Serangan Strategis dan Mitigasinya}
 \label{sec:serangan}
@@ -46,7 +48,7 @@ Serangan terhadap Gasper umumnya memanipulasi waktu pelepasan blok dan \textit{v
     \textbf{Serangan} & \textbf{Mekanisme} & \textbf{Mitigasi yang ada} \\ \hline
     \textit{Balancing} & Memecah suara validator jujur ke dua cabang sehingga tidak ada cabang yang mencapai dua pertiga \parencite{laneve2025stochastic} & \textit{Proposer boost} 40\% \\ \hline
     \textit{Bouncing} & Memindahkan justifikasi antarcabang secara bergantian \parencite{laneve2025stochastic} & Batas slot suara, pernah diterapkan lalu dicabut \\ \hline
-    \textit{Time attack} & Memanfaatkan \textit{inactivity leak} untuk mengurangi \textit{stake} validator jujur \parencite{laneve2025stochastic} & Di luar cakupan \\ \hline
+    \textit{Time attack} & Memanfaatkan \textit{inactivity leak} untuk mengurangi \textit{stake} validator jujur \parencite{laneve2025stochastic} & Belum ada yang khusus, dan di luar cakupan tugas akhir ini \\ \hline
     Penahanan blok dan suara & Melepas blok atau suara pada waktu strategis untuk menaikkan \textit{reward} relatif hingga 30\% \parencite{hou2021squirrl} & Belum ada yang khusus \\ \hline
   \end{tabularx}
 \end{table}
@@ -56,12 +58,12 @@ Batas inklusi yang ketat menutup celah penundaan suara, tetapi validator jujur i
 \section{Analisis Keamanan Konsensus}
 \label{sec:pendekatan}
 
-Terdapat tiga pendekatan yang relevan. Pertama, \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur presisi meskipun penyerangnya berskenario. Kedua, \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. Ketiga, \textcite{rizal2025enhancing} mensurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang belajar. Tugas akhir ini menggunakan model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
+Untuk menguji keamanan dari Gasper, terdapat tiga pendekatan utama. Pertama, \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur presisi meskipun penyerangnya berskenario. Kedua, \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. Ketiga, \textcite{rizal2025enhancing} menyurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang ikut belajar. Tugas akhir ini menggunakan model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
 
 \section{Dasar Reinforcement Learning}
 \label{sec:dasar-rl}
 
-Pada RL, agen belajar mengambil keputusan dengan mencoba aksi dan menerima \textit{reward}. Pada sistem kritis seperti konsensus, agen tidak boleh mengejar \textit{reward} dengan mengorbankan keselamatan jaringan, sehingga dipakai \textit{Constrained Markov Decision Process} (CMDP) \parencite{skowronski2026adaptive}:
+Pada RL, agen belajar mengambil keputusan dengan mencoba aksi dan menerima \textit{reward}. Pada sistem kritis, seperti konsensus, agen tidak boleh mengejar \textit{reward} dengan mengorbankan keselamatan jaringan, sehingga dipakai \textit{Constrained Markov Decision Process} (CMDP) \parencite{skowronski2026adaptive}:
 \begin{equation}
   \max_{\pi}\; \mathbb{E}_{\pi}\!\left[\sum_{t} \gamma^{t} r_t\right]
   \quad \text{dengan syarat} \quad
@@ -75,9 +77,7 @@ Artinya, agen mencari kebijakan $\pi$ yang memaksimalkan \textit{reward} terdisk
   \label{eq:markov-game}
   \eqcaption{Tupel \textit{Markov game} dua pihak}
 \end{equation}
-Artinya, pertahanan ($d$) dan penyerang ($a$) masing-masing punya aksi, \textit{reward}, dan pengamatan sendiri, tetapi berbagi satu dinamika $P$ dengan kendala $\mathcal{C}$. Karena kepentingan keduanya berlawanan, setiap perubahan kebijakan satu agen mengubah lingkungan bagi agen lainnya.
-
-Kedua agen dilatih dengan \textit{Double Deep Q-Network} (DDQN), yang memisahkan pemilihan aksi dan penilaiannya agar nilai Q tidak dilebih-lebihkan \parencite{skowronski2026adaptive}:
+Artinya, pertahanan ($d$) dan penyerang ($a$) masing-masing punya aksi, \textit{reward}, dan pengamatan sendiri, tetapi berbagi satu dinamika $P$ dengan kendala $\mathcal{C}$. Karena kepentingan keduanya berlawanan, setiap perubahan kebijakan satu agen mengubah lingkungan bagi agen lainnya. Kedua agen dilatih dengan \textit{Double Deep Q-Network} (DDQN), yang memisahkan pemilihan aksi dan penilaiannya agar nilai Q tidak dilebih-lebihkan \parencite{skowronski2026adaptive}:
 \begin{equation}
   y_t = r_t + \gamma\, Q_{\theta^{-}}\!\Big(s_{t+1},\, \argmax_{a'} Q_{\theta}(s_{t+1}, a')\Big)
   \label{eq:ddqn}
@@ -89,7 +89,7 @@ Jaringan utama $\theta$ memilih aksi terbaik, sedangkan jaringan target $\theta^
   \label{eq:dueling}
   \eqcaption{Dekomposisi nilai arsitektur \textit{dueling}}
 \end{equation}
-sedangkan \textit{Prioritized Experience Replay} (PER) mengutamakan pengalaman yang galatnya besar agar pola serangan yang jarang tetap dipelajari. Gabungan ketiganya memberi penekanan serangan tertinggi dengan variasi terkecil, dan aksinya yang diskret menghasilkan keluaran identik di semua \textit{node} \parencite{skowronski2026adaptive}. Pelatihan dua agen berisiko membuat pertahanan hanya pandai melawan lawan terakhir. Untuk mencegahnya, lawan pada setiap episode diambil dari kumpulan penyerang historis \parencite{wushishi2026coadam}:
+sedangkan \textit{Prioritized Experience Replay} (PER) mengutamakan pengalaman yang galatnya besar agar pola serangan yang jarang tetap dipelajari. Pada studi PoW tersebut, gabungan ketiganya memberi penekanan serangan tertinggi dengan variasi terkecil, dan aksinya yang diskret menghasilkan keluaran identik di semua \textit{node} \parencite{skowronski2026adaptive}. Alasan memilih DDQN dibandingkan PPO atau DDPG dibahas pada Tabel~\ref{tab:keputusan}. Pelatihan dua agen berisiko membuat pertahanan hanya pandai melawan lawan terakhir. Untuk mencegahnya, lawan pada setiap episode diambil dari kumpulan penyerang historis \parencite{wushishi2026coadam}:
 \begin{equation}
   \pi^{a} \sim (1 - p_{\mathrm{pool}})\,\delta_{\pi^{a}_{\mathrm{kini}}} + \frac{p_{\mathrm{pool}}}{K}\sum_{k=1}^{K} \delta_{\pi^{a}_{(k)}}
   \label{eq:pool}
@@ -106,7 +106,7 @@ Ketangguhan pertahanan diukur terhadap penyerang terkuat, bukan hanya rata-rata.
   \label{eq:profit}
   \eqcaption{Profit relatif penyerang}
 \end{equation}
-Artinya, profit relatif adalah selisih imbal hasil penyerang terhadap imbal hasil seandainya ia jujur, sehingga nilai positif berarti serangan menguntungkan. Ukuran kedua adalah \textit{exploitability} \parencite{wushishi2026coadam}:
+Artinya, profit relatif adalah selisih imbalan penyerang terhadap imbalan hasil seandainya ia jujur, sehingga nilai positif berarti serangan menguntungkan. Ukuran kedua adalah \textit{exploitability} \parencite{wushishi2026coadam}:
 \begin{equation}
   \varepsilon_{\mathrm{exploit}} = \max_{\pi^{a} \in \Pi^{a}} V^{a}\big(\pi^{a}, \pi^{d}_{*}\big) - V^{a}\big(\pi^{a}_{\mathrm{ko}}, \pi^{d}_{*}\big)
   \label{eq:exploit}
@@ -126,7 +126,7 @@ Artinya, pertahanan dihukum jika penyerang untung, finalisasi terlambat lebih da
   \label{eq:batasan}
   \eqcaption{Batasan perubahan parameter}
 \end{equation}
-Artinya, setiap parameter harus tetap di dalam rentangnya, berubah paling banyak satu langkah per keputusan, dan tidak bergeser terlalu jauh dalam jendela $H$ \textit{epoch}. Nilai rentang dan langkahnya disajikan pada Tabel~\ref{tab:parameter}. Langkah 5\% dipilih karena langkah 1\% membuat parameter terlalu sering berganti, sedangkan langkah 10 sampai 15\% membuat kinerja tidak stabil \parencite{skowronski2026adaptive}.
+Artinya, setiap parameter harus tetap di dalam rentangnya, berubah paling banyak satu langkah per keputusan, dan tidak bergeser terlalu jauh dalam jendela $H$ \textit{epoch}. Nilai rentang dan langkahnya disajikan pada Tabel~\ref{tab:parameter}. Langkah 5\% dipilih karena langkah 1\% membuat parameter terlalu sering berganti, sedangkan langkah 10-15\% membuat kinerja tidak stabil \parencite{skowronski2026adaptive}.
 
 \begin{table}[!htb]
   \centering
@@ -146,7 +146,7 @@ Artinya, setiap parameter harus tetap di dalam rentangnya, berubah paling banyak
 \section{Penelitian Terkait dan Posisi}
 \label{sec:terkait}
 
-Tabel~\ref{tab:posisi} menempatkan tugas akhir ini di antara penelitian terkait berdasarkan pihak yang belajar. Studi terdekat adalah \textcite{skowronski2026adaptive}, yang sudah memakai pertahanan DRL dengan \textit{action masking} pada \textit{blockchain}, tetapi pada PoW dengan penyerang berbasis aturan, dan penulisnya sendiri menyarankan perluasan ke PoS dengan pelatihan \textit{self-play}. Dalam cakupan penelusuran ini, belum ditemukan penelitian yang melatih penyerang dan pertahanan secara bersamaan pada aturan finalisasi Gasper sambil mengukur biaya bagi validator jujur. Karena bidang ini berkembang cepat, klaim tersebut akan diperiksa ulang melalui perluasan penelusuran pada Lampiran~\ref{lamp:penelusuran}.
+Pada Tabel~\ref{tab:posisi}, tugas akhir ini terletak di antara penelitian terkait, berdasarkan pihak yang belajar. Studi terdekat adalah \textcite{skowronski2026adaptive}, yang sudah memakai pertahanan DRL dengan \textit{action masking} pada \textit{blockchain}, tetapi pada PoW dengan penyerang berbasis aturan, dan penulisnya sendiri menyarankan perluasan ke PoS dengan pelatihan \textit{self-play}. Dalam cakupan penelusuran ini, belum ditemukan penelitian yang melatih penyerang dan pertahanan secara bersamaan pada aturan finalisasi Gasper sambil mengukur biaya bagi validator jujur. Karena bidang ini berkembang cepat, klaim tersebut akan diperiksa ulang melalui perluasan penelusuran pada Lampiran~\ref{lamp:penelusuran}. Celah tersebut akan dianalisis lebih lanjut pada Bab III.
 
 \begin{table}[!htb]
   \centering
