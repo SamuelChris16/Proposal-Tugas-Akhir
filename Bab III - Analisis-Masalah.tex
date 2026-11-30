@@ -4,7 +4,7 @@
 \section{Analisis Kondisi Saat Ini}
 \label{sec:kondisi}
 
-Sistem pertahanan Gasper saat ini berjalan sebagai siklus, seperti pada Gambar~\ref{fig:kondisi}. Spesifikasi protokol menetapkan parameter tetap, lapisan konsensus mengolah blok dan suara menjadi keluaran berupa justifikasi, finalisasi, \textit{reward}, dan penalti, lalu keluaran tersebut dinilai melalui analisis formal dengan penyerang berskenario. Jika serangan baru ditemukan, tambalan dirancang secara manual dan dimasukkan kembali ke spesifikasi. Siklus ini lambat dan bergantung pada manusia, sedangkan penyerang dapat membaca parameter yang tetap dan menyesuaikan strateginya kapan saja.
+Sistem pertahanan Gasper adalah sebuah siklus, seperti pada Gambar~\ref{fig:kondisi}. Spesifikasi protokol menetapkan parameter tetap, lapisan konsensus mengolah blok dan \textit{attestation} menjadi keluaran berupa \textit{justifikasi}, \textit{finalization}, \textit{reward}, dan \textit{penalty}, lalu keluaran tersebut dinilai melalui analisis formal dengan penyerang berskenario. Jika serangan baru ditemukan, \textit{patching} dirancang secara manual dan dimasukkan kembali ke spesifikasi. Siklus ini lambat dan bergantung pada manusia, sedangkan penyerang dapat membaca parameter yang tetap dan menyesuaikan strateginya kapan saja.
 
 \begin{figure}[!htb]
   \centering
@@ -13,10 +13,10 @@ Sistem pertahanan Gasper saat ini berjalan sebagai siklus, seperti pada Gambar~\
     \node[blok] (spek) at (0,0) {\textbf{Spesifikasi protokol}\\(parameter tetap)\\[1pt]\scriptsize \textit{reward} dasar, \textit{slashing} 1/32,\\\scriptsize batas inklusi 32 slot,\\\scriptsize \textit{inactivity leak}, \textit{boost} 40\%};
     \node[blok] (val) at (9.6,0) {\textbf{Jaringan validator}\\[1pt]\scriptsize Validator jujur: mengikuti protokol\\\scriptsize Koalisi penyerang: $<1/3$ \textit{stake},\\\scriptsize strategi berubah};
     \node[blok] (kons) at (4.8,-2.6) {\textbf{Lapisan konsensus}\\LMD-GHOST dan\\Casper FFG};
-    \node[blok] (kel) at (9.6,-2.6) {\textbf{Keluaran}\\justifikasi, finalisasi,\\\textit{reward}, penalti};
+    \node[blok] (kel) at (9.6,-2.6) {\textbf{Keluaran}\\\textit{justifikasi}, \textit{finalization},\\\textit{reward}, \textit{penalty}};
     \node[blokmasalah] (eval) at (9.6,-5.2) {\textbf{Evaluasi keamanan}\\analisis formal dengan\\penyerang berskenario};
     \node[blok] (temu) at (4.8,-5.2) {\textbf{Temuan}\\serangan baru};
-    \node[blokmasalah] (tambal) at (0,-5.2) {\textbf{Tambalan manual}\\melalui pembaruan\\protokol};
+    \node[blokmasalah] (tambal) at (0,-5.2) {\textbf{\textit{Patching} manual}\\melalui pembaruan\\protokol};
     \draw[panah] (spek) |- node[ket, pos=0.72, above]{aturan dan parameter} (kons);
     \draw[panah] (val) -- node[ket, pos=0.45]{blok dan suara} (kons);
     \draw[panah] (kons) -- (kel);
@@ -30,14 +30,14 @@ Sistem pertahanan Gasper saat ini berjalan sebagai siklus, seperti pada Gambar~\
     \node[lblM] at ($(eval.south east)+(0.1,-0.1)$) {M3};
     \node[lblM] at ($(kel.north east)+(0.1,0.1)$) {M4};
   \end{tikzpicture}}
-  \caption{Model konseptual sistem pertahanan Gasper saat ini. Label M1 sampai M4 menandai letak masalah}
+  \caption{Model konseptual sistem pertahanan Gasper saat ini.}
   \label{fig:kondisi}
 \end{figure}
 
-Dari model tersebut teridentifikasi empat masalah yang saling berkaitan.
+Dari model tersebut teridentifikasi empat masalah yang saling berkaitan, ditandai dengan kotak berwarna merah. Masalah-masalah itu adalah sebagai berikut:
 \begin{enumerate}[label=\textbf{M\arabic*}, leftmargin=*]
   \item \textbf{Parameter tetap dapat dipelajari penyerang} \\Pada PoW, penyerang yang menguji ambang secara bertahap menaikkan profitnya dari $-95\%$ menjadi $+122\%$ pada hari ke-30 \parencite{skowronski2026adaptive}. Agen DRL yang mengetahui aturan insentif Casper FFG juga mampu menaikkan \textit{reward} suara relatifnya hingga 30\% \parencite{hou2021squirrl}.
-  \item \textbf{Mitigasi bersifat reaktif, khusus, dan bermata dua} \\\textit{Proposer boost} dibuat khusus untuk \textit{balancing} \parencite{john2025economics}, sedangkan tambalan \textit{bouncing} pernah diterapkan lalu dicabut \parencite{laneve2025stochastic}. Penahanan blok dan suara tidak dapat dikenai \textit{slashing}, sehingga menaikkan \textit{slashing} saja tidak cukup. Sebaliknya, adaptasi tanpa pembatas juga berbahaya, karena pengendali tanpa histeresis berpindah 699 kali dalam 1.000 langkah \parencite{bhore2026bayesian}.
+  \item \textbf{Mitigasi bersifat reaktif, khusus, dan bermata dua} \\\textit{Proposer boost} dibuat khusus untuk \textit{balancing} \parencite{john2025economics}, sedangkan \textit{patching bouncing} pernah diterapkan lalu dicabut \parencite{laneve2025stochastic}. Penahanan blok dan suara tidak dapat dikenai \textit{slashing}, sehingga menaikkan \textit{slashing} saja tidak cukup. Sebaliknya, adaptasi tanpa pembatas juga berbahaya, karena pengendali tanpa histeresis berpindah 699 kali dalam 1.000 langkah \parencite{bhore2026bayesian}.
   \item \textbf{Evaluasi terhadap penyerang tetap melebihkan ketangguhan} \\Pertahanan yang tampak kuat dengan tingkat mitigasi 0,8236 ternyata hanya mencapai 0,681 ketika diuji melawan penyerang adaptif \parencite{wushishi2026coadam}.
   \item \textbf{Biaya bagi validator jujur tidak terukur} \\Suatu pertahanan dapat tampak aman tetapi memindahkan beban ke validator jujur, dan beban itu dapat mendesak validator kecil keluar sehingga sentralisasi memburuk \parencite{rizal2025enhancing,yan2025data}.
 \end{enumerate}
@@ -74,7 +74,7 @@ Keempat masalah tersebut diterjemahkan menjadi kebutuhan arena. Kebutuhan fungsi
   \begin{tabularx}{\textwidth}{|L{3.4cm}|Y|c|}
     \hline
     \textbf{Kode} & \textbf{Kebutuhan fungsional} & \textbf{Masalah} \\ \hline
-    KF-01 sampai KF-03 & Simulator validator, jaringan, suara, proposer, insentif, dan metrik biaya & M3 \\ \hline
+    KF-01, KF-02, KF-03 & Simulator validator, jaringan, suara, proposer, insentif, dan metrik biaya & M3 \\ \hline
     KF-04 & Spesifikasi \textit{state}, \textit{action}, \textit{reward}, dan \textit{action masking} kedua agen & M1 \\ \hline
     KF-05, KF-06 & Pelatihan ko-evolusioner dengan kumpulan penyerang historis & M1, M2 \\ \hline
     KF-07 & Empat pertahanan pembanding pada skenario serangan setara & M3 \\ \hline
@@ -96,7 +96,7 @@ Keempat masalah tersebut diterjemahkan menjadi kebutuhan arena. Kebutuhan fungsi
     KNF-03 & Deterministik: aksi diskret, \textit{seed} tercatat, dan kebijakan beku identik antar-\textit{node} \\ \hline
     KNF-04 & Berjalan di MacBook Pro M5 Pro, dengan GPU kampus sebagai cadangan \\ \hline
     KNF-05 & Pelatihan stabil sesuai KB2 \\ \hline
-    KNF-06 & Dapat diaudit: setiap perubahan parameter tercatat bersama pemicunya \\ \hline
+    KNF-06 & Setiap perubahan parameter tercatat bersama pemicunya agar dapat diaudit\\ \hline
   \end{tabularx}
 \end{table}
 
@@ -123,10 +123,9 @@ Rumus yang sama dihitung per kelompok validator milik satu operator untuk memper
 \section{Analisis Pemilihan Solusi}
 \label{sec:penentuan}
 
-Literatur sudah membandingkan beberapa jenis pertahanan melawan penyerang adaptif yang sama. Pada \textcite{skowronski2026adaptive}, pertahanan statis dan empat pengendali heuristik tetap ditembus dengan profit penyerang $+58\%$ sampai $+92\%$, sedangkan RL tunggal menekannya menjadi $-42\%$. Pada \textcite{wushishi2026coadam}, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, lebih tinggi daripada pertahanan statis (0,693), heuristik (0,712), dan RL tunggal (0,681). Urutan ini konsisten: pertahanan statis dan heuristik kalah oleh penyerang adaptif, RL tunggal unggul atas penyerang berbasis aturan, dan pelatihan ko-evolusioner unggul ketika penyerangnya ikut belajar.
+Literatur sudah membandingkan beberapa jenis pertahanan melawan penyerang adaptif yang sama. Pada \textcite{skowronski2026adaptive}, pertahanan statis dan empat pengendali heuristik tetap ditembus dengan profit penyerang $+58\%$ sampai $+92\%$, sedangkan RL tunggal menekannya menjadi $-42\%$. Pada \textcite{wushishi2026coadam}, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, lebih tinggi daripada pertahanan statis (0,693), heuristik (0,712), dan RL tunggal (0,681). Dapat disimpulkan bahwa pertahanan statis dan heuristik kalah oleh penyerang adaptif, RL tunggal unggul atas penyerang berbasis aturan, dan pelatihan ko-evolusioner unggul ketika penyerangnya ikut belajar.
 
-Berdasarkan bukti tersebut, empat keputusan desain diambil seperti pada Tabel~\ref{tab:keputusan}. Pertahanan statis, heuristik, dan RL tunggal tidak dibuang, tetapi tetap diimplementasikan sebagai pembanding. Jika DDQN gagal konvergen meskipun mitigasi sudah diterapkan, kedua agen dilatih ulang dengan PPO yang lebih stabil pada pengaturan multi-agen \parencite{hou2021squirrl}.
-
+Keputusan desain diambil dari bukti tersebut dan dirangkum pada Tabel~\ref{tab:keputusan}. Pertahanan statis, heuristik, dan RL tunggal tetap dibangun, tetapi berfungsi sebagai pembanding, bukan sebagai kandidat yang dibuang. Jika DDQN tidak konvergen, kedua agen dilatih ulang dengan PPO, yang lebih stabil pada banyak agen \parencite{hou2021squirrl}.
 \begin{table}[!htb]
   \centering
   \caption{Keputusan solusi}
