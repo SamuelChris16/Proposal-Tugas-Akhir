@@ -123,9 +123,10 @@ Rumus yang sama dihitung per kelompok validator milik satu operator untuk memper
 \section{Analisis Pemilihan Solusi}
 \label{sec:penentuan}
 
-Literatur sudah membandingkan beberapa jenis pertahanan melawan penyerang adaptif yang sama. Pada \textcite{skowronski2026adaptive}, pertahanan statis dan empat pengendali heuristik tetap ditembus dengan profit penyerang $+58\%$ sampai $+92\%$, sedangkan RL tunggal menekannya menjadi $-42\%$. Pada \textcite{wushishi2026coadam}, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, lebih tinggi daripada pertahanan statis (0,693), heuristik (0,712), dan RL tunggal (0,681). Dapat disimpulkan bahwa pertahanan statis dan heuristik kalah oleh penyerang adaptif, RL tunggal unggul atas penyerang berbasis aturan, dan pelatihan ko-evolusioner unggul ketika penyerangnya ikut belajar.
+Dua studi sebelumnya sudah membandingkan jenis pertahanan melawan penyerang adaptif. Pada \textcite{skowronski2026adaptive}, pertahanan statis dan heuristik ditembus dengan profit penyerang $+58\%$ sampai $+92\%$, sedangkan RL tunggal menekannya menjadi $-42\%$. Pada \textcite{wushishi2026coadam}, pertahanan ko-evolusioner mencapai tingkat mitigasi 0,8033, di atas pertahanan statis (0,693), heuristik (0,712), dan RL tunggal (0,681). Keduanya menunjukkan bahwa pertahanan statis dan heuristik kalah oleh penyerang adaptif, sedangkan pelatihan ko-evolusioner unggul ketika penyerangnya ikut belajar.
 
-Keputusan desain diambil dari bukti tersebut dan dirangkum pada Tabel~\ref{tab:keputusan}. Pertahanan statis, heuristik, dan RL tunggal tetap dibangun, tetapi berfungsi sebagai pembanding, bukan sebagai kandidat yang dibuang. Jika DDQN tidak konvergen, kedua agen dilatih ulang dengan PPO, yang lebih stabil pada banyak agen \parencite{hou2021squirrl}.
+Dari bukti ini diambil empat keputusan desain pada Tabel~\ref{tab:keputusan}. Pertahanan statis, heuristik, dan RL tunggal tetap dibangun sebagai pembanding. Jika DDQN tidak konvergen, kedua agen dilatih ulang dengan PPO yang lebih stabil pada banyak agen \parencite{hou2021squirrl}.
+
 \begin{table}[!htb]
   \centering
   \caption{Keputusan solusi}
@@ -135,7 +136,7 @@ Keputusan desain diambil dari bukti tersebut dan dirangkum pada Tabel~\ref{tab:k
     \hline
     \textbf{Keputusan} & \textbf{Alternatif} & \textbf{Pilihan} & \textbf{Alasan} \\ \hline
     Pendekatan pertahanan & Statis; heuristik; RL tunggal; MARL ko-evolusioner & MARL ko-evolusioner & Satu-satunya yang dilatih menghadapi lawan yang belajar \\ \hline
-    Algoritma & DDQN; PPO; DDPG & DDQN \textit{dueling}, PER, dan \textit{action masking} & Aksi diskret, keluaran 100\% identik antar-\textit{node}, konvergen 197 ribu langkah \parencite{skowronski2026adaptive} \\ \hline
+    Algoritma & DDQN; PPO; DDPG & DDQN \textit{dueling}, PER, dan \textit{action masking} & Aksi diskret, keluaran identik antar-\textit{node}, konvergen 197 ribu langkah \parencite{skowronski2026adaptive} \\ \hline
     Lawan & Penyerang terkini saja; kumpulan historis & Kumpulan $K=10$, $p_{\mathrm{pool}} = 0{,}30$ & Mencegah pertahanan melupakan strategi lama \parencite{wushishi2026coadam} \\ \hline
     Simulator & Klien nyata; PRISM; peristiwa diskret ringan & Peristiwa diskret dengan PettingZoo & Cukup cepat untuk jutaan langkah dan dapat diverifikasi terhadap PRISM \\ \hline
   \end{tabularx}
