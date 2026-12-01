@@ -58,7 +58,7 @@ Batas inklusi yang ketat menutup celah penundaan suara, tetapi validator jujur i
 \section{Analisis Keamanan Konsensus}
 \label{sec:pendekatan}
 
-Untuk menguji keamanan dari Gasper, terdapat tiga pendekatan utama. Pertama, \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur presisi meskipun penyerangnya berskenario. Kedua, \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. Ketiga, \textcite{rizal2025enhancing} menyurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang ikut belajar. Tugas akhir ini menggunakan model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
+Untuk menguji keamanan Gasper, terdapat tiga pendekatan utama. Pertama, \textcite{laneve2025stochastic} memodelkan Gasper sebagai proses stokastik dan mengujinya dengan \textit{model checker} PRISM+, sehingga peluang justifikasi dan finalisasi terukur secara presisi meskipun penyerangnya berskenario. Kedua, \textcite{yan2025data} menyediakan kerangka data Beacon Chain untuk \textit{reward} dan metrik desentralisasi yang dapat dipakai sebagai acuan kalibrasi. Ketiga, \textcite{rizal2025enhancing} menyurvei pemanfaatan \textit{machine learning} pada konsensus, dan \textcite{bhore2026bayesian} mengusulkan perpindahan konsensus otomatis berbasis inferensi Bayesian yang efektif terhadap pola serangan tetap, tetapi belum diuji terhadap penyerang yang ikut belajar. Tugas akhir ini menggunakan model formal sebagai acuan verifikasi, data \textit{on-chain} sebagai acuan kalibrasi, dan penyetelan otonom sebagai mekanisme pertahanan.
 
 \section{Dasar Reinforcement Learning}
 \label{sec:dasar-rl}
@@ -126,7 +126,7 @@ Artinya, pertahanan dihukum jika penyerang untung, finalisasi terlambat lebih da
   \label{eq:batasan}
   \eqcaption{Batasan perubahan parameter}
 \end{equation}
-Artinya, setiap parameter harus tetap di dalam rentangnya, berubah paling banyak satu langkah per keputusan, dan tidak bergeser terlalu jauh dalam jendela $H$ \textit{epoch}. Nilai rentang dan langkahnya disajikan pada Tabel~\ref{tab:parameter}. Langkah 5\% dipilih karena langkah 1\% membuat parameter terlalu sering berganti, sedangkan langkah 10-15\% membuat kinerja tidak stabil \parencite{skowronski2026adaptive}.
+Artinya, setiap parameter harus tetap di dalam rentangnya, berubah paling banyak satu langkah per keputusan, dan tidak bergeser terlalu jauh dalam jendela $H$ \textit{epoch}. Nilai rentang dan langkahnya disajikan pada Tabel~\ref{tab:parameter}. Langkah 5\% dipilih karena langkah 1\% membuat parameter terlalu sering berganti, sedangkan langkah 10--15\% membuat kinerja tidak stabil \parencite{skowronski2026adaptive}.
 
 \begin{table}[!htb]
   \centering
@@ -146,7 +146,7 @@ Artinya, setiap parameter harus tetap di dalam rentangnya, berubah paling banyak
 \section{Penelitian Terkait dan Posisi}
 \label{sec:terkait}
 
-Pada Tabel~\ref{tab:posisi}, tugas akhir ini terletak di antara penelitian terkait, berdasarkan pihak yang belajar. Studi terdekat adalah \textcite{skowronski2026adaptive}, yang sudah memakai pertahanan DRL dengan \textit{action masking} pada \textit{blockchain}, tetapi pada PoW dengan penyerang berbasis aturan, dan penulisnya sendiri menyarankan perluasan ke PoS dengan pelatihan \textit{self-play}. Dalam cakupan penelusuran ini, belum ditemukan penelitian yang melatih penyerang dan pertahanan secara bersamaan pada aturan finalisasi Gasper sambil mengukur biaya bagi validator jujur. Karena bidang ini berkembang cepat, klaim tersebut akan diperiksa ulang melalui perluasan penelusuran pada Lampiran~\ref{lamp:penelusuran}. Celah tersebut akan dianalisis lebih lanjut pada Bab III.
+Tabel~\ref{tab:posisi} memposisikan tugas akhir ini terhadap penelitian terkait berdasarkan pihak yang belajar. Studi terdekat adalah \textcite{skowronski2026adaptive}, yang sudah memakai pertahanan DRL dengan \textit{action masking} pada \textit{blockchain}, tetapi pada PoW dengan penyerang berbasis aturan, dan penulisnya sendiri menyarankan perluasan ke PoS dengan pelatihan \textit{self-play}. Dalam cakupan penelusuran ini, belum ditemukan penelitian yang melatih penyerang dan pertahanan secara bersamaan pada aturan finalisasi Gasper sambil mengukur biaya bagi validator jujur. Karena bidang ini berkembang cepat, klaim tersebut akan diperiksa ulang melalui perluasan penelusuran pada Lampiran~\ref{lamp:penelusuran}. Celah tersebut akan dianalisis lebih lanjut pada Bab III.
 
 \begin{table}[!htb]
   \centering

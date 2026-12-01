@@ -41,9 +41,10 @@ Solusi terpilih diwujudkan sebagai arena penyerang dan pertahanan pada Gambar~\r
     \node[lblS] at ($(evalm.south east)+(0.1,-0.1)$) {S3};
     \node[lblS] at ($(kel.north east)+(0.1,0.1)$) {S4};
   \end{tikzpicture}}
-  \caption{Model konseptual arena penyerang dan pertahanan yang diusulkan.
-  \label{fig:solusi}}
+  \caption{Model konseptual arena penyerang dan pertahanan yang diusulkan.}
+  \label{fig:solusi}
 \end{figure}
+
 Arena bekerja dalam dua skala waktu, yaitu per slot dan per \textit{epoch}. Pada setiap slot, agen penyerang memilih salah satu dari tiga hal: mengusulkan blok secara jujur, menahan atau melepas blok dan suara, atau tidak menyertakan \textit{attestation}. Setelah itu simulator menerapkan aturan LMD-GHOST dan Casper FFG. Di akhir setiap \textit{epoch}, simulator menghitung \textit{reward}, penalti, dan metrik keluaran. Agen pertahanan membaca ringkasan metrik tersebut, lalu mengusulkan satu dari sembilan aksi, yaitu menaikkan atau menurunkan salah satu dari empat parameter, atau mempertahankan semuanya. Usulan yang melanggar Persamaan~\eqref{eq:batasan} ditolak oleh \textit{action masking}, sehingga hanya aksi yang sah yang berlaku pada \textit{epoch} berikutnya (Algoritma~\ref{alg:masking}). Aksi mempertahankan selalu sah, jadi agen tidak pernah kehabisan pilihan, dan setiap perubahan parameter dicatat bersama pengamatan yang memicunya.
 \begin{algorithm}[!htb]
   \caption{Penegakan batas perubahan parameter dengan \textit{action masking}}
@@ -70,6 +71,7 @@ Arena bekerja dalam dua skala waktu, yaitu per slot dan per \textit{epoch}. Pada
     \RETURN $a_t, \phi_t$
   \end{algorithmic}
 \end{algorithm}
+
 Setiap 500 episode, kebijakan penyerang disimpan ke kumpulan, dan lawan pada setiap episode diambil menurut Persamaan~\eqref{eq:pool}. Untuk mengurangi ketidakstasioneran yang dapat menggagalkan DDQN \parencite{hou2021squirrl}, pelatihan dijalankan dalam fase bergantian, yaitu hanya satu agen yang memperbarui jaringannya pada setiap fase sementara agen lainnya dibekukan. Kebijakan akhir dipilih berdasarkan kinerja terburuk terhadap seluruh kumpulan, bukan potret terakhir, agar tidak terjebak pada strategi yang berputar.
 
 \begin{algorithm}[!htb]
@@ -102,11 +104,12 @@ Setiap 500 episode, kebijakan penyerang disimpan ke kumpulan, dan lawan pada set
         \STATE Hitung \textit{exploitability} (Persamaan~\eqref{eq:exploit}) dan periksa syarat konvergensi
       \ENDIF
     \ENDFOR
-    \STATE $\pi^{d}_{*} \leftarrow$ potret pertahanan dengan kinerja terburuk tertinggi terhadap seluruh $\mathcal{P}$
+    \STATE $\pi^{d}_{*} \leftarrow$ potret pertahanan yang kinerja terburuknya paling baik terhadap seluruh $\mathcal{P}$
     \RETURN $\pi^{d}_{*}$
   \end{algorithmic}
 \end{algorithm}
-Setelah pelatihan selesai, arena menghasilkan dua keluaran. Keluaran pertama adalah kebijakan pertahanan beku yang diuji pada modul evaluasi sebagai usulan mekanisme penyetelan adaptif. Keluaran kedua adalah konfigurasi parameter statis terbaik yang dicari di arena yang sama, yang dapat langsung diusulkan melalui pembaruan protokol biasa. Perbedaan arena ini dengan kondisi saat ini dirangkum pada Tabel~\ref{tab:before-after}. Beberapa bagian sengaja tidak diubah, yaitu validator jujur tetap mengikuti protokol, aturan pemilihan rantai tetap sama, dan ambang dua pertiga tetap dikunci. Dengan begitu, perbedaan hasil antarpertahanan hanya berasal dari cara parameter insentif yang disetel.
+
+Setelah pelatihan selesai, arena menghasilkan dua keluaran. Keluaran pertama adalah kebijakan pertahanan beku yang diuji pada modul evaluasi sebagai usulan mekanisme penyetelan adaptif. Keluaran kedua adalah konfigurasi parameter statis terbaik yang dicari di arena yang sama, yang dapat langsung diusulkan melalui pembaruan protokol biasa. Perbedaan arena ini dengan kondisi saat ini dirangkum pada Tabel~\ref{tab:before-after}. Beberapa bagian sengaja tidak diubah, yaitu validator jujur tetap mengikuti protokol, aturan pemilihan rantai tetap sama, dan ambang dua pertiga tetap dikunci. Dengan begitu, perbedaan hasil antarpertahanan hanya berasal dari cara penyetelan parameter insentif.
 
 \begin{table}[!htb]
   \centering
